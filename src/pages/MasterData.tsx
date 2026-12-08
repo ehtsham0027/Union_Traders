@@ -3,7 +3,7 @@ import { Download, Plus, RefreshCw, Search, SlidersHorizontal } from "lucide-rea
 import { Modal } from "../components/Modal";
 import { SearchableSelect } from "../components/SearchableSelect";
 import { DataTable, StatusPill, type TableColumn } from "../components/DataTable";
-import { firms, masterData } from "../data";
+import { businessRequest, useWorkspace } from "../business";
 import type { MasterRow, PageKey } from "../types";
 
 const titles: Record<"customers" | "products" | "firms", { title: string; description: string; singular: string }> = {
@@ -15,7 +15,8 @@ const titles: Record<"customers" | "products" | "firms", { title: string; descri
 export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (message: string) => void }) {
   const key = page as "customers" | "products" | "firms";
   const meta = titles[key];
-  const [rows, setRows] = useState<MasterRow[]>([...masterData[key]]);
+  const { active, firms, error: loadError, refresh } = useWorkspace();
+  const rows = active.filter(row => row.kind === key) as MasterRow[];
   const [query, setQuery] = useState("");
   const [modal, setModal] = useState(false);
   const [editing, setEditing] = useState<MasterRow | null>(null);
@@ -23,20 +24,23 @@ export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (mes
   const [contact, setContact] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [firm, setFirm] = useState(firms[0]);
+  const [firm, setFirm] = useState((firms[0] || ""));
   const [unit, setUnit] = useState("Unit");
   const [price, setPrice] = useState("0");
   const [error, setError] = useState("");
   const filtered = useMemo(() => rows.filter((r) => [r.id, r.name, r.contact || "", r.email || ""].join(" ").toLowerCase().includes(query.toLowerCase())), [rows, query]);
 
-  const openNew = () => { setEditing(null); setName(""); setContact(""); setPhone(""); setEmail(""); setFirm(firms[0]); setUnit("Unit"); setPrice("0"); setError(""); setModal(true); };
-  const openEdit = (row: MasterRow) => { setEditing(row); setName(row.name); setContact(row.contact || ""); setPhone(row.phone || ""); setEmail(row.email || ""); setFirm(row.firm || firms[0]); setUnit(row.unit || "Unit"); setPrice(String(row.price || 0)); setError(""); setModal(true); };
-  const save = (e: FormEvent) => {
+  const openNew = () => { setEditing(null); setName(""); setContact(""); setPhone(""); setEmail(""); setFirm((firms[0] || "")); setUnit("Unit"); setPrice("0"); setError(""); setModal(true); };
+  const openEdit = (row: MasterRow) => { setEditing(row); setName(row.name); setContact(row.contact || ""); setPhone(row.phone || ""); setEmail(row.email || ""); setFirm(row.firm || (firms[0] || "")); setUnit(row.unit || "Unit"); setPrice(String(row.price || 0)); setError(""); setModal(true); };
+  const save = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) { setError("Name is required."); return; }
-    const record: MasterRow = { id: editing?.id || `${key.slice(0,3).toUpperCase()}-${String(Date.now()).slice(-4)}`, name, contact, phone, email, firm, unit, price: Number(price), category: key === "products" ? "Part" : undefined, status: "Active" };
-    setRows((prev) => editing ? prev.map((r) => r.id === editing.id ? { ...r, ...record } : r) : [record, ...prev]);
-    setModal(false); onToast(`${meta.singular} ${editing ? "updated" : "added"} in this UI preview.`);
+    const record: Omit<MasterRow, "id"> = { name, contact, phone, email, firm, unit, price: Number(price), category: key === "products" ? "Part" : undefined, status: "Active" };
+    try {
+      await businessRequest(editing ? `records/${editing.id}` : `records/${key}`, record, editing ? "PATCH" : "POST");
+      setModal(false); onToast(`${meta.singular} ${editing ? "updated" : "added"}.`);
+    } catch (error) { setError(error instanceof Error ? error.message : "Could not save record."); }
+
   };
   const columns: TableColumn<MasterRow>[] = key === "customers" ? [
     { key: "id", label: "Customer ID", render: (r) => <span className="muted-code">{r.id}</span> },
@@ -63,10 +67,11 @@ export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (mes
 
   return <div className="page-stack">
     <div className="page-title-row"><div><span className="eyebrow">DIRECTORY MANAGEMENT</span><h1>{meta.title}</h1><p>{meta.description}</p></div><button className="btn btn-primary" onClick={openNew}><Plus size={17}/> Add {meta.singular}</button></div>
+    {loadError && <div className="form-error" role="alert">{loadError}</div>}
     <div className="panel table-panel">
-      <div className="table-toolbar"><div className="table-search"><Search size={16}/><input placeholder={`Search ${meta.title.toLowerCase()}...`} value={query} onChange={(e) => setQuery(e.target.value)}/></div><div className="toolbar-filters"><button className="icon-button toolbar-icon" title="Refresh" onClick={() => onToast("Directory refreshed.")}><RefreshCw size={16}/></button><button className="icon-button toolbar-icon" title="Columns" onClick={() => onToast("Column settings will be available in a later build.")}><SlidersHorizontal size={17}/></button><button className="icon-button toolbar-icon" title="Export" onClick={() => onToast("Export will be connected to the backend.")}><Download size={16}/></button></div></div>
+      <div className="table-toolbar"><div className="table-search"><Search size={16}/><input placeholder={`Search ${meta.title.toLowerCase()}...`} value={query} onChange={(e) => setQuery(e.target.value)}/></div><div className="toolbar-filters"><button className="icon-button toolbar-icon" title="Refresh" onClick={() => void refresh()}><RefreshCw size={16}/></button><button className="icon-button toolbar-icon" title="Columns" onClick={() => onToast("Column settings will be available in a later build.")}><SlidersHorizontal size={17}/></button><button className="icon-button toolbar-icon" title="Export" onClick={() => onToast("Export will be connected to the backend.")}><Download size={16}/></button></div></div>
       <div className="table-context"><span><strong>{filtered.length}</strong> records</span><span className="firm-context">Shared directory · Firm-aware pricing</span></div>
-      <DataTable rows={filtered} columns={columns} onView={(r) => onToast(`${r.name} · ${r.id}`)} onEdit={openEdit} onDelete={(r) => { if (window.confirm(`Move ${r.name} to the Recycle Bin?`)) { setRows((prev) => prev.filter((x) => x.id !== r.id)); onToast("Record moved to the demo Recycle Bin."); } }}/>
+      <DataTable rows={filtered} columns={columns} onView={(r) => onToast(`${r.name} · ${r.id}`)} onEdit={openEdit} onDelete={async (r) => { if (window.confirm(`Move ${r.name} to the Recycle Bin?`)) { try { await businessRequest(`records/${r.id}`, undefined, "DELETE"); onToast("Record moved to the Recycle Bin."); } catch (error) { onToast(error instanceof Error ? error.message : "Could not delete record."); } } }}/>
     </div>
     <Modal open={modal} onClose={() => setModal(false)} title={`${editing ? "Edit" : "Add"} ${meta.singular}`} subtitle="Keep your shared directory clean and up to date." size="lg" footer={<><button className="btn btn-outline" onClick={() => setModal(false)}>Cancel</button><button className="btn btn-primary" onClick={() => document.getElementById("master-submit")?.click()}>{editing ? "Save changes" : "Save record"}</button></>}>
       <form className="form-grid" onSubmit={save}>

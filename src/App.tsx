@@ -14,6 +14,7 @@ import { RecycleBin } from "./pages/RecycleBin";
 import { SetupWizard } from "./pages/SetupWizard";
 import { Database, RefreshCw } from "lucide-react";
 import type { PageKey } from "./types";
+import type { UserProfile } from "./auth";
 
 const pageTitles: Record<PageKey, string> = {
   dashboard: "Dashboard", bills: "Bills", invoices: "Invoices", "delivery-challans": "Delivery Challans",
@@ -21,12 +22,22 @@ const pageTitles: Record<PageKey, string> = {
   products: "Products & Services", firms: "Firms", reports: "Reports", settings: "Settings", "recycle-bin": "Recycle Bin"
 };
 
+function pageFromUrl(): PageKey {
+  const page = window.location.hash.replace(/^#\/?/, "");
+  return Object.prototype.hasOwnProperty.call(pageTitles, page) ? page as PageKey : "dashboard";
+}
+
 export default function App() {
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [loginNotice, setLoginNotice] = useState("");
   const [startupState, setStartupState] = useState<"checking" | "setup" | "installed" | "unavailable">("checking");
   const [startupError, setStartupError] = useState("");
-  const [active, setActive] = useState<PageKey>("dashboard");
-  const [firm, setFirm] = useState("Union Traders");
+  const [active, setActivePage] = useState<PageKey>(pageFromUrl);
+  const setActive = (page: PageKey) => {
+    window.location.hash = `/${page}`;
+    setActivePage(page);
+  };
+  const [firm, setFirm] = useState("");
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -37,6 +48,12 @@ export default function App() {
       const response = await fetch("/api/installation/status");
       if (!response.ok) throw new Error("The API did not respond correctly.");
       const result = await response.json();
+      if (result.installed) {
+        const session = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (session.ok) setProfile((await session.json()).profile);
+        else if (session.status === 401) setProfile(null);
+        else throw new Error("Unable to restore your account session.");
+      }
       setStartupState(result.installed ? "installed" : "setup");
     } catch {
       setStartupError("The application API is not responding. Start the API server with npm run dev from the project root.");
@@ -45,6 +62,19 @@ export default function App() {
   };
 
   useEffect(() => { void checkInstallation(); }, []);
+
+  useEffect(() => {
+    const syncPage = () => {
+      const page = pageFromUrl();
+      setActivePage(page);
+      if (window.location.hash !== `#/${page}`) {
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/${page}`);
+      }
+    };
+    syncPage();
+    window.addEventListener("hashchange", syncPage);
+    return () => window.removeEventListener("hashchange", syncPage);
+  }, []);
 
   const notify = (message: string, kind: "success" | "info" = "success") => {
     const id = Date.now() + Math.random();
@@ -55,20 +85,20 @@ export default function App() {
   if (startupState === "checking") return <main className="startup-screen"><div className="startup-card"><div className="startup-mark"><Database size={22}/></div><strong>Preparing your workspace</strong><span>Checking the application setup…</span></div></main>;
   if (startupState === "unavailable") return <main className="startup-screen"><div className="startup-card"><div className="startup-mark"><Database size={22}/></div><strong>Backend connection unavailable</strong><span>{startupError}</span><button className="btn btn-primary" onClick={() => void checkInstallation()}><RefreshCw size={15}/> Retry connection</button></div></main>;
   if (startupState === "setup") return <SetupWizard onInstalled={() => { setStartupState("installed"); notify("Database foundation installed successfully."); }}/>;
-  if (!loggedIn) return <Login onLogin={() => { setLoggedIn(true); notify("Welcome back."); }}/>;
+  if (!profile) return <Login notice={loginNotice} onLogin={(user) => { setProfile(user); setLoginNotice(""); notify(`Welcome back, ${user.name}.`); }}/>;
 
   return <div className="app-shell">
     <Sidebar active={active} onNavigate={setActive} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)}/>
     <div className={`app-main ${collapsed ? "main-collapsed" : ""}`}>
-      <Topbar firm={firm} onFirmChange={setFirm} onMenu={() => setMobileOpen(true)} onToast={(m) => notify(m,"info")} onLogout={() => { setLoggedIn(false); setActive("dashboard"); setMobileOpen(false); setToasts([]); }}/>
+      <Topbar profile={profile} onProfileChange={setProfile} firm={firm} onFirmChange={setFirm} onMenu={() => setMobileOpen(true)} onToast={(m) => notify(m,"info")} onLogout={(message) => { setProfile(null); setLoginNotice(message || ""); setActive("dashboard"); setMobileOpen(false); setToasts([]); }}/>
       <main className="main-content">
         <AnimatePresence mode="wait">
           <motion.div key={active} className="page-transition" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={{ duration: .16 }}>
-            {active === "dashboard" && <Dashboard onNavigate={setActive} onToast={notify}/>}
+            {active === "dashboard" && <Dashboard firm={firm} onNavigate={setActive} onToast={notify}/>}
             {["bills","invoices","delivery-challans","quotations"].includes(active) && <DocumentsPage page={active} firm={firm} onToast={notify}/>}
-            {active === "purchase-orders" && <PurchaseOrders onToast={notify}/>}
+            {active === "purchase-orders" && <PurchaseOrders firm={firm} onToast={notify} onBillCreated={() => setActive("bills")}/>}
             {["customers","products","firms"].includes(active) && <MasterDataPage page={active} onToast={notify}/>}
-            {active === "reports" && <Reports onToast={notify}/>}
+            {active === "reports" && <Reports firm={firm} onToast={notify}/>}
             {active === "settings" && <Settings onToast={notify}/>}
             {active === "recycle-bin" && <RecycleBin onToast={notify}/>}
           </motion.div>

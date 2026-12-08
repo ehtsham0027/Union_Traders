@@ -9,6 +9,8 @@ const envSchema = z.object({
   APP_ENCRYPTION_KEY: z.preprocess((value) => value === "" ? undefined : value, z.string().regex(/^[a-fA-F0-9]{64}$/).optional()),
   PRIVATE_DATA_DIR: z.string().default("./private-data"),
   PUBLIC_WEB_ROOT: z.string().optional(),
+  OCR_URL: z.string().url().default("https://ocr.mlkdevelopers.online/ocr"),
+  OCR_API_TOKEN: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

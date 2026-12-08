@@ -7,7 +7,7 @@ A responsive React + TypeScript application with a Node.js + Express API foundat
 - Login (demo-only until the authentication milestone)
 - Dashboard
 - Bills, Invoices, Delivery Challans and Quotations
-- Purchase Orders with OCR review UI
+- Purchase Orders with live BuildTrack OCR, review and draft bill creation
 - Customers, Products & Services and Firms
 - Reports, Settings and Recycle Bin
 - Reusable responsive navigation, modal forms, searchable dropdowns and data tables
@@ -97,4 +97,4 @@ See `server/README.md` and `docs/phase-1-blueprint/` for more detail.
 
 ## Current development boundary
 
-This milestone establishes the backend server, health/status endpoints, secure first-run database configuration and initial system migrations. Real authentication, Super Admin creation, roles/firm permissions, business tables, document workflows, numbering, OCR proxying and persistent frontend data are not implemented yet. The login remains a clearly labelled demo until real authentication is delivered.
+The application includes database installation, administrator setup, real login/profile/password APIs, persisted directory/document records and BuildTrack OCR for converting reviewed purchase orders into draft bills. Fresh installations start with no demo business data or default account. Configure OCR_URL and OCR_API_TOKEN on the server; see server/README.md for the upload/review workflow and API endpoints. Advanced roles, configurable numbering, printing and exports remain future work.

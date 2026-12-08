@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { Building2, FileText, Hash, ShieldCheck, SlidersHorizontal, Users } from "lucide-react";
 import { SearchableSelect } from "../components/SearchableSelect";
-import { firms } from "../data";
+import { useWorkspace } from "../business";
 
 const initial = [
-  { type: "Bill", prefix: "BIL-", next: "001483", suffix: "", padding: "6" },
-  { type: "Invoice", prefix: "INV-", next: "002649", suffix: "", padding: "6" },
-  { type: "Delivery Challan", prefix: "DC-", next: "000928", suffix: "", padding: "6" },
-  { type: "Quotation", prefix: "QT-", next: "000319", suffix: "", padding: "6" },
+  { type: "Bill", prefix: "BIL-", next: "000001", suffix: "", padding: "6" },
+  { type: "Invoice", prefix: "INV-", next: "000001", suffix: "", padding: "6" },
+  { type: "Delivery Challan", prefix: "DC-", next: "000001", suffix: "", padding: "6" },
+  { type: "Quotation", prefix: "QT-", next: "000001", suffix: "", padding: "6" },
 ];
 
 export function Settings({ onToast }: { onToast: (message: string) => void }) {
+  const { firms } = useWorkspace();
   const [tab, setTab] = useState("Numbering");
-  const [firm, setFirm] = useState(firms[0]);
+  const [firm, setFirm] = useState("");
   const [sequences, setSequences] = useState(initial);
   const [showPrice, setShowPrice] = useState(false);
   const [showTax, setShowTax] = useState(false);
@@ -34,7 +35,7 @@ export function Settings({ onToast }: { onToast: (message: string) => void }) {
           <div className="settings-heading"><div className="settings-heading-icon"><FileText size={19}/></div><div><h2>Delivery Challan visibility</h2><p>Choose which financial details appear on each firm's delivery challan.</p></div></div>
           <SearchableSelect label="Configure firm" value={firm} options={firms} onChange={setFirm}/>
           <div className="visibility-list">{[{label:"Show unit prices",value:showPrice,set:setShowPrice},{label:"Show tax percentages and amounts",value:showTax,set:setShowTax},{label:"Show subtotal and grand total",value:showTotals,set:setShowTotals}].map((item)=><label className="visibility-row" key={item.label}><div><strong>{item.label}</strong><span>Controls printed Delivery Challan only; transaction data is preserved.</span></div><button type="button" className={`toggle ${item.value?"on":""}`} onClick={()=>item.set(!item.value)} aria-pressed={item.value}><i/></button></label>)}</div>
-          <div className="template-preview"><div className="template-preview-head"><span>DELIVERY CHALLAN</span><strong>DC-000928</strong></div><div className="template-preview-line"/><div className="template-preview-line short"/><div className="template-preview-table"><span>Description</span><span>Qty</span>{(showPrice||showTax||showTotals)&&<span>Amount</span>}</div><div className="template-preview-line"/><div className="template-preview-line short"/></div>
+          <div className="template-preview"><div className="template-preview-head"><span>DELIVERY CHALLAN</span><strong>DC-AUTO</strong></div><div className="template-preview-line"/><div className="template-preview-line short"/><div className="template-preview-table"><span>Description</span><span>Qty</span>{(showPrice||showTax||showTotals)&&<span>Amount</span>}</div><div className="template-preview-line"/><div className="template-preview-line short"/></div>
         </>}
         {tab === "Firms" && <div className="settings-placeholder"><Building2 size={28}/><h2>Firm profiles</h2><p>Manage legal details, contact information, logos and document identities for each firm.</p><button className="btn btn-outline" onClick={()=>onToast("Open Firms from the sidebar to edit firm profiles.")}>Go to firms</button></div>}
         {tab === "Users & roles" && <div className="settings-placeholder"><Users size={28}/><h2>Users & permissions</h2><p>Manage employees, assign firm access and control permitted actions.</p><button className="btn btn-outline" onClick={()=>onToast("User and role management will be connected to the backend.")}>Manage users</button></div>}

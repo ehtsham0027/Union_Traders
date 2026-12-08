@@ -11,3 +11,4 @@ server/private-data/*
 .env.*
 !.env.example
 *.log
+.tmp/
