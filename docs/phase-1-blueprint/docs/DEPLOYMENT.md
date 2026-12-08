@@ -1,0 +1,129 @@
+# Deployment Plan --- cPanel Shared Hosting
+
+## 1. Verified hosting information
+
+From the user's cPanel/terminal: - Hosting type: shared hosting with
+cPanel. - PHP version shown by the user: 8.3. - Node.js command:
+`v20.20.2`. - npm command: `10.8.2`. - Node executable path:
+`/opt/alt/alt-nodejs20/root/usr/bin/node`. - cPanel has **Setup Node.js
+App**. - cPanel version selector displayed **24.22.3 (recommended)** and
+22.23.5 among other versions. - phpMyAdmin is available. - The user can
+create databases and database users in cPanel.
+
+Exact MySQL/MariaDB version, storage quota, memory/CPU limits, process
+limits and application timeout remain to be checked.
+
+## 2. Database preparation
+
+1.  In cPanel, create a database with the name chosen by the user.
+2.  Create a database user with the name chosen by the user.
+3.  Assign that user privileges on the selected database.
+4.  Record the host, database name, username and password securely.
+5.  Do not put credentials in the React source or public files.
+
+The application installer accepts the selected values, tests the
+connection and runs migrations. It must not require a particular
+database name or username.
+
+## 3. Node.js application setup
+
+In cPanel: 1. Open **Setup Node.js App**. 2. Create the application
+using the version selected for the deployment. 3. Prefer Node.js 24.22.3
+if dependency compatibility and cPanel runtime tests pass. 4. Set
+application mode to Production. 5. Choose a dedicated application root
+outside the public web root. 6. Choose the application URL/subdomain. 7.
+Set the startup file according to the final build output (planned
+wrapper: `app.js`). 8. Configure environment variables. 9. Install
+production dependencies using the cPanel-provided application
+environment. 10. Build the React frontend and TypeScript backend. 11.
+Restart the application and verify the health endpoint.
+
+The exact root, URL and startup file must be set from the user's actual
+cPanel account; do not assume a path or domain.
+
+## 4. Runtime verification
+
+The shell's default Node version (20.20.2) differs from the cPanel
+selector's recommended version (24.22.3). After creating a test app,
+activate the cPanel-generated virtual environment and run: - `node -v` -
+`npm -v` - `which node` - `which npm`
+
+Confirm that the app itself runs on the intended version. Do not infer
+the app runtime from the login shell.
+
+## 5. Environment variables
+
+Planned server-side configuration: - `NODE_ENV=production` - `APP_URL` -
+`SESSION_SECRET` - `DB_HOST` - `DB_NAME` - `DB_USER` - `DB_PASSWORD` -
+`OCR_SERVICE_URL` - `OCR_API_TOKEN` - `MAX_UPLOAD_MB=25` - `LOG_LEVEL`
+
+Use cPanel environment-variable controls or a private config file
+outside the public web root. Do not commit a populated `.env` file.
+
+## 6. Application installer
+
+The first-run installer should: 1. Check whether the app is already
+installed. 2. Accept host, database, username and password. 3. Test the
+connection. 4. Confirm the target database name to the user. 5. Run
+versioned migrations. 6. Seed essential roles and default settings only.
+7. Create the initial Super Admin securely. 8. Create an installation
+lock. 9. Disable or protect installer endpoints after success.
+
+Do not automatically drop, truncate or overwrite an existing database.
+
+## 7. Frontend and routing
+
+Possible deployment approaches: - Serve the Vite build from the Node
+app, keeping API and frontend same-origin; or - Serve static frontend
+assets through cPanel and proxy/API-route to the Node app.
+
+Select the simpler supported approach after testing the account's URL
+mapping. Configure SPA fallback routing so refreshing a React route does
+not return a 404.
+
+## 8. File storage
+
+-   Store uploaded POs, OCR evidence and generated artifacts in a
+    private directory outside public web root.
+-   Store only metadata and storage identifiers in the database.
+-   Serve files through authenticated backend routes.
+-   Apply file size limits and cleanup rules.
+-   Monitor cPanel disk quota.
+
+## 9. OCR deployment check
+
+The existing OCR service is hosted separately at
+`ocr.mlkdevelopers.online`. The Node application needs outbound HTTPS
+access to it and a valid rotated token.
+
+Test: - `/health` from the server environment. - Valid PDF upload. -
+Invalid PDF. - Oversized PDF. - OCR busy/429 response. - Request
+duration through the cPanel application. - Response parsing and review
+UI.
+
+Do not assume cPanel's Node process timeout permits a 180-second OCR
+request; test it. If not, consider an asynchronous job/polling design
+only after verifying an allowed background mechanism.
+
+## 10. PDF output
+
+Initial release: print-optimized HTML/CSS and browser Save as PDF. Test
+on the user's actual browsers and printers.
+
+Only add server-side PDF generation after verifying the required runtime
+dependencies and resource usage on shared hosting.
+
+## 11. Production checklist
+
+-   HTTPS and application URL configured.
+-   Node runtime verified inside cPanel app environment.
+-   Production mode enabled.
+-   Database selected/tested and migrations applied.
+-   Initial Super Admin created.
+-   OCR token rotated and stored privately.
+-   Private file storage verified.
+-   Installer locked.
+-   Session/cookie settings verified over HTTPS.
+-   Backups configured and restoration tested.
+-   Error logs do not contain secrets.
+-   Firm isolation and permissions tested.

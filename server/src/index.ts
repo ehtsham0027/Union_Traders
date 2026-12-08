@@ -1,0 +1,15 @@
+import { app } from "./app.js";
+import { env } from "./config/env.js";
+
+const server = app.listen(env.PORT, "0.0.0.0", () => {
+  console.log(`Union Traders API listening on port ${env.PORT} (${env.NODE_ENV})`);
+});
+
+const shutdown = (signal: string) => {
+  console.log(`${signal} received. Closing API server.`);
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 10000).unref();
+};
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));

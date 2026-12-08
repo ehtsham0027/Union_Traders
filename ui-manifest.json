@@ -1,0 +1,54 @@
+{
+  "project": "Union Traders Business Suite",
+  "version": "1.0.0",
+  "deliverable": "Frontend UI prototype",
+  "screens": [
+    "Login",
+    "Dashboard",
+    "Bills",
+    "Invoices",
+    "Delivery Challans",
+    "Quotations",
+    "Purchase Orders",
+    "Customers",
+    "Products & Services",
+    "Firms",
+    "Reports",
+    "Settings",
+    "Recycle Bin"
+  ],
+  "interactions": [
+    "Navigation and responsive sidebar",
+    "Demo login/logout flow",
+    "Search and status filtering",
+    "Interactive table sorting and pagination",
+    "Create/edit/view modal flows",
+    "Searchable dropdowns with outside-click dismissal",
+    "Icon-only action buttons with tooltips",
+    "Line-item editor with live subtotal",
+    "Document numbering settings and sequence reset preview",
+    "Delivery Challan visibility toggles",
+    "Purchase Order upload and OCR review preview",
+    "Toast notifications"
+  ],
+  "backend_connected": false,
+  "backend": {
+    "runtime": "Node.js + Express + TypeScript",
+    "database": "MySQL / MariaDB",
+    "query_builder": "Knex.js + mysql2",
+    "api_port_development": 3001,
+    "endpoints": [
+      "GET /api/health",
+      "GET /api/installation/status",
+      "POST /api/installation/test-connection",
+      "POST /api/installation/install"
+    ],
+    "initial_migrations": [
+      "uts_installation_meta",
+      "uts_app_settings",
+      "uts_audit_events",
+      "uts_knex_migrations"
+    ],
+    "status": "Foundation scaffold created; install dependencies and verify build locally before continuing"
+  }
+}

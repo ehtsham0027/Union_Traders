@@ -1,0 +1,13 @@
+node_modules/
+dist/
+server/node_modules/
+server/dist/
+server/.env
+server/.env.*
+!server/.env.example
+server/private-data/*
+!server/private-data/.gitkeep
+.env
+.env.*
+!.env.example
+*.log

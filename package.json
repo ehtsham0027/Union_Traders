@@ -1,0 +1,32 @@
+{
+  "name": "union-traders-business-suite",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm run dev --workspace server\" \"vite --host 0.0.0.0\"",
+    "dev:web": "vite --host 0.0.0.0",
+    "server:dev": "npm run dev --workspace server",
+    "server:build": "npm run build --workspace server",
+    "build": "tsc -b && vite build && npm run build --workspace server",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc -b --pretty && npm run typecheck --workspace server"
+  },
+  "dependencies": {
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "concurrently": "^9.1.2"
+  },
+  "workspaces": [
+    "server"
+  ]
+}

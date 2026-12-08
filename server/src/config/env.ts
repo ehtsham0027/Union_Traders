@@ -1,0 +1,19 @@
+import "dotenv/config";
+import { z } from "zod";
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  PORT: z.coerce.number().int().min(1).max(65535).default(3001),
+  FRONTEND_ORIGIN: z.string().default("http://localhost:5173"),
+  INSTALLATION_SECRET: z.preprocess((value) => value === "" ? undefined : value, z.string().min(32).optional()),
+  APP_ENCRYPTION_KEY: z.preprocess((value) => value === "" ? undefined : value, z.string().regex(/^[a-fA-F0-9]{64}$/).optional()),
+  PRIVATE_DATA_DIR: z.string().default("./private-data"),
+  PUBLIC_WEB_ROOT: z.string().optional(),
+});
+
+const parsed = envSchema.safeParse(process.env);
+if (!parsed.success) {
+  throw new Error("Invalid server environment configuration. Check server/.env against server/.env.example.");
+}
+
+export const env = parsed.data;

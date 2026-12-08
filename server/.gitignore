@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+private-data/*
+!private-data/.gitkeep
+dist/
+node_modules/
