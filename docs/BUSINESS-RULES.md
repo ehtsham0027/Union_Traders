@@ -17,10 +17,10 @@
 -   Customers may be associated with one, two or all three firms.
 -   Parts and services are shared catalogue entities.
 -   Firm-specific prices are maintained separately.
--   A transaction stores a snapshot of description, unit, quantity,
+-   A transaction stores a snapshot of description, quantity,
     price and tax values.
 -   Later catalogue edits do not change historical documents.
--   Services are tax-free.
+-   Tax uses the entered amount or percentage; items have no type classification.
 
 ## 3. Purchase Order OCR workflow
 
@@ -30,7 +30,7 @@
 4.  Backend sends the file to BuildTrack OCR using a server-side secret.
 5.  OCR result and evidence are shown for review.
 6.  User checks the original PDF and corrects metadata, rows,
-    quantities, units, prices and taxes.
+    quantities, prices and taxes.
 7.  User confirms the customer and PO details.
 8.  User explicitly saves the reviewed PO and transaction.
 9.  The application creates one linked Bill, one Invoice and one
@@ -47,8 +47,13 @@ returns `auto_post_allowed: false`; this must remain a hard review gate.
 -   Partial deliveries and remaining-quantity tracking are out of scope.
 -   The system must prevent accidental duplicate processing of the same
     PO.
--   The precise duplicate PO key (e.g. firm + customer + PO number)
-    should be confirmed before final schema constraints are locked.
+-   Confirmed on 2026-12-09: the duplicate identity is normalized PO number
+    plus original PO date, across the workspace. Customer, firm, filename and
+    scanned PDF bytes do not change this identity. The same number on a
+    different PO date is distinct. Store PO date separately from bill date.
+-   Reject duplicates across manual-with-PO, PDF and quotation conversion
+    paths, including simultaneous requests. Soft/permanent deletion does not
+    release the PO identity for processing again.
 
 ## 5. Manual transaction workflow
 
@@ -109,17 +114,16 @@ settings and who overrode a number.
 -   Use decimal-safe arithmetic and database DECIMAL columns.
 -   Line amount is derived from quantity × unit rate, subject to defined
     rounding precision.
--   Taxable part rows use the selected/configured tax rate.
--   Service rows always have zero tax.
+-   New line items use the per-firm default tax rate configured in Settings; each item can override it.
+-   Zero tax is entered explicitly for exempt items.
 -   Tax amount may be manually overridden by an authorized user.
 -   Tax rate may be manually corrected by an authorized user.
--   Rounding/financial adjustments are explicit rows with a label,
-    amount and reason.
--   Grand total is derived from subtotal + tax + adjustments.
--   A manually entered grand-total difference should be represented as
-    an adjustment, not an unexplained hidden override.
--   The exact currency precision, rounding mode and tax display
-    conventions remain to be confirmed.
+-   Grand total equals subtotal plus tax, without additional financial offsets.
+-   Confirmed on 2026-12-09: PKR, two decimal places and Asia/Karachi are
+    initial preferences. Currency, printed decimal display (0-2 places) and
+    timezone are configurable per firm. Stored financial values retain two
+    decimal places. Existing half-up rounding is preserved; any alternative
+    commercial rounding/tax policy still requires an explicit decision.
 
 ## 10. Delivery Challan visibility
 
@@ -151,5 +155,12 @@ Do not invent these rules: - Payment collection or paid/partial/unpaid
 statuses. - Approval workflow. - Document lifecycle statuses beyond what
 is needed for safe saving/issuing. - Credit notes, returns or
 cancellations. - Tax regime and jurisdiction-specific tax
-calculations. - Currency and decimal precision. - Date format and
-financial-year definition. - Signature requirements and legal wording.
+calculations. - Alternative financial precision/rounding policies beyond
+the confirmed configurable defaults. - Date format and financial-year definition. - Signature requirements and legal wording.
+
+## Line-item simplification (2026-12-09)
+
+The user removed Type, Unit and Source throughout editors, catalogue, generated
+documents and persisted schema. All items share one line model; tax is explicit.
+OCR correction/conflict safeguards remain transient editor state; PO/quotation
+relationships and original files remain intact.

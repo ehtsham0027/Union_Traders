@@ -11,6 +11,14 @@ const envSchema = z.object({
   PUBLIC_WEB_ROOT: z.string().optional(),
   OCR_URL: z.string().url().default("https://ocr.mlkdevelopers.online/ocr"),
   OCR_API_TOKEN: z.string().optional(),
+  APP_URL: z.preprocess(value => value === "" ? undefined : value, z.string().url().optional()),
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_SECURE: z.enum(["true", "false"]).default("false"),
+  SMTP_USER: z.string().optional(), SMTP_PASSWORD: z.string().optional(),
+  SMTP_FROM: z.preprocess(value => value === "" ? undefined : value, z.string().email().optional()),
+  SERVE_FRONTEND: z.enum(["true", "false"]).default("false"),
+  LOCAL_MAILBOX: z.enum(["true", "false"]).default("false"),
 });
 
 const parsed = envSchema.safeParse(process.env);

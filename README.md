@@ -1,100 +1,54 @@
 # Union Traders Business Suite
 
-A responsive React + TypeScript application with a Node.js + Express API foundation, designed around the approved navy, white and champagne-gold corporate visual direction.
+Multi-firm transaction and business document management using React, TypeScript,
+Vite, Express, Knex and MySQL/MariaDB. The Transactions workspace contains
+Transactions, Quotations and Purchase Orders tabs. Every confirmed transaction
+owns exactly one Bill, Invoice and Delivery Challan.
 
-## Included frontend screens
-
-- Login (demo-only until the authentication milestone)
-- Dashboard
-- Bills, Invoices, Delivery Challans and Quotations
-- Purchase Orders with live BuildTrack OCR, review and draft bill creation
-- Customers, Products & Services and Firms
-- Reports, Settings and Recycle Bin
-- Reusable responsive navigation, modal forms, searchable dropdowns and data tables
-- First-run database installation wizard
-
-## Technology
-
-- Frontend: React, TypeScript and Vite
-- Backend: Node.js, Express and TypeScript
-- Database: MySQL / MariaDB
-- Query builder and migrations: Knex.js + mysql2
-- Validation: Zod
-- Security foundation: Helmet, restricted CORS, installation-key protection and rate limiting
+Start manually, review an uploaded PO, or convert a quotation. New customers and
+catalogue items register atomically with the documents. Tax is entered explicitly;
+saved prices remain historical snapshots. PO number plus original PO date is
+the workspace-wide duplicate identity. Preview, print and download use the same
+generated PDF; original POs always use retained private files.
 
 ## Local setup
 
-1. Extract the project and open its root folder in VS Code.
-2. Install all frontend and backend dependencies from the project root:
+1. Run `npm install` at the repository root with Node >=20.19.
+2. For a new checkout, copy `server/.env.example` to `server/.env` and configure
+   independent INSTALLATION_SECRET and APP_ENCRYPTION_KEY values. The encryption
+   key must contain 64 hexadecimal characters. Preserve the existing local .env.
+3. Create an empty database using your local MySQL/MariaDB administration tool.
+4. Run `npm run dev`, open http://localhost:5173 and complete database setup.
+   A database account without a password may leave the password blank.
+5. Create the first Super Admin interactively using the installation key.
 
-   ```bash
-   npm install
-   ```
+No default account or business data is seeded. The local test installation was
+reset on 2026-12-09 at the user's request. There is one fresh-install schema;
+old databases are not automatically converted.
 
-3. Copy `server/.env.example` to `server/.env`.
-4. Generate two separate secrets. Run this command twice from the project root:
+For local recovery set APP_URL=http://localhost:5173 and LOCAL_MAILBOX=true with
+NODE_ENV=development. Forgot password offers a local email inbox. Configure
+OCR_URL and OCR_API_TOKEN server-side for BuildTrack OCR. Never put secrets in
+React or source control. Public hosting migration is deferred.
 
-   ```bash
-   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-   ```
-
-   Put the first output into `INSTALLATION_SECRET` and the second into `APP_ENCRYPTION_KEY` in `server/.env`. The encryption key must be 64 hexadecimal characters. Keep both values private.
-5. Start the frontend and API together:
-
-   ```bash
-   npm run dev
-   ```
-
-6. Open the Vite URL shown in the terminal, normally `http://localhost:5173`.
-
-The Vite development server proxies `/api` requests to the Express API on port `3001`.
-
-## First-run database installation
-
-1. In cPanel, create a MySQL/MariaDB database and a dedicated database user.
-2. Grant that database user privileges on the database you created. Do not use a global/root account.
-3. In the application setup wizard, enter the database host, port, database name, username and password. You may use any database you created and granted to that user; the application does not hard-code a database name or username.
-4. Enter the `INSTALLATION_SECRET` from `server/.env`.
-5. Select **Test connection**. If successful, select **Install database**.
-
-The installer runs versioned migrations and stores the connection details encrypted on the server using AES-256-GCM. Database credentials and the encryption key are never returned to React. The installer is locked after successful installation. If the server is forcibly terminated during installation and leaves a stale `installation.lock`, verify no install is running before removing that lock file from the private data directory. The installer does not create cPanel databases/users and does not drop, rename or overwrite existing tables.
-
-The initial migration creates only these application foundation tables:
-
-- `uts_installation_meta`
-- `uts_app_settings`
-- `uts_audit_events`
-- `uts_knex_migrations` (Knex migration history)
-
-The business tables will be added in later milestones after their relationships and constraints are implemented.
-
-## API endpoints in this milestone
-
-- `GET /api/health` — API health and installation flag.
-- `GET /api/installation/status` — first-run installation status.
-- `POST /api/installation/test-connection` — tests submitted database credentials without saving them.
-- `POST /api/installation/install` — runs the foundation migrations and securely stores the database connection.
-
-The two POST endpoints require the `X-Installation-Key` header. The key is entered at runtime in the setup wizard; it is not embedded in the frontend bundle.
-
-## Build and type-check
+## Verification
 
 ```bash
 npm run typecheck
 npm run build
+npm test --workspace server
+npm run test:ui
 ```
 
-## cPanel deployment preparation
+Tests use generated, isolated MySQL databases and synthetic records, then remove
+them. They do not seed the application. The test database account needs database
+create/drop privileges. AUTH_TEST_MYSQL_HOST/PORT/USER/PASSWORD override
+localhost:3306/root/empty password. Browser tests use installed Chrome by default;
+PLAYWRIGHT_CHANNEL overrides its channel.
 
-- Use cPanel **Setup Node.js App** and select a supported runtime. The project blueprint records Node.js `24.22.3` as the recommended selector option; verify the actual runtime assigned to the application.
-- Keep the Node application root and `PRIVATE_DATA_DIR` outside `public_html`.
-- Set `INSTALLATION_SECRET`, `APP_ENCRYPTION_KEY`, `PRIVATE_DATA_DIR`, `PUBLIC_WEB_ROOT`, `NODE_ENV`, `PORT` and `FRONTEND_ORIGIN` as server-side environment variables in cPanel.
-- `APP_ENCRYPTION_KEY` must be a randomly generated 32-byte value encoded as 64 hexadecimal characters. Back it up securely: losing it makes the stored database configuration unreadable.
-- Do not upload a populated `.env` file or put secrets in source control or the frontend.
-- Use HTTPS for the public application.
+See [implementation report](docs/TRANSACTION-REDESIGN.md),
+[API contract](docs/API.md), [server operations](server/README.md) and
+[deployment](docs/DEPLOYMENT.md).
 
-See `server/README.md` and `docs/phase-1-blueprint/` for more detail.
-
-## Current development boundary
-
-The application includes database installation, administrator setup, real login/profile/password APIs, persisted directory/document records and BuildTrack OCR for converting reviewed purchase orders into draft bills. Fresh installations start with no demo business data or default account. Configure OCR_URL and OCR_API_TOKEN on the server; see server/README.md for the upload/review workflow and API endpoints. Advanced roles, configurable numbering, printing and exports remain future work.
+The dedicated two-column Transaction/Quotation editors, inline OCR review and
+validation results are documented in [docs/EDITOR-REDESIGN.md](docs/EDITOR-REDESIGN.md).

@@ -3,7 +3,7 @@ import { Download, Plus, RefreshCw, Search, SlidersHorizontal } from "lucide-rea
 import { Modal } from "../components/Modal";
 import { SearchableSelect } from "../components/SearchableSelect";
 import { DataTable, StatusPill, type TableColumn } from "../components/DataTable";
-import { businessRequest, useWorkspace } from "../business";
+import { businessRequest, useWorkspace, useRecordList, exportRecords, type BusinessRecord } from "../business";
 import type { MasterRow, PageKey } from "../types";
 
 const titles: Record<"customers" | "products" | "firms", { title: string; description: string; singular: string }> = {
@@ -15,9 +15,12 @@ const titles: Record<"customers" | "products" | "firms", { title: string; descri
 export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (message: string) => void }) {
   const key = page as "customers" | "products" | "firms";
   const meta = titles[key];
-  const { active, firms, error: loadError, refresh } = useWorkspace();
-  const rows = active.filter(row => row.kind === key) as MasterRow[];
+  const { active, firms, capabilities } = useWorkspace(true);
+  const [sort, setSort] = useState("name"), [direction, setDirection] = useState<"asc" | "desc">("asc");
+  const [listPage, setListPage] = useState(1), [pageSize, setPageSize] = useState(25);
   const [query, setQuery] = useState("");
+  const [dirty, setDirty] = useState(false);
+  const closeForm = () => { if (!dirty || window.confirm("Discard unsaved directory changes?")) setModal(false); };
   const [modal, setModal] = useState(false);
   const [editing, setEditing] = useState<MasterRow | null>(null);
   const [name, setName] = useState("");
@@ -25,17 +28,25 @@ export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (mes
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [firm, setFirm] = useState((firms[0] || ""));
-  const [unit, setUnit] = useState("Unit");
   const [price, setPrice] = useState("0");
+  const [firmIds, setFirmIds] = useState<string[]>([]);
+  const [prices, setPrices] = useState<Record<string, number>>({});
+  const [logoDataUrl, setLogoDataUrl] = useState("");
+  const [address, setAddress] = useState("");
+  const [taxNumber, setTaxNumber] = useState("");
+  const [view, setView] = useState<MasterRow | null>(null);
+  const [showColumns, setShowColumns] = useState(false);
+  const [hidden, setHidden] = useState<string[]>([]);
   const [error, setError] = useState("");
-  const filtered = useMemo(() => rows.filter((r) => [r.id, r.name, r.contact || "", r.email || ""].join(" ").toLowerCase().includes(query.toLowerCase())), [rows, query]);
+  const { records, total, error: loadError, refresh } = useRecordList({ kind: key, q: query, page: listPage, pageSize, sort, direction });
+  const filtered = records as MasterRow[];
 
-  const openNew = () => { setEditing(null); setName(""); setContact(""); setPhone(""); setEmail(""); setFirm((firms[0] || "")); setUnit("Unit"); setPrice("0"); setError(""); setModal(true); };
-  const openEdit = (row: MasterRow) => { setEditing(row); setName(row.name); setContact(row.contact || ""); setPhone(row.phone || ""); setEmail(row.email || ""); setFirm(row.firm || (firms[0] || "")); setUnit(row.unit || "Unit"); setPrice(String(row.price || 0)); setError(""); setModal(true); };
+  const openNew = () => { setDirty(false); setEditing(null); setName(""); setContact(""); setPhone(""); setEmail(""); setFirm((firms[0] || "")); setPrice("0"); setFirmIds([]); setPrices({}); setLogoDataUrl(""); setAddress(""); setTaxNumber(""); setError(""); setModal(true); };
+  const openEdit = (row: MasterRow) => { setDirty(false); setEditing(row); setName(row.name); setContact(row.contact || ""); setPhone(row.phone || ""); setEmail(row.email || ""); setFirm(row.firm || (firms[0] || "")); setPrice(String(row.price || 0)); const details = row as BusinessRecord; setFirmIds(details.firmIds || []); setPrices(details.prices || {}); setLogoDataUrl(details.logoDataUrl || ""); setAddress(details.address || ""); setTaxNumber(details.taxNumber || ""); setError(""); setModal(true); };
   const save = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) { setError("Name is required."); return; }
-    const record: Omit<MasterRow, "id"> = { name, contact, phone, email, firm, unit, price: Number(price), category: key === "products" ? "Part" : undefined, status: "Active" };
+    const record = { name, contact, phone, email, firm: firmIds.length ? active.filter(row => firmIds.includes(row.id)).map(row => row.name).join(", ") : "All firms", firmIds, prices, logoDataUrl, address, taxNumber, price: Number(price), status: "Active" };
     try {
       await businessRequest(editing ? `records/${editing.id}` : `records/${key}`, record, editing ? "PATCH" : "POST");
       setModal(false); onToast(`${meta.singular} ${editing ? "updated" : "added"}.`);
@@ -52,8 +63,6 @@ export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (mes
   ] : key === "products" ? [
     { key: "id", label: "Code", render: (r) => <span className="muted-code">{r.id}</span> },
     { key: "name", label: "Product / service", render: (r) => <strong className="table-primary">{r.name}</strong> },
-    { key: "category", label: "Type" },
-    { key: "unit", label: "Unit" },
     { key: "price", label: "Base price", render: (r) => <strong>Rs. {(r.price || 0).toLocaleString("en-PK")}</strong> },
     { key: "status", label: "Status", render: (r) => <StatusPill value={r.status || "Active"}/> },
   ] : [
@@ -66,24 +75,26 @@ export function MasterDataPage({ page, onToast }: { page: PageKey; onToast: (mes
   ];
 
   return <div className="page-stack">
-    <div className="page-title-row"><div><span className="eyebrow">DIRECTORY MANAGEMENT</span><h1>{meta.title}</h1><p>{meta.description}</p></div><button className="btn btn-primary" onClick={openNew}><Plus size={17}/> Add {meta.singular}</button></div>
+    <div className="page-title-row"><div><p>{meta.description}</p></div>{capabilities.superAdmin && <button className="btn btn-primary" onClick={openNew}><Plus size={17}/> Add {meta.singular}</button>}</div>
     {loadError && <div className="form-error" role="alert">{loadError}</div>}
     <div className="panel table-panel">
-      <div className="table-toolbar"><div className="table-search"><Search size={16}/><input placeholder={`Search ${meta.title.toLowerCase()}...`} value={query} onChange={(e) => setQuery(e.target.value)}/></div><div className="toolbar-filters"><button className="icon-button toolbar-icon" title="Refresh" onClick={() => void refresh()}><RefreshCw size={16}/></button><button className="icon-button toolbar-icon" title="Columns" onClick={() => onToast("Column settings will be available in a later build.")}><SlidersHorizontal size={17}/></button><button className="icon-button toolbar-icon" title="Export" onClick={() => onToast("Export will be connected to the backend.")}><Download size={16}/></button></div></div>
-      <div className="table-context"><span><strong>{filtered.length}</strong> records</span><span className="firm-context">Shared directory · Firm-aware pricing</span></div>
-      <DataTable rows={filtered} columns={columns} onView={(r) => onToast(`${r.name} · ${r.id}`)} onEdit={openEdit} onDelete={async (r) => { if (window.confirm(`Move ${r.name} to the Recycle Bin?`)) { try { await businessRequest(`records/${r.id}`, undefined, "DELETE"); onToast("Record moved to the Recycle Bin."); } catch (error) { onToast(error instanceof Error ? error.message : "Could not delete record."); } } }}/>
+      <div className="table-toolbar"><div className="table-search"><Search size={16}/><input placeholder={`Search ${meta.title.toLowerCase()}...`} value={query} onChange={(e) => { setQuery(e.target.value); setListPage(1); }}/></div><div className="toolbar-filters"><button className="icon-button toolbar-icon" title="Refresh" onClick={() => void refresh()}><RefreshCw size={16}/></button><button className="icon-button toolbar-icon" title="Columns" onClick={() => setShowColumns(!showColumns)}><SlidersHorizontal size={17}/></button><button className="icon-button toolbar-icon" title="Export" onClick={() => { void exportRecords(key, { q: query }).catch(error => onToast(error.message)); }}><Download size={16}/></button></div></div>
+      {showColumns && <div className="toolbar-filters">{columns.map(column => <label className="check-label" key={String(column.key)}><input type="checkbox" checked={!hidden.includes(String(column.key))} onChange={e => setHidden(prev => e.target.checked ? prev.filter(key => key !== column.key) : [...prev, String(column.key)])}/>{column.label}</label>)}</div>}
+      <div className="table-context"><span><strong>{total}</strong> records</span><span className="firm-context">Shared directory · Firm-aware pricing</span></div>
+      <DataTable allowed={() => capabilities.superAdmin} rows={filtered} columns={columns.filter(column => !hidden.includes(String(column.key)))} sorting={{ key: sort, direction, onChange: (key, value) => { setSort(key); setDirection(value); setListPage(1); } }} pagination={{ page: listPage, pageSize, total, onChange: (page, size) => { setListPage(page); setPageSize(size); } }} onView={setView} onEdit={openEdit} onDelete={async (r) => { if (window.confirm(`Move ${r.name} to the Recycle Bin?`)) { try { await businessRequest(`records/${r.id}`, undefined, "DELETE"); onToast("Record moved to the Recycle Bin."); } catch (error) { onToast(error instanceof Error ? error.message : "Could not delete record."); } } }}/>
     </div>
-    <Modal open={modal} onClose={() => setModal(false)} title={`${editing ? "Edit" : "Add"} ${meta.singular}`} subtitle="Keep your shared directory clean and up to date." size="lg" footer={<><button className="btn btn-outline" onClick={() => setModal(false)}>Cancel</button><button className="btn btn-primary" onClick={() => document.getElementById("master-submit")?.click()}>{editing ? "Save changes" : "Save record"}</button></>}>
-      <form className="form-grid" onSubmit={save}>
+    <Modal open={modal} onClose={closeForm} title={`${editing ? "Edit" : "Add"} ${meta.singular}`} subtitle="Keep your shared directory clean and up to date." size="lg" footer={<><button className="btn btn-outline" onClick={closeForm}>Cancel</button><button className="btn btn-primary" onClick={() => document.getElementById("master-submit")?.click()}>{editing ? "Save changes" : "Save record"}</button></>}>
+      <form className="form-grid" onChange={() => setDirty(true)} onSubmit={save}>
         <div className="form-section-heading full-span"><span>01</span><div><strong>Basic information</strong><small>Enter the main details for this record.</small></div></div>
         <div className="field full-span"><label>{key === "products" ? "Product / service name" : key === "firms" ? "Firm name" : "Customer name"} <em>*</em></label><input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter name"/></div>
         {key !== "products" && <><div className="field"><label>Contact person / office</label><input className="input" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Contact name"/></div><div className="field"><label>Phone</label><input className="input" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+92 ..."/></div><div className="field full-span"><label>Email address</label><input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com"/></div></>}
-        {key === "customers" && <SearchableSelect label="Associated firm" value={firm} options={["All firms", ...firms]} onChange={setFirm}/>}
-        {key === "products" && <><div className="field"><label>Unit</label><input className="input" value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="Bag, Kg, Cft..."/></div><div className="field"><label>Base price (Rs.)</label><input className="input" type="number" value={price} onChange={(e) => setPrice(e.target.value)}/></div><div className="form-note full-span"><span>✦</span> Services can be marked tax-free in the full product editor. Firm-specific prices are configured separately.</div></>}
-        {key === "firms" && <div className="form-note full-span"><span>✦</span> Each firm can have its own logo, document layouts, typography and numbering sequences.</div>}
+        {key === "customers" && <fieldset className="full-span"><legend>Associated firms</legend><small>Leave all unchecked for all firms.</small>{active.filter(row => row.kind === "firms").map(row => <label className="check-label" key={row.id}><input type="checkbox" checked={firmIds.includes(row.id)} onChange={e => setFirmIds(prev => e.target.checked ? [...prev, row.id] : prev.filter(id => id !== row.id))}/>{row.name}</label>)}</fieldset>}
+        {key === "products" && <><div className="field"><label>Base price (Rs.)</label><input className="input" type="number" value={price} onChange={(e) => setPrice(e.target.value)}/></div><fieldset className="full-span"><legend>Firm-specific prices (optional)</legend>{active.filter(row => row.kind === "firms").map(row => <div className="field" key={row.id}><label>{row.name}</label><input className="input" type="number" min="0" step="0.01" placeholder="Use base price" value={prices[row.id] ?? ""} onChange={e => setPrices(prev => { const next = { ...prev }; if (e.target.value === "") delete next[row.id]; else next[row.id] = Number(e.target.value); return next; })}/></div>)}</fieldset></>}
+        {key === "firms" && <><div className="field full-span"><label>Firm logo (PNG, JPEG or WebP, up to 64 KB)</label><input className="input" type="file" accept="image/png,image/jpeg,image/webp" onChange={e => { const file = e.target.files?.[0]; if (!file) return; if (file.size > 64 * 1024 || !["image/png", "image/jpeg", "image/webp"].includes(file.type)) { setError("Choose a PNG, JPEG or WebP logo smaller than 64 KB."); return; } const reader = new FileReader(); reader.onload = () => { const image=new Image();image.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,320/image.width,120/image.height);canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));const ctx=canvas.getContext('2d');if(!ctx){setError('Could not read this logo.');return;}ctx.drawImage(image,0,0,canvas.width,canvas.height);const png=canvas.toDataURL('image/png');if(png.length>89000){setError('Choose a smaller logo for printing.');return;}setLogoDataUrl(png);setDirty(true);};image.onerror=()=>setError('Choose a valid image file.');image.src=String(reader.result); }; reader.readAsDataURL(file); }}/>{logoDataUrl && <><img src={logoDataUrl} alt="Firm logo preview" style={{ maxWidth: 160, maxHeight: 80 }}/><button type="button" className="btn btn-outline" onClick={() => { setLogoDataUrl(""); setDirty(true); }}>Remove logo</button></>}</div><div className="field full-span"><label>Legal / postal address</label><textarea className="input" value={address} onChange={e => setAddress(e.target.value)}/></div><div className="field"><label>Tax registration / NTN</label><input className="input" value={taxNumber} onChange={e => setTaxNumber(e.target.value)}/></div></>}
         {error && <div className="form-error full-span">{error}</div>}
         <button id="master-submit" type="submit" hidden/>
       </form>
     </Modal>
+    <Modal open={!!view} onClose={() => setView(null)} title="Directory details">{view && <div className="detail-list">{Object.entries(view).filter(([key, value]) => !["kind", "items", "deleted"].includes(key) && value != null).map(([key, value]) => <div key={key}><span>{key}</span><strong>{typeof value === "object" ? JSON.stringify(value) : String(value)}</strong></div>)}</div>}</Modal>
   </div>;
 }

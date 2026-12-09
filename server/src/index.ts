@@ -4,7 +4,7 @@ import { migrateInstalledApplication } from "./services/installation.service.js"
 
 await migrateInstalledApplication();
 
-const server = app.listen(env.PORT, "0.0.0.0", () => {
+const server = app.listen(env.PORT, env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1", () => {
   console.log(`Union Traders API listening on port ${env.PORT} (${env.NODE_ENV})`);
 });
 

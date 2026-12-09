@@ -1,5 +1,33 @@
 # Logical Database Design
 
+## Current implemented schema (2026-12-09)
+
+The current fresh-install baseline is
+`server/migrations/202612090001_application_schema.cjs`. The user authorized
+resetting local test data and removing old migration/compatibility support.
+The remaining sections are design requirements; this paragraph and the actual
+baseline define implemented table names.
+
+Typed entities are `uts_firms`, `uts_customers`, `uts_catalogue_items`,
+`uts_customer_firms`, `uts_catalogue_firms`, `uts_quotations` and
+`uts_quotation_lines`. `uts_transactions` owns DECIMAL commercial totals,
+`uts_transaction_lines`; explicit
+`uts_transaction_documents` links one Bill/Invoice/DC per transaction.
+Transactions reference typed firm/customer/source quotation entities and retained
+OCR extraction IDs. `uts_business_records` is the shared record registry and
+document projection store; JSON is also retained for historical snapshots.
+
+`uts_ocr_extractions` stores source PO metadata, estimated values, its explicit
+PO registry ID, private file path/checksum, durable state and unfinished review.
+`uts_ocr_attempts` retains processing evidence; `uts_upload_identities` coordinates
+same-file processing. PO records exist at upload time, before conversion.
+
+Numbering/settings, document reservations, record versions, creation idempotency,
+audit, users/sessions/recovery and encrypted installation configuration remain.
+Fresh installation contains no business records or default account. There is no
+runtime relationship repair or name-based linking. Future deployed changes use
+new versioned migrations. See [implementation report](TRANSACTION-REDESIGN.md).
+
 ## 1. Database configuration requirement
 
 The application must not hard-code a database name or database username.
@@ -111,9 +139,6 @@ Catalogue changes must not rewrite historical transaction lines.
                                                       tax_amount, line_total,
                                                       sort_order
 
-  `transaction_adjustments`   Explicit                id, transaction_id,
-                              rounding/financial      label, amount, reason,
-                              adjustments             created_by
   ----------------------------------------------------------------------------
 
 A transaction is the canonical source of shared commercial data. The
@@ -255,3 +280,29 @@ confirmation and a recorded audit event.
     a verified backup, connection test, migration compatibility check
     and explicit confirmation.
 -   Never overwrite or drop an existing database automatically.
+
+## Two-column editor migration
+
+`202612090002_editor_sources.cjs` adds quotation idempotency, internal notes and quotation PO
+association. This additive migration preserves current records; startup applies
+pending migrations. See [editor report](EDITOR-REDESIGN.md).
+
+## Line-item attribute removal
+
+The fresh schema omits item type, measurement unit and field-source storage.
+Migration `202612090003_remove_line_attributes.cjs` removes existing columns/table
+and JSON metadata without resetting records or recalculating historical totals.
+Raw OCR evidence and PO/quotation relationships are retained.
+
+Due Date and Reference / Project were subsequently removed throughout the
+application. Fresh migrations omit them; `202612090004_remove_due_project.cjs`
+cleans existing columns and saved metadata without resetting business records.
+
+## Tax defaults and total storage
+
+The per-firm default tax percentage is `defaultTaxRate` in
+`uts_firm_settings.data`, validated by the settings API. Defaults do not mutate
+historical line rates. Grand total is subtotal plus tax.
+`202612100001_remove_adjustments.cjs` drops obsolete financial-offset storage and
+cleans saved JSON and versions, recalculating typed and linked totals. Fresh
+schema migrations omit the obsolete tables and column entirely.

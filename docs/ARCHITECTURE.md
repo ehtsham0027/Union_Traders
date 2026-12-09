@@ -1,5 +1,23 @@
 # Solution Architecture
 
+## Current implementation (2026-12-09)
+
+The existing React/TypeScript/Vite and Express/Knex architecture is retained.
+Reusable custom components and CSS preserve the approved design; proposed UI
+libraries in the original stack table were not introduced as a rewrite.
+The sidebar has one Transactions workspace with three persistent internal tabs.
+Canonical transaction services own all three creation paths and shared updates;
+typed master/source relationships and DECIMAL lines enforce integrity.
+Shared OCR normalization lives in server/src/shared/ocr.ts and is re-exported to
+the frontend. PDFKit supplies one renderer for preview, print and real download,
+without a runtime browser/native dependency. Old API/navigation aliases and
+runtime repair were removed after the authorized fresh test reset. See
+[current implementation](TRANSACTION-REDESIGN.md) for the exact scope and tests.
+
+The latest main creation/editing workflows use a shared full-page two-column
+DocumentEditor. OCR merge/evidence is separated into editor-model; calculation
+and PDF preview remain backend services. See [editor delivery](EDITOR-REDESIGN.md).
+
 ## 1. Selected stack
 
   -----------------------------------------------------------------------

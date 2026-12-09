@@ -73,7 +73,7 @@ one firm.
     prices.
 -   Catalogue price changes must not retroactively change saved
     documents.
--   Services are tax-free.
+-   Item tax is explicit; no automatic classification-based exemption applies.
 -   No stock quantity, warehouse, reorder or inventory movement
     features.
 
@@ -165,9 +165,9 @@ presentation only; it must not delete transaction data.
     automatically.
 -   Allow controlled manual corrections to tax percentages and tax
     amounts.
--   Allow explicit rounding/financial adjustments.
+-   Prefill each new item with the configurable per-firm default tax rate.
 -   Recalculate dependent values consistently.
--   Services are tax-free.
+-   Item tax is explicit; no automatic classification-based exemption applies.
 -   Use decimal-safe arithmetic; do not use JavaScript floating-point
     arithmetic for persisted financial calculations.
 

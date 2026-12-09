@@ -1,0 +1,12 @@
+import {rm} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {relative,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const output=resolve(root,'dist');
+if(relative(root,output)!=='dist')throw new Error('Unexpected build output path.');
+await rm(output,{recursive:true,force:true});
+const compiler=fileURLToPath(new URL('../../node_modules/typescript/bin/tsc',import.meta.url));
+const result=spawnSync(process.execPath,[compiler,'-p',resolve(root,'tsconfig.json')],{stdio:'inherit',cwd:root});
+if(result.error)throw result.error;
+process.exitCode=result.status??1;

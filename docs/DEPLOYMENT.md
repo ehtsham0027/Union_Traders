@@ -1,5 +1,24 @@
 # Deployment Plan --- cPanel Shared Hosting
 
+## Current target: localhost (2026-12-09)
+
+The user has deferred hosting migration. Run `npm run dev` from the repository
+root and open `http://localhost:5173`; the API listens on loopback port 3001.
+Use APP_URL=http://localhost:5173 and LOCAL_MAILBOX=true for local password-reset
+delivery through the login screen's local inbox. Keep NODE_ENV=development.
+The user authorized a fresh local reset. Existing test accounts, business data
+and active private uploads were cleared. The application now installs one clean
+baseline schema and initializes its first Super Admin interactively. The older
+migration chain, unversioned API aliases and runtime record repair were removed.
+
+Local build, isolated database integration, encrypted backup/restore and real
+API browser acceptance have been verified. The hosting instructions below are
+for a future migration and do not represent an executed production deployment.
+The implemented startup wrapper is `server/app.cjs`; optional
+SERVE_FRONTEND=true serves the built frontend through Node. Use SMTP and a
+public HTTPS APP_URL for production recovery; the local inbox is disabled there.
+See [current status](IMPLEMENTATION-STATUS.md) and [operations](../server/README.md).
+
 ## 1. Verified hosting information
 
 From the user's cPanel/terminal: - Hosting type: shared hosting with
@@ -32,8 +51,8 @@ using the version selected for the deployment. 3. Prefer Node.js 24.22.3
 if dependency compatibility and cPanel runtime tests pass. 4. Set
 application mode to Production. 5. Choose a dedicated application root
 outside the public web root. 6. Choose the application URL/subdomain. 7.
-Set the startup file according to the final build output (planned
-wrapper: `app.js`). 8. Configure environment variables. 9. Install
+Set the startup file to the implemented `app.cjs` wrapper with server as the
+application root. 8. Configure environment variables. 9. Install
 production dependencies using the cPanel-provided application
 environment. 10. Build the React frontend and TypeScript backend. 11.
 Restart the application and verify the health endpoint.

@@ -1,10 +1,7 @@
+export type DocumentKind = "bills" | "invoices" | "delivery-challans" | "quotations" | "purchase-orders";
 export type PageKey =
+  | "transactions"
   | "dashboard"
-  | "bills"
-  | "invoices"
-  | "delivery-challans"
-  | "quotations"
-  | "purchase-orders"
   | "customers"
   | "products"
   | "firms"
@@ -31,8 +28,6 @@ export type MasterRow = {
   email?: string;
   phone?: string;
   firm?: string;
-  category?: string;
-  unit?: string;
   price?: number;
   status?: string;
 };

@@ -1,13 +1,18 @@
-import { FileBarChart } from "lucide-react";
-import { useWorkspace } from "../business";
-
-export function Reports({ firm, onToast }: { firm: string; onToast: (message: string) => void }) {
-  const { active, error } = useWorkspace();
-  const types = [["bills", "Bills"], ["invoices", "Invoices"], ["delivery-challans", "Delivery challans"], ["quotations", "Quotations"]];
-  const documents = active.filter(row => types.some(([key]) => key === row.kind) && (!firm || row.firm === firm));
-  return <div className="page-stack"><div className="page-title-row"><div><span className="eyebrow">BUSINESS INSIGHTS</span><h1>Reports & analytics</h1><p>Saved document totals for {firm || "all firms"}.</p></div></div>
-    {error && <div className="form-error" role="alert">{error}</div>}
-    <div className="report-kpis">{types.map(([key, label]) => { const rows = documents.filter(row => row.kind === key); return <div className="panel report-kpi" key={key}><span>{label}</span><strong>{rows.length}</strong><small>Rs. {rows.reduce((sum, row) => sum + (row.amount || 0), 0).toLocaleString("en-PK")}</small></div>; })}</div>
-    {!documents.length && <div className="panel report-note"><FileBarChart size={19}/><div><strong>No report data yet</strong><span>Reports will show your saved documents once you add them.</span></div></div>}
-  </div>;
+import {useState} from 'react';
+import {Download,RefreshCw,Search} from 'lucide-react';
+import {useWorkspace,useRecordList,useSavedState,exportRecords} from '../business';
+import {DataTable,StatusPill} from '../components/DataTable';
+import {SearchableSelect} from '../components/SearchableSelect';
+import {DocumentPreview,type RelatedDocument} from '../components/DocumentPreview';
+import {TransactionDetails} from '../components/TransactionDetails';
+export function Reports({firm,onToast}:{firm:string;onToast:(m:string)=>void}){
+  const {active,error,formatTotals,formatAmount,metrics}=useWorkspace('summary');
+  const types:Record<string,string>={bills:'Transactions',invoices:'Invoices','delivery-challans':'Delivery Challans',quotations:'Quotations','purchase-orders':'Purchase Orders'};
+  const [kind,setKind]=useSavedState('report:kind','bills'),[q,setQ]=useSavedState('report:q',''),[from,setFrom]=useSavedState('report:from',''),[to,setTo]=useSavedState('report:to','');
+  const [page,setPage]=useSavedState('report:page',1),[size,setSize]=useSavedState('report:size',25),[sort,setSort]=useSavedState('report:sort','date'),[direction,setDirection]=useSavedState<'asc'|'desc'>('report:direction','desc');
+  const [preview,setPreview]=useState<RelatedDocument|null>(null),[transaction,setTransaction]=useState<string|null>(null);
+  const firmId=active.find(r=>r.kind==='firms'&&r.name===firm)?.id||'';
+  const list=useRecordList({kind,firmId,q,from,to,page,pageSize:size,sort,direction});
+  const summaries=metrics.filter(row=>!firm||row.firmId===firmId).map(row=>({...row,id:row.firmId,amount:Number(row.amount),firm:active.find(f=>f.id===row.firmId)?.name}));
+  return <div className="page-stack"><div className="page-title-row"><div><p>Commercial totals count each transaction once.</p></div></div>{(error||list.error)&&<div className="form-error">{error||list.error}</div>}<div className="report-kpis">{['bills','quotations','purchase-orders'].map(key=><div className="panel report-kpi" key={key}><span>{types[key]}</span><strong>{summaries.filter(r=>r.kind===key).reduce((s,r)=>s+r.count,0)}</strong>{key!=='purchase-orders'&&<small>{formatTotals(summaries.filter(r=>r.kind===key))}</small>}</div>)}</div><div className="panel table-panel"><div className="table-toolbar"><SearchableSelect label="Report type" value={types[kind]} options={Object.values(types)} onChange={value=>{setKind(Object.keys(types).find(key=>types[key]===value)||'bills');setPage(1);}}/><div className="table-search"><Search size={16}/><input aria-label="Search report" value={q} onChange={e=>{setQ(e.target.value);setPage(1);}} placeholder="Search references or customer…"/></div><button className="icon-button" title="Refresh report" onClick={list.refresh}><RefreshCw size={16}/></button><button className="btn btn-outline" onClick={()=>void exportRecords(kind,{firmId,q,from,to}).catch(e=>onToast(e.message))}><Download size={15}/> Export CSV</button></div><div className="form-grid report-filters"><div className="field"><label>From date</label><input className="input" type="date" value={from} onChange={e=>{setFrom(e.target.value);setPage(1);}}/></div><div className="field"><label>To date</label><input className="input" type="date" value={to} onChange={e=>{setTo(e.target.value);setPage(1);}}/></div></div><DataTable loading={list.loading} rows={list.records} columns={[{key:'number',label:kind==='bills'?'Bill Number':'Document Number'},{key:'date',label:'Date'},{key:'firm',label:'Firm'},{key:'customer',label:'Customer'},{key:'po',label:'PO reference'},{key:'amount',label:'Grand Total',render:row=>formatAmount(Number(row.amount),row.firm||'')},{key:'status',label:'Status',render:row=><StatusPill value={row.status||'Draft'}/>}]} pagination={{page,pageSize:size,total:list.total,onChange:(p,s)=>{setPage(p);setSize(s);}}} sorting={{key:sort,direction,onChange:(key,dir)=>{setSort(key);setDirection(dir);setPage(1);}}} onView={row=>{if(kind==='bills')setTransaction(row.transactionId!);else if(kind==='purchase-orders')setPreview({id:row.sourceExtractionId!,kind,number:row.number});else setPreview({id:row.id,kind,number:row.number});}}/></div><DocumentPreview document={preview} onClose={()=>setPreview(null)} onToast={onToast}/><TransactionDetails id={transaction} onClose={()=>setTransaction(null)} onToast={onToast}/></div>;
 }

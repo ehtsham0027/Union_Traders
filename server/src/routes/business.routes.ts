@@ -1,17 +1,33 @@
+import {createHash} from "node:crypto";
+import {validateEditorSource} from "../services/editor-metadata.service.js";
+import {registerTransactionMasters} from "../services/master-registration.service.js";
+import {queryExtractions} from "../services/ocr-query.service.js";
+import { intakePdf, processExtraction, syncPurchaseOrder } from '../services/ocr-intake.service.js';
+import { registerMaster,assertMasterIdentity } from '../services/master-registration.service.js';
+import { unlink } from "node:fs/promises";
+import { resolve } from "node:path";
+import { privateDataDirectory } from "../services/database-config.service.js";
 import express, { Router, type Request, type Response, type NextFunction } from "express";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import { getDatabase } from "../database/knex.js";
 import { findSession } from "./auth.routes.js";
-import { extractPurchaseOrder, OcrError } from "../services/ocr.service.js";
+import { OcrError } from "../services/ocr.service.js";
 import { env } from "../config/env.js";
 import { nextRecordId } from "../services/record-id.service.js";
-import { ensureBillDocuments, nextDocumentNumber } from "../services/document-set.service.js";
+import { allocateNumber } from "../services/numbering.service.js";
+
+import { createTransaction, updateTransaction, changeDeletion, snapshot, documentKinds } from "../services/transaction.service.js";
+import { WorkflowError, admin, audit, permit, resolveFirm, totals, transactionSchema, lineSchema as transactionLineSchema, type Actor } from "../services/workflow-policy.service.js";
+import { workspaceSummary } from "../services/summary.service.js";
+import { queryRecords } from "../services/record-query.service.js";
+import settingsRouter from "./settings.routes.js";
+import transactionWorkspaceRouter from './transaction-workspace.routes.js';
 
 const router = Router();
 const handle = (fn: (req: Request, res: Response) => Promise<void>) => (req: Request, res: Response, next: NextFunction) => {
   void fn(req, res).catch(error => {
-    if (error instanceof OcrError) { res.status(error.status).json({ error: error.message }); return; }
+    if (error instanceof OcrError || error instanceof WorkflowError) { res.status(error.status).json({ error: error.message, ...(error instanceof WorkflowError ? { fields: error.fields } : {}) }); return; }
     next(error);
   });
 };
@@ -20,83 +36,251 @@ router.use((req, res, next) => {
   void findSession(req).then(session => {
     if (!session) { res.status(401).json({ error: "Please sign in again." }); return; }
     res.locals.userId = session.user.id;
+    res.locals.actor = session.user;
     next();
   }).catch(next);
 });
 
+router.use(settingsRouter);
+router.use(transactionWorkspaceRouter);
+
 const kinds = ["bills", "invoices", "delivery-challans", "quotations", "purchase-orders", "customers", "products", "firms"] as const;
 const kindSchema = z.enum(kinds);
 const money = z.number().finite().min(0).max(1e12).refine(value => Math.abs(value * 100 - Math.round(value * 100)) < .01, "Use at most two decimal places for currency.");
-const quantity = z.number().finite().min(0).max(1e9).refine(value => Math.abs(value * 1e6 - Math.round(value * 1e6)) < .01, "Use at most six decimal places for quantities.");
-const lineSchema = z.object({ description: z.string().trim().min(1).max(2000), unit: z.string().max(80).default(""), quantity, price: money, tax: money.default(0) });
-const validDate = (value: string) => { const date = new Date(value); return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value; };
-const billSchema = z.object({ customer: z.string().trim().min(1).max(255), firm: z.string().trim().min(1).max(255), po: z.string().trim().min(1).max(255), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(validDate), items: z.array(lineSchema).min(1).max(1000), reviewed: z.literal(true) });
+const validDate = (value:string)=>{const date=new Date(value);return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value;};
+const billSchema=transactionSchema.extend({po:z.string().trim().min(1).max(255)});
 const recordSchema = z.object({
   name: z.string().trim().max(255).optional(), customer: z.string().trim().max(255).optional(), firm: z.string().max(255).optional(),
   contact: z.string().max(255).optional(), phone: z.string().max(80).optional(), email: z.string().max(254).optional(),
-  unit: z.string().max(80).optional(), price: money.optional(), category: z.string().max(80).optional(),
+  firmIds: z.array(z.string().max(36)).max(100).optional(), prices: z.record(z.string().max(36), money).optional(),
+  logoDataUrl: z.string().max(90000).regex(/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$|^$/).optional(),
+  address: z.string().max(2000).optional(), taxNumber: z.string().max(120).optional(),
+  price: money.optional(),
   po: z.string().max(255).optional(), date: z.string().max(40).optional(), amount: money.optional(),
-  items: z.array(lineSchema).max(1000).optional(), status: z.enum(["Draft", "Issued", "Pending review", "Converted", "Active", "Needs review"]).optional(),
+  items: z.array(transactionLineSchema).max(1000).optional(), status: z.enum(["Draft", "Issued", "Pending review", "Converted", "Active", "Needs review"]).optional(),
 });
 const decodeRecord = (row: { id: string; kind: string; data: string; deleted_at?: unknown }) => ({ ...JSON.parse(row.data), id: row.id, kind: row.kind, deleted: !!row.deleted_at });
-export const calculateBill = (items: z.infer<typeof lineSchema>[]) => {
-  const subtotalCents = items.reduce((sum, item) => sum + (BigInt(Math.round(item.quantity * 1e6)) * BigInt(Math.round(item.price * 100)) + 500000n) / 1000000n, 0n);
-  const taxCents = items.reduce((sum, item) => sum + BigInt(Math.round(item.tax * 100)), 0n);
-  if (subtotalCents + taxCents > 100000000000000n) throw new OcrError("The document total exceeds the supported limit.", 400);
-  return { subtotal: Number(subtotalCents) / 100, taxTotal: Number(taxCents) / 100, amount: Number(subtotalCents + taxCents) / 100 };
-};
 
-router.get("/workspace", handle(async (_req, res) => {
+router.get("/records", handle(async (req, res) => { res.json(await queryRecords(await getDatabase(), res.locals.actor, req.query)); }));
+
+router.get("/workspace", handle(async (req, res) => {
   const db = await getDatabase();
-  const rows = await db("uts_business_records").orderBy("created_at", "desc");
-  res.json({ records: rows.map(decodeRecord) });
+  const base = db("uts_business_records");
+  if (req.query.context === "true" || req.query.summary === "true") base.where({ kind: "firms" }).whereNull("deleted_at");
+  let rows = await base.orderBy("created_at", "desc");
+  const actor = res.locals.actor as Actor;
+  const access = actor.role === "super_admin" ? null : await db("uts_user_firms").where({ user_id: actor.id });
+  const permitted = new Set(access?.filter(row => JSON.parse(row.permissions).includes("read")).map(row => row.firm_id));
+  const summary = req.query.summary === "true" ? await workspaceSummary(db, actor) : null;
+  if (summary) rows = [...rows, ...summary.recent];
+  const settings = await db("uts_firm_settings");
+  res.json({ metrics: summary?.metrics || [], capabilities: actor.role === "super_admin" ? { superAdmin: true, firms: {} } : { superAdmin: false, firms: Object.fromEntries(access!.map(row => [row.firm_id, JSON.parse(row.permissions)])) }, preferences: Object.fromEntries(settings.filter(row => !access || permitted.has(row.firm_id)).map(row => [row.firm_id, JSON.parse(row.data)])), records: rows.map(decodeRecord).map(row => access && row.prices ? { ...row, prices: Object.fromEntries(Object.entries(row.prices).filter(([id]) => permitted.has(id))) } : row).filter(row => !access || (row.kind === "firms" ? permitted.has(row.id) : row.firmId ? permitted.has(row.firmId) : ["customers", "products"].includes(row.kind) && (!row.firmIds?.length || row.firmIds.some((id: string) => permitted.has(id))))) });
+}));
+
+router.get("/export", handle(async (req, res) => {
+  const kind = kindSchema.safeParse(req.query.kind);
+  if (!kind.success) throw new WorkflowError("Choose a record type.");
+  const db = await getDatabase(), actor = res.locals.actor;
+  const firmId = typeof req.query.firmId === "string" ? req.query.firmId : "";
+  if (firmId) await permit(db, actor, firmId, "export");
+  else if (actor.role !== "super_admin") throw new WorkflowError("Select a firm to export.", 403);
+  const records=[];
+  for(let page=1;;page++){
+    const batch=await queryRecords(db,actor,{...req.query,kind:kind.data,page,pageSize:100});records.push(...batch.records);if(records.length>=batch.total||!batch.records.length)break;
+  }
+  for (const row of records) if (row.firmId) await permit(db, actor, row.firmId, "export");
+  const fields = ["customers", "products", "firms"].includes(kind.data) ? ["id", "name", "contact", "phone", "email", "price", "status"] : ["number", "date", "firm", "customer", "po", "amount", "status"];
+  const cell = (value: unknown) => { let text = String(value ?? ""); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
+  const csv = [fields.map(cell).join(","), ...records.map(row => fields.map(key => cell(row[key])).join(","))].join("\r\n");
+  await audit(db, actor, "records.exported", kind.data, { firmId: firmId || null, count: records.length });
+  res.attachment(`${kind.data}.csv`).type("text/csv").send("\uFEFF" + csv);
 }));
 
 router.post("/records/:kind", handle(async (req, res) => {
   const kind = kindSchema.safeParse(req.params.kind);
+  if (kind.success && ["invoices", "delivery-challans"].includes(kind.data)) throw new WorkflowError("Create a bill to generate its linked invoice and delivery challan.");
+  if (kind.success && kind.data === "bills") {
+    const result = await (await getDatabase()).transaction(trx => createTransaction(trx, req.body, res.locals.actor));
+    res.status(201).json(result); return;
+  }
   const parsed = recordSchema.safeParse(req.body);
   if (!kind.success || !parsed.success) { res.status(400).json({ error: "Check the record details." }); return; }
   const directory = ["customers", "products", "firms"].includes(kind.data);
   if (directory ? !parsed.data.name : (!parsed.data.customer || !parsed.data.firm || !parsed.data.date)) { res.status(400).json({ error: directory ? "Enter a name." : "Enter a customer, firm and date." }); return; }
   if (kind.data === "purchase-orders") { res.status(400).json({ error: "Create purchase orders through PDF extraction and review." }); return; }
+  if (directory) admin(res.locals.actor);
   const db = await getDatabase();
   if (!directory && !validDate(parsed.data.date!)) { res.status(400).json({ error: "Enter a valid document date." }); return; }
   const record = await db.transaction(async trx => {
-    const id = await nextRecordId(trx, kind.data);
-    const data = { ...parsed.data, ...(directory ? {} : { number: await nextDocumentNumber(trx, kind.data), amount: parsed.data.amount ?? 0, po: parsed.data.po ?? "" }), status: directory ? "Active" : "Draft" };
-    if (data.items?.length) Object.assign(data, calculateBill(data.items));
-    await trx("uts_business_records").insert({ id, kind: kind.data, data: JSON.stringify(data) });
-    if (kind.data === "bills") {
-      const set = await ensureBillDocuments(trx, id, data);
-      return { ...set.bill, id, kind: kind.data, linkedDocuments: set.linkedDocuments };
+    if(['customers','products','firms'].includes(kind.data)){
+      const id=await registerMaster(trx,kind.data,parsed.data,res.locals.actor);
+      const saved=await trx('uts_business_records').where({id}).first();
+      return {...JSON.parse(saved.data),id,kind:kind.data};
     }
+    let quotationRequest:string|null=null;
+    if(kind.data==='quotations'&&req.body.clientRequestId){
+      const key=transactionSchema.shape.clientRequestId.parse(req.body.clientRequestId);quotationRequest=createHash('sha256').update(`${res.locals.actor.id}:${key}`).digest('hex');const hash=createHash('sha256').update(JSON.stringify(req.body)).digest('hex');
+      await trx('uts_quotation_requests').insert({id:quotationRequest,request_hash:hash}).onConflict('id').merge({id:trx.raw('id')});const request=await trx('uts_quotation_requests').where({id:quotationRequest}).forUpdate().first();
+      if(request.request_hash!==hash)throw new WorkflowError('This save key was used with different quotation details.',409);
+      if(request.record_id){const saved=await trx('uts_business_records').where({id:request.record_id}).whereNull('deleted_at').first();if(!saved)throw new WorkflowError('This quotation was saved and subsequently removed.',409);return {...JSON.parse(saved.data),id:saved.id,kind:saved.kind};}
+    }
+    const id = await nextRecordId(trx, kind.data);
+    let data: Record<string, any> = { ...parsed.data, status: directory ? "Active" : "Draft" };
+    if (!directory) {
+      const validated = transactionSchema.safeParse(req.body);
+      if (!validated.success) throw new WorkflowError(validated.error.issues[0].message);
+      const firm = await resolveFirm(trx, validated.data);
+      await permit(trx, res.locals.actor, firm.id, "create");
+      data = { ...validated.data, ...totals(validated.data.items), firmId: firm.id, status: "Draft", version: 1 };
+      await validateEditorSource(trx,data,res.locals.actor);await registerTransactionMasters(trx,data,res.locals.actor);
+      data.documentRemarks=data.documentNotes?.quotations;
+    }
+    await trx("uts_business_records").insert({ id, kind: kind.data, data: JSON.stringify(data) });
+    if (!directory) {
+      data.number = await allocateNumber(trx, data.firmId, kind.data, id, req.body.numberOverride, res.locals.actor);
+      await trx("uts_business_records").where({ id }).update({ data: JSON.stringify(data) });
+    }
+    await snapshot(trx, id, data, res.locals.actor, "created");
+    await audit(trx, res.locals.actor, "record.created", id);
+    if(quotationRequest)await trx("uts_quotation_requests").where({id:quotationRequest}).update({record_id:id});
     return { ...data, id, kind: kind.data };
   });
   res.status(201).json({ record });
 }));
 
 router.patch("/records/:id", handle(async (req, res) => {
-  const parsed = recordSchema.safeParse(req.body);
-  if (!parsed.success) { res.status(400).json({ error: "Check the record details." }); return; }
   const db = await getDatabase();
-  const row = await db("uts_business_records").where({ id: req.params.id }).whereNull("deleted_at").first();
-  if (!row) { res.status(404).json({ error: "Record not found." }); return; }
-  const data = { ...JSON.parse(row.data), ...parsed.data };
-  const directory = ["customers", "products", "firms"].includes(row.kind);
-  if (directory ? !data.name?.trim() : (!data.customer?.trim() || !data.firm?.trim() || !validDate(data.date || ""))) { res.status(400).json({ error: "Enter the required name or document customer, firm and date." }); return; }
-  if (data.items?.length) Object.assign(data, calculateBill(data.items));
-  await db("uts_business_records").where({ id: row.id }).update({ data: JSON.stringify(data), updated_at: db.fn.now() });
-  res.json({ record: { ...data, id: row.id, kind: row.kind } });
+  const record = await db.transaction(async trx => {
+    const row = await trx("uts_business_records").where({ id: req.params.id }).whereNull("deleted_at").first();
+    if (!row) throw new WorkflowError("Record not found.", 404);
+    if (documentKinds.includes(row.kind)) return updateTransaction(trx, row.id, req.body, res.locals.actor);
+    if (row.kind === "quotations") {
+      const old = JSON.parse(row.data), firm = await resolveFirm(trx, old);
+      await permit(trx, res.locals.actor, firm.id, "edit");
+      const parsed = transactionSchema.safeParse({ ...old, ...req.body });
+      if (!parsed.success) throw new WorkflowError(parsed.error.issues[0].message);
+      if (parsed.data.firm !== old.firm || (parsed.data.firmId && parsed.data.firmId !== firm.id)) throw new WorkflowError("The firm of a saved quotation cannot be changed.");
+      if (req.body.version != null && req.body.version !== old.version) throw new WorkflowError("Quotation changed. Refresh before saving.", 409);
+      const data = { ...old, ...parsed.data, ...totals(parsed.data.items), version: (old.version || 1) + 1 };
+      await validateEditorSource(trx,data,res.locals.actor);await registerTransactionMasters(trx,data,res.locals.actor);data.documentRemarks=data.documentNotes?.quotations??old.documentRemarks;
+      await trx("uts_business_records").where({ id: row.id }).update({ data: JSON.stringify(data), updated_at: trx.fn.now() });
+      await snapshot(trx, row.id, data, res.locals.actor, "updated");
+      await audit(trx, res.locals.actor, "quotation.updated", row.id, { firmId: firm.id });
+      return { ...data, id: row.id, kind: row.kind };
+    }
+    admin(res.locals.actor);
+    const parsed = recordSchema.safeParse(req.body);
+    if (!parsed.success) throw new WorkflowError("Check the record details.");
+    const data = { ...JSON.parse(row.data), ...parsed.data };
+    if (["firms", "customers", "products"].includes(row.kind) && !data.name?.trim()) throw new WorkflowError("Enter a name.");
+    if(['firms','customers','products'].includes(row.kind))await assertMasterIdentity(trx,row.kind,data,row.id);
+    data.version = (data.version || 1) + 1;
+    await trx("uts_business_records").where({ id: row.id }).update({ data: JSON.stringify(data), updated_at: trx.fn.now() });
+    await snapshot(trx, row.id, data, res.locals.actor, "updated");
+    await audit(trx, res.locals.actor, "record.updated", row.id);
+    return { ...data, id: row.id, kind: row.kind };
+  });
+  res.json({ record });
 }));
-
 router.delete("/records/:id", handle(async (req, res) => {
-  const db = await getDatabase();
-  await db("uts_business_records").where({ id: req.params.id }).whereNull("deleted_at").update({ deleted_at: db.fn.now() });
+  await (await getDatabase()).transaction(trx => changeDeletion(trx, String(req.params.id), res.locals.actor, false));
   res.json({ success: true });
 }));
 router.post("/records/:id/restore", handle(async (req, res) => {
-  await (await getDatabase())("uts_business_records").where({ id: req.params.id }).update({ deleted_at: null });
+  await (await getDatabase()).transaction(trx => changeDeletion(trx, String(req.params.id), res.locals.actor, true));
   res.json({ success: true });
+}));
+router.delete("/records/:id/permanent", handle(async (req, res) => {
+  admin(res.locals.actor);
+  const db = await getDatabase();
+  let filePath: string | null = null;
+  await db.transaction(async trx => {
+    const row = await trx("uts_business_records").where({ id: req.params.id }).first();
+    if (!row || !row.deleted_at) throw new WorkflowError("Only records in the Recycle Bin can be permanently deleted.", 409);
+    const data = JSON.parse(row.data);
+    const link = await trx("uts_transaction_documents").where({ document_id: row.id }).first();
+    let ids = [row.id];
+    if (link) {
+      const transaction = await trx("uts_transactions").where({ id: link.transaction_id }).forUpdate().first();
+      if (!transaction.deleted_at) throw new WorkflowError("This transaction was restored. Refresh before deleting.", 409);
+      ids = (await trx("uts_transaction_documents").where({ transaction_id: link.transaction_id })).map(item => item.document_id);
+      await trx("uts_transaction_lines").where({ transaction_id: link.transaction_id }).delete();
+      // Retain only uniqueness tombstones, so purging cannot permit another
+      // transaction against an already processed PO or quotation.
+      await trx("uts_transactions").where({ id: transaction.id }).update({ data: JSON.stringify({ purged: true }), subtotal: 0, tax_total: 0, grand_total: 0 });
+      if (transaction.source_extraction_id) {
+        const extraction = await trx("uts_ocr_extractions").where({ id: transaction.source_extraction_id }).first();
+        filePath = extraction?.file_path || null;
+        await trx("uts_ocr_extractions").where({ id: transaction.source_extraction_id }).update({ result: JSON.stringify({ purged: true }), file_path: null });
+        const orders = await trx("uts_business_records").where({ kind: "purchase-orders" });
+        ids.push(...orders.filter(item => JSON.parse(item.data).sourceExtractionId === transaction.source_extraction_id).map(item => item.id));
+      }
+    }
+    if (["firms", "customers", "products"].includes(row.kind)) {
+      const referenced = await trx("uts_transactions").where(row.kind === "firms" ? { firm_id: row.id } : row.kind === "customers" ? { customer_id: row.id } : { id: "" }).first();
+      if (referenced) throw new WorkflowError("This directory record is referenced by saved transactions and must be retained.", 409);
+      if(row.kind==='products'&&(await trx('uts_transaction_lines').where({item_id:row.id}).first()||await trx('uts_quotation_lines').where({item_id:row.id}).first()))throw new WorkflowError('This catalogue item is referenced by saved documents.',409);
+      if(row.kind==='customers'&&await trx('uts_quotations').where({customer_id:row.id}).first())throw new WorkflowError('This customer is referenced by saved quotations.',409);
+    }
+    if(row.kind==='quotations'&&await trx('uts_transactions').where({source_quotation_id:row.id}).first())throw new WorkflowError('This quotation is a source of a transaction. It can remain in the Recycle Bin, but cannot be purged.',409);
+    await trx("uts_record_versions").whereIn("record_id", ids).delete();
+    await trx("uts_business_records").whereIn("id", ids).delete();
+    await audit(trx, res.locals.actor, "record.permanently_deleted", row.id, { firmId: data.firmId, affectedIds: ids });
+  });
+  if (filePath) await unlink(resolve(privateDataDirectory(), filePath)).catch(() => undefined);
+  res.json({ success: true });
+}));
+router.get("/records/:id", handle(async (req, res) => {
+  const db = await getDatabase();
+  const row = await db("uts_business_records").where({ id: req.params.id }).whereNull("deleted_at").first();
+  if (!row) throw new WorkflowError("Record not found.", 404);
+  const data = JSON.parse(row.data);
+  if (data.firmId) await permit(db, res.locals.actor, data.firmId); else admin(res.locals.actor);
+  let linkedDocuments: unknown[] = [];
+  if (data.transactionId) {
+    const links = await db("uts_transaction_documents").where({ transaction_id: data.transactionId });
+    linkedDocuments = (await db("uts_business_records").whereIn("id", links.map(link => link.document_id))).map(decodeRecord);
+  }
+  res.json({ record: decodeRecord(row), linkedDocuments });
+}));
+router.get("/records/:id/versions", handle(async (req, res) => {
+  const db = await getDatabase();
+  const row = await db("uts_business_records").where({ id: req.params.id }).first();
+  if (!row) throw new WorkflowError("Record not found.", 404);
+  const data = JSON.parse(row.data);
+  if (data.firmId) await permit(db, res.locals.actor, data.firmId); else admin(res.locals.actor);
+  const versions = await db("uts_record_versions").where({ record_id: row.id }).orderBy("id", "desc");
+  res.json({ versions: versions.map(version => ({ ...version, snapshot: JSON.parse(version.snapshot) })) });
+}));
+router.post("/quotations/:id/convert", handle(async (req, res) => {
+  const result = await (await getDatabase()).transaction(async trx => {
+    const row = await trx("uts_business_records").where({ id: req.params.id, kind: "quotations" }).whereNull("deleted_at").forUpdate().first();
+    if (!row) throw new WorkflowError("Quotation not found.", 404);
+    if (await trx("uts_transactions").where({ source_quotation_id: row.id }).first()) throw new WorkflowError("This quotation has already been converted.", 409);
+    const original = JSON.parse(row.data);
+    const firm = await resolveFirm(trx, original);
+    await permit(trx, res.locals.actor, firm.id, "read");
+    let extraction;
+    if (req.body.sourceExtractionId) {
+      extraction = await trx("uts_ocr_extractions").where({ id: req.body.sourceExtractionId }).forUpdate().first();
+      if (!extraction) throw new WorkflowError("Extraction not found.", 404);
+      if (extraction.firm_id) await permit(trx, res.locals.actor, extraction.firm_id, "create");
+      else if (res.locals.actor.role !== "super_admin" && extraction.created_by !== res.locals.userId) throw new WorkflowError("Access denied.", 403);
+      if (extraction.bill_id) throw new WorkflowError("This PO has already been converted.", 409);
+      if (extraction.firm_id && extraction.firm_id !== firm.id) throw new WorkflowError("The quotation and PO must belong to the same firm.");
+      const source = JSON.parse(extraction.result);
+      const sections = source.document ? [source.document] : source.pages || [];
+      if (new Set(sections.map((section: any) => section.metadata?.po_number).filter(Boolean)).size > 1) throw new WorkflowError("Split the PDF into one PO per upload before conversion.");
+    }
+    const result = await createTransaction(trx, { ...original, ...req.body, firmId: firm.id, firm: original.firm }, res.locals.actor, { sourceQuotationId: row.id, ...(extraction ? { sourceExtractionId: extraction.id } : {}) });
+    if (extraction) {
+      const data = result.record;
+      await trx("uts_ocr_extractions").where({ id: extraction.id }).update({ bill_id: data.id, firm_id: data.firmId, state: "Converted",po_number:data.po,po_date:data.poDate,customer:data.customer,estimated_total:data.amount });
+      await trx("uts_business_records").where({id:extraction.po_record_id}).update({data:JSON.stringify({firmId:data.firmId,firm:data.firm,customer:data.customer,number:data.po,po:data.po,date:data.poDate,items:data.items,subtotal:data.subtotal,taxTotal:data.taxTotal,amount:data.amount,billId:data.id,sourceExtractionId:extraction.id,sourceTransactionId:data.transactionId,status:"Converted",fileName:extraction.file_name})});
+    }
+    return result;
+  });
+  res.status(201).json(result);
 }));
 
 router.get("/ocr/status", handle(async (_req, res) => { res.json({ configured: !!env.OCR_API_TOKEN, provider: "BuildTrack OCR", maxFileSizeMB: 25 }); }));
@@ -106,42 +290,49 @@ router.post("/purchase-orders/extract", ocrLimiter, express.raw({ type: "applica
   let fileName: string;
   try { fileName = decodeURIComponent(String(req.headers["x-file-name"] || "purchase-order.pdf")).replace(/^.*[\\/]/, "").slice(0, 255); }
   catch { res.status(400).json({ error: "Invalid file name." }); return; }
-  try {
-    const result = await extractPurchaseOrder(req.body, fileName);
-    const db = await getDatabase();
-    const id = await db.transaction(async trx => {
-      const id = await nextRecordId(trx, "extractions");
-      await trx("uts_ocr_extractions").insert({ id, file_name: fileName, result: JSON.stringify(result), created_by: res.locals.userId });
-      return id;
-    });
-    res.json({ id, fileName, result });
-  } catch (error) {
-    if (error instanceof OcrError) { res.status(error.status).json({ error: error.message }); return; }
-    throw error;
-  }
+  if (!fileName.toLowerCase().endsWith(".pdf")) throw new WorkflowError("Select a PDF file.", 415);
+  res.json(await intakePdf(await getDatabase(),req.body,fileName,res.locals.actor,String(req.headers['x-firm-id']||'')));
+}));
+
+router.get('/purchase-orders/extractions',handle(async(req,res)=>{res.json(await queryExtractions(await getDatabase(),res.locals.actor,req.query));}));router.post("/purchase-orders/:id/retry", ocrLimiter, handle(async (req,res)=>{res.json(await processExtraction(await getDatabase(),String(req.params.id),res.locals.actor,true));}));
+router.patch('/purchase-orders/:id/review',handle(async(req,res)=>{
+  const schema=z.object({customer:z.string().max(255),firm:z.string().max(255),po:z.string().max(255),date:z.string().max(40),items:z.array(z.object({description:z.string().max(2000),quantity:z.string().max(40),price:z.string().max(40),tax:z.string().max(40),sourceAmount:z.string().max(40).optional(),itemId:z.string().max(36).nullable().optional()})).max(1000)});
+  const parsed=schema.safeParse(req.body);if(!parsed.success)throw new WorkflowError('Check the saved review fields.');
+  await (await getDatabase()).transaction(async trx=>{const row=await trx('uts_ocr_extractions').where({id:req.params.id}).forUpdate().first();if(!row)throw new WorkflowError('Purchase order not found.',404);if(row.firm_id)await permit(trx,res.locals.actor,row.firm_id,'edit');else if(res.locals.actor.role!=='super_admin'&&row.created_by!==res.locals.userId)throw new WorkflowError('Access denied.',403);if(row.bill_id||row.state!=='Review Required')throw new WorkflowError('Only unfinished OCR reviews can be saved.',409);await trx('uts_ocr_extractions').where({id:row.id}).update({review_data:JSON.stringify(parsed.data)});await syncPurchaseOrder(trx,row.id);await audit(trx,res.locals.actor,'ocr.review_saved',row.id,{firmId:row.firm_id});});res.json({saved:true});
+}));
+router.get("/purchase-orders/:id/file", handle(async (req, res) => {
+  const db = await getDatabase();
+  const row = await db("uts_ocr_extractions").where({ id: req.params.id }).first();
+  if (!row) throw new WorkflowError("Extraction not found.", 404);
+  if (row.firm_id) await permit(db, res.locals.actor, row.firm_id); else if (res.locals.actor.role !== "super_admin" && row.created_by !== res.locals.userId) throw new WorkflowError("Access denied.", 403);
+  if (!row.file_path) throw new WorkflowError("The original PDF was not retained by the earlier application version. Upload it again to retain a copy.", 404);
+  res.type("application/pdf"); if(req.query.inline!=="true")res.attachment(row.file_name); res.sendFile(resolve(privateDataDirectory(), row.file_path));
 }));
 
 router.post("/purchase-orders/:id/bill", handle(async (req, res) => {
   const parsed = billSchema.safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: "Review the customer, firm, PO reference, date and all item quantities/prices, then confirm verification." }); return; }
   const db = await getDatabase();
-  try { calculateBill(parsed.data.items); } catch { res.status(400).json({ error: "The document total exceeds the supported limit." }); return; }
   const result = await db.transaction(async trx => {
     const extraction = await trx("uts_ocr_extractions").where({ id: req.params.id }).forUpdate().first();
     if (!extraction) return { status: 404, error: "Extraction not found." };
+    if (extraction.firm_id) await permit(trx, res.locals.actor, extraction.firm_id, "create");
+    else if (res.locals.actor.role !== "super_admin" && extraction.created_by !== res.locals.userId) throw new WorkflowError("Access denied.", 403);
+    if(extraction.state!=="Review Required") throw new WorkflowError("Complete OCR processing before conversion.",409);
     if (extraction.bill_id) return { status: 409, error: "This extraction has already been converted to a bill." };
     const source = JSON.parse(extraction.result);
     const sections = source.document ? [source.document] : source.pages || [];
     const references = new Set(sections.map((section: { metadata?: { po_number?: string } }) => section.metadata?.po_number).filter(Boolean));
     if (references.size > 1) return { status: 400, error: "This PDF contains multiple purchase orders. Split it into one PO per upload before making a bill." };
-    const id = await nextRecordId(trx, "bills");
-    const { reviewed, ...details } = parsed.data;
-    const data = { ...details, ...calculateBill(details.items), number: await nextDocumentNumber(trx, "bills"), status: "Draft", sourceExtractionId: extraction.id };
-    await trx("uts_business_records").insert({ id, kind: "bills", data: JSON.stringify(data) });
-    const set = await ensureBillDocuments(trx, id, data);
-    await trx("uts_business_records").insert({ id: await nextRecordId(trx, "purchase-orders"), kind: "purchase-orders", data: JSON.stringify({ ...details, ...calculateBill(details.items), number: details.po, status: "Converted", billId: id, sourceExtractionId: extraction.id, fileName: extraction.file_name }) });
-    await trx("uts_ocr_extractions").where({ id: extraction.id }).update({ bill_id: id });
-    return { status: 201, record: { ...set.bill, id, kind: "bills" }, linkedDocuments: set.linkedDocuments };
+    const details = parsed.data;
+    const targetFirm = await resolveFirm(trx, req.body);
+    if (extraction.firm_id && extraction.firm_id !== targetFirm.id) throw new WorkflowError("Use the firm selected when this PDF was uploaded.");
+    const set = await createTransaction(trx, req.body, res.locals.actor, { sourceExtractionId: extraction.id });
+    const id = set.record.id;
+    await trx("uts_ocr_extractions").where({ id: extraction.id }).update({ firm_id: set.record.firmId });
+    await trx("uts_business_records").where({id:extraction.po_record_id}).update({data:JSON.stringify({firmId:set.record.firmId,firm:set.record.firm,customer:set.record.customer,number:set.record.po,po:set.record.po,date:set.record.poDate,items:set.record.items,subtotal:set.record.subtotal,taxTotal:set.record.taxTotal,amount:set.record.amount,billId:set.record.id,sourceExtractionId:extraction.id,sourceTransactionId:set.record.transactionId,status:"Converted",fileName:extraction.file_name})});
+    await trx("uts_ocr_extractions").where({ id: extraction.id }).update({ bill_id: id, state: "Converted",po_number:set.record.po,po_date:set.record.poDate,customer:set.record.customer,estimated_total:set.record.amount });
+    return { status: 201, record: set.record, linkedDocuments: set.linkedDocuments };
   });
   res.status(result.status).json(result);
 }));

@@ -136,7 +136,7 @@ and focus management.
 -   Show description, quantity, unit, rate, amount and applicable tax.
 -   Service rows are tax-free.
 -   Recalculate totals immediately.
--   Make manual tax overrides and adjustments explicit.
+-   Make manual tax overrides explicit.
 -   Avoid horizontal overflow; allow a responsive stacked layout on
     small screens.
 

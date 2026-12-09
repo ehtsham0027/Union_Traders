@@ -47,7 +47,7 @@ export function SetupWizard({ onInstalled }: { onInstalled: () => void }) {
   };
 
   const request = async (path: string) => {
-    const response = await fetch(`/api/installation/${path}`, {
+    const response = await fetch(`/api/v1/installation/${path}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -56,7 +56,7 @@ export function SetupWizard({ onInstalled }: { onInstalled: () => void }) {
       body: JSON.stringify(credentials),
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || "The server could not complete this request.");
+    if (!response.ok) throw new Error((typeof result.error === "string" ? result.error : result.error?.message) || "The server could not complete this request.");
     return result;
   };
 

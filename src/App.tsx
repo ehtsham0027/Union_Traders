@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Transactions } from './pages/Transactions';
+import {allowNavigation} from './navigation';
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Sidebar } from "./components/Sidebar";
 import { Topbar } from "./components/Topbar";
 import { Toasts, type ToastMessage } from "./components/Toast";
 import { Login } from "./pages/Login";
 import { Dashboard } from "./pages/Dashboard";
-import { DocumentsPage } from "./pages/Documents";
 import { MasterDataPage } from "./pages/MasterData";
-import { PurchaseOrders } from "./pages/PurchaseOrders";
 import { Reports } from "./pages/Reports";
 import { Settings } from "./pages/Settings";
 import { RecycleBin } from "./pages/RecycleBin";
@@ -16,15 +16,15 @@ import { Database, RefreshCw } from "lucide-react";
 import type { PageKey } from "./types";
 import type { UserProfile } from "./auth";
 
-const pageTitles: Record<PageKey, string> = {
-  dashboard: "Dashboard", bills: "Bills", invoices: "Invoices", "delivery-challans": "Delivery Challans",
-  quotations: "Quotations", "purchase-orders": "Purchase Orders", customers: "Customers",
-  products: "Products & Services", firms: "Firms", reports: "Reports", settings: "Settings", "recycle-bin": "Recycle Bin"
-};
+const pageTitles: Record<PageKey,string>={dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin'};
 
 function pageFromUrl(): PageKey {
-  const page = window.location.hash.replace(/^#\/?/, "");
+  const page = window.location.hash.replace(/^#\/?/, "").split("?")[0];
   return Object.prototype.hasOwnProperty.call(pageTitles, page) ? page as PageKey : "dashboard";
+}
+
+function editorFromUrl() {
+  return pageFromUrl() === 'transactions' && new URLSearchParams(location.hash.split('?')[1]).has('editor');
 }
 
 export default function App() {
@@ -35,22 +35,27 @@ export default function App() {
   const [active, setActivePage] = useState<PageKey>(pageFromUrl);
   const setActive = (page: PageKey) => {
     window.location.hash = `/${page}`;
-    setActivePage(page);
   };
+  const [routeHash,setRouteHash]=useState(location.hash);
+  const previousRoute=useRef(location.hash),navigationTrail=useRef<string[]>([]);
+  const params=new URLSearchParams(routeHash.split('?')[1]);
+  const pageTitle=active==='transactions'&&params.has('editor')?`${params.has('id')?'Edit':'Create'} ${params.get('editor')==='quotation'?'Quotation':'Transaction'}`:active==='transactions'?(params.get('tab')==='quotations'?'Quotations':params.get('tab')==='purchase-orders'?'Purchase Orders':'Transactions'):active==='reports'?'Reports & analytics':pageTitles[active];
+  const goBack=()=>{const target=active==='transactions'&&params.has('editor')?`#/transactions?tab=${params.get('editor')==='quotation'?'quotations':'transactions'}`:navigationTrail.current[navigationTrail.current.length-1]||'#/dashboard';if(target!==location.hash)location.hash=target;};
   const [firm, setFirm] = useState("");
   const [collapsed, setCollapsed] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(editorFromUrl);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const checkInstallation = async () => {
     setStartupState("checking");
     setStartupError("");
     try {
-      const response = await fetch("/api/installation/status");
+      const response = await fetch("/api/v1/installation/status");
       if (!response.ok) throw new Error("The API did not respond correctly.");
       const result = await response.json();
       if (result.installed) {
-        const session = await fetch("/api/auth/me", { credentials: "same-origin" });
-        if (session.ok) setProfile((await session.json()).profile);
+        const session = await fetch("/api/v1/auth/me", { credentials: "same-origin" });
+        if (session.ok) setProfile((window.location.hash.startsWith("#/reset-password?") || window.location.hash === "#/local-mail") ? null : (await session.json()).profile);
         else if (session.status === 401) setProfile(null);
         else throw new Error("Unable to restore your account session.");
       }
@@ -64,10 +69,20 @@ export default function App() {
   useEffect(() => { void checkInstallation(); }, []);
 
   useEffect(() => {
-    const syncPage = () => {
+    const syncPage = (event?: HashChangeEvent) => {
+      if (!allowNavigation()) { event?.stopImmediatePropagation(); return; }
+      if(previousRoute.current!==location.hash){
+        if(navigationTrail.current[navigationTrail.current.length-1]===location.hash)navigationTrail.current.pop();
+        else navigationTrail.current.push(previousRoute.current);
+        previousRoute.current=location.hash;
+      }
+      setRouteHash(location.hash);
+      setEditorOpen(editorFromUrl());
+      setMobileOpen(false);
+      if (window.location.hash.startsWith("#/reset-password?") || window.location.hash === "#/local-mail") { setProfile(null); return; }
       const page = pageFromUrl();
       setActivePage(page);
-      if (window.location.hash !== `#/${page}`) {
+      if (!window.location.hash.startsWith(`#/${page}`)) {
         window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/${page}`);
       }
     };
@@ -87,22 +102,19 @@ export default function App() {
   if (startupState === "setup") return <SetupWizard onInstalled={() => { setStartupState("installed"); notify("Database foundation installed successfully."); }}/>;
   if (!profile) return <Login notice={loginNotice} onLogin={(user) => { setProfile(user); setLoginNotice(""); notify(`Welcome back, ${user.name}.`); }}/>;
 
-  return <div className="app-shell">
-    <Sidebar active={active} onNavigate={setActive} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)}/>
-    <div className={`app-main ${collapsed ? "main-collapsed" : ""}`}>
-      <Topbar profile={profile} onProfileChange={setProfile} firm={firm} onFirmChange={setFirm} onMenu={() => setMobileOpen(true)} onToast={(m) => notify(m,"info")} onLogout={(message) => { setProfile(null); setLoginNotice(message || ""); setActive("dashboard"); setMobileOpen(false); setToasts([]); }}/>
+  return <div className={`app-shell ${editorOpen?"editor-shell":""}`}>
+    <Sidebar active={active} onNavigate={setActive} collapsed={editorOpen ? !mobileOpen : collapsed} overlayMode={editorOpen} onToggle={() => editorOpen ? setMobileOpen(!mobileOpen) : setCollapsed(!collapsed)} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)}/>
+    <div className={`app-main ${editorOpen || collapsed ? "main-collapsed" : ""}`}>
+      <Topbar pageTitle={pageTitle} onBack={goBack} canGoBack={navigationTrail.current.length>0||active!=="dashboard"} profile={profile} onProfileChange={setProfile} firm={firm} onFirmChange={setFirm} onMenu={() => setMobileOpen(true)} onToast={(m) => notify(m,"info")} onLogout={(message) => { setProfile(null); for(const key of Object.keys(sessionStorage))if(key.startsWith("uts:"))sessionStorage.removeItem(key); setLoginNotice(message || ""); setActive("dashboard"); setMobileOpen(false); setToasts([]); }}/>
       <main className="main-content">
-        <AnimatePresence mode="wait">
-          <motion.div key={active} className="page-transition" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={{ duration: .16 }}>
+          <motion.div key={active} className="page-transition" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .16 }}>
             {active === "dashboard" && <Dashboard firm={firm} onNavigate={setActive} onToast={notify}/>}
-            {["bills","invoices","delivery-challans","quotations"].includes(active) && <DocumentsPage page={active} firm={firm} onToast={notify}/>}
-            {active === "purchase-orders" && <PurchaseOrders firm={firm} onToast={notify} onBillCreated={() => setActive("bills")}/>}
+            {active === "transactions" && <Transactions firm={firm} onToast={notify}/>}
             {["customers","products","firms"].includes(active) && <MasterDataPage page={active} onToast={notify}/>}
             {active === "reports" && <Reports firm={firm} onToast={notify}/>}
             {active === "settings" && <Settings onToast={notify}/>}
             {active === "recycle-bin" && <RecycleBin onToast={notify}/>}
           </motion.div>
-        </AnimatePresence>
         <footer className="app-footer"><span>© 2026 Union Traders Business Suite</span><span>Designed for clearer business workflows</span></footer>
       </main>
     </div>

@@ -3,10 +3,30 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createServer } from "node:net";
+import { request as httpRequest } from "node:http";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import mysql from "mysql2/promise";
 
 test("administrator setup, authenticated profile, password changes and session revocation", async () => {
+  const deliveries: string[] = [];
+  const smtp = createServer(socket => {
+    socket.write('220 test SMTP ready\r\n'); let pending = '', message = '', data = false;
+    socket.on('data', chunk => { pending += chunk.toString(); let newline;
+      while ((newline = pending.indexOf('\r\n')) >= 0) {
+        const line = pending.slice(0, newline); pending = pending.slice(newline + 2);
+        if (data) { if (line === '.') { deliveries.push(message); message = ''; data = false; socket.write('250 queued\r\n'); } else message += line + '\r\n'; continue; }
+        if (/^EHLO|^HELO/i.test(line)) socket.write('250-test.local\r\n250 SIZE 1000000\r\n');
+        else if (/^DATA/i.test(line)) { data = true; socket.write('354 send data\r\n'); }
+        else if (/^QUIT/i.test(line)) { socket.end('221 bye\r\n'); }
+        else socket.write('250 OK\r\n');
+      }
+    });
+  });
+  smtp.listen(0, '127.0.0.1'); await new Promise<void>(resolve => smtp.once('listening', resolve));
+  const smtpAddress = smtp.address(); assert.ok(smtpAddress && typeof smtpAddress !== 'string');
+  process.env.SMTP_HOST = '127.0.0.1'; process.env.SMTP_PORT = String(smtpAddress.port); process.env.SMTP_SECURE = 'false'; process.env.SMTP_USER = ''; process.env.SMTP_PASSWORD = ''; process.env.SMTP_FROM = 'recovery@example.test'; process.env.APP_URL = 'http://application.example.test';
   const directory = await mkdtemp(join(tmpdir(), "uts-auth-test-"));
   const databaseName = `uts_auth_test_${randomBytes(6).toString("hex")}`;
   const credentials = {
@@ -36,7 +56,7 @@ test("administrator setup, authenticated profile, password changes and session r
     await new Promise<void>(resolve => server!.once("listening", resolve));
     const address = server.address();
     assert.ok(address && typeof address !== "string");
-    const base = `http://127.0.0.1:${address.port}/api/auth/`;
+    const base = `http://127.0.0.1:${address.port}/api/v1/auth/`;
     const request = async (path: string, body?: unknown, cookie?: string, method = "POST", key?: string) => {
       const response = await fetch(base + path, {
         method,
@@ -84,7 +104,43 @@ test("administrator setup, authenticated profile, password changes and session r
     assert.ok(user.password_hash.startsWith("scrypt:"));
     assert.ok(!user.password_hash.includes(nextPassword));
     assert.equal((await request("login", { email: initial.email, password: nextPassword })).status, 401, "old email stops working after profile update");
+    const sessionBeforeReset = await request('login', { email: updated.email, password: nextPassword }); assert.equal(sessionBeforeReset.status, 200);
+    const cookieBeforeReset = sessionBeforeReset.cookie!.split(';')[0];
+    const unknown = await request('forgot-password', { email: 'unknown@example.test' });
+    const known = await request('forgot-password', { email: updated.email });
+    assert.equal(unknown.status, 202); assert.deepEqual(unknown.body, known.body, 'recovery does not enumerate accounts');
+    for (let i = 0; i < 100 && !deliveries.length; i++) await new Promise(resolve => setTimeout(resolve, 30));
+    assert.equal(deliveries.length, 1);
+    const decoded = deliveries[0].replace(/=\r\n/g, '').replace(/=([0-9A-F]{2})/g, (_, value) => String.fromCharCode(parseInt(value, 16)));
+    const token = decoded.match(/token=([a-f0-9]{64})/)?.[1]; assert.ok(token);
+    assert.equal(JSON.stringify(known.body).includes(token), false);
+    const stored = await db('uts_password_resets').first(); assert.equal(stored.token_hash, createHash('sha256').update(token).digest('hex')); assert.notEqual(stored.token_hash, token);
+    const resetDetails = { token, newPassword: 'Recovered-test-password-123', confirmPassword: 'Recovered-test-password-123' };
+    assert.equal((await request('reset-password', { ...resetDetails, confirmPassword: 'wrong' })).status, 400);
+    const resets = await Promise.all([request('reset-password', resetDetails), request('reset-password', resetDetails)]);
+    assert.deepEqual(resets.map(result => result.status).sort(), [200, 400], 'reset links are single-use under concurrency');
+    assert.equal((await request('me', undefined, cookieBeforeReset, 'GET')).status, 401, 'recovery revokes old sessions');
+    assert.equal((await request('login', { email: updated.email, password: nextPassword })).status, 401);
+    assert.equal((await request('login', { email: updated.email, password: resetDetails.newPassword })).status, 200);
+    const expiredToken = randomBytes(32).toString('hex');
+    const resetUser = await db('uts_users').first();
+    await db('uts_password_resets').insert({ token_hash: createHash('sha256').update(expiredToken).digest('hex'), user_id: resetUser.id, password_hash_at_request: resetUser.password_hash, expires_at: new Date(Date.now() - 60000) });
+    assert.equal((await request('reset-password', { ...resetDetails, token: expiredToken })).status, 400);
+    assert.equal((await request('local-inbox', undefined, undefined, 'GET')).status, 404, 'local inbox disabled outside development');
+    const environment = (await import('../src/config/env.js')).env;
+    environment.NODE_ENV = 'development'; environment.LOCAL_MAILBOX = 'true';
+    try {
+      const localRequest = await request('forgot-password', { email: updated.email }); assert.equal(localRequest.body.localMailbox, true);
+      let inbox;
+      for (let i = 0; i < 100; i++) { inbox = await request('local-inbox', undefined, undefined, 'GET'); if (inbox.body.messages.length) break; await new Promise(resolve => setTimeout(resolve, 20)); }
+      assert.equal(inbox.status, 200); assert.equal(inbox.body.messages[0].to, updated.email);
+      const forbiddenHost = await new Promise<number>((resolve, reject) => { const call = httpRequest(new URL(base + 'local-inbox'), { headers: { Host: 'external.example.test' } }, response => { response.resume(); resolve(response.statusCode!); }); call.on('error', reject); call.end(); }); assert.equal(forbiddenHost, 404);
+    } finally { environment.NODE_ENV = 'test'; environment.LOCAL_MAILBOX = 'false'; }
+    const auditTypes = (await db('uts_audit_events').select('event_type')).map(row => row.event_type);
+    for (const action of ['auth.login_failed', 'auth.login_succeeded', 'auth.logout', 'auth.password_reset']) assert.ok(auditTypes.includes(action));
+
   } finally {
+    await new Promise<void>(resolve => smtp.close(() => resolve()));
     if (server) await new Promise<void>((resolve, reject) => server!.close(error => error ? reject(error) : resolve()));
     if (closeDatabase) await closeDatabase();
     // The identifier is generated above and never uses the application's database name.

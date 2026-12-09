@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check, Eye, EyeOff, Fingerprint, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { authRequest, type UserProfile } from "../auth";
 import "./LoginRedesign.css";
+import { LocalInbox } from "./LocalInbox";
+import { AccountRecovery } from "./AccountRecovery";
 
 function UnionTradersMark() {
   return (
@@ -20,6 +22,10 @@ function UnionTradersMark() {
 }
 
 export function Login({ onLogin, notice }: { onLogin: (profile: UserProfile) => void; notice?: string }) {
+  const [localInbox, setLocalInbox] = useState(window.location.hash === "#/local-mail");
+  const [recovery, setRecovery] = useState<"forgot" | "reset" | null>(() => window.location.hash.startsWith("#/reset-password?") ? "reset" : null);
+  const [resetToken, setResetToken] = useState(() => new URLSearchParams(window.location.hash.split("?")[1] || "").get("token") || "");
+  const [recoveryNotice, setRecoveryNotice] = useState("");
   const [show, setShow] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,6 +37,13 @@ export function Login({ onLogin, notice }: { onLogin: (profile: UserProfile) => 
   const [name, setName] = useState("");
   const [installationKey, setInstallationKey] = useState("");
   const [confirmation, setConfirmation] = useState("");
+
+  useEffect(() => {
+    const resetFromUrl = () => { setLocalInbox(window.location.hash === "#/local-mail"); if (window.location.hash === "#/local-mail") setRecovery(null); if (window.location.hash.startsWith("#/reset-password?")) { setResetToken(new URLSearchParams(window.location.hash.split("?")[1] || "").get("token") || ""); setRecovery("reset"); } };
+    window.addEventListener("hashchange", resetFromUrl);
+    resetFromUrl();
+    return () => window.removeEventListener("hashchange", resetFromUrl);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -58,6 +71,8 @@ export function Login({ onLogin, notice }: { onLogin: (profile: UserProfile) => 
       setError(error instanceof Error ? error.message : "Sign in failed.");
     } finally { setBusy(false); }
   };
+
+  if (localInbox) return <LocalInbox/>;
 
   return (
     <main className="ut-login">
@@ -129,7 +144,7 @@ export function Login({ onLogin, notice }: { onLogin: (profile: UserProfile) => 
             <div className="ut-login-field"><label htmlFor="admin-confirm">Confirm password</label><input id="admin-confirm" className="input" type="password" autoComplete="new-password" required minLength={8} maxLength={256} value={confirmation} onChange={event => setConfirmation(event.target.value)}/></div>
             <div className="ut-login-field"><label htmlFor="admin-key">Installation key</label><input id="admin-key" className="input" type="password" autoComplete="off" required value={installationKey} onChange={event => setInstallationKey(event.target.value)}/><span className="ut-login-hint">Use INSTALLATION_SECRET from server/.env to authorize the first administrator.</span></div>
           </>}
-          {!setupRequired && <div className="ut-login-options"><label className="ut-login-remember"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)}/><span className="ut-login-checkbox"><Check size={12}/></span><span>Remember me</span></label><button type="button" className="ut-login-forgot" onClick={() => setError("Password recovery is not configured. Contact your administrator for help.")}>Forgot password?</button></div>}
+          {!setupRequired && <div className="ut-login-options"><label className="ut-login-remember"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)}/><span className="ut-login-checkbox"><Check size={12}/></span><span>Remember me</span></label><button type="button" className="ut-login-forgot" onClick={() => setRecovery("forgot")}>Forgot password?</button></div>}
           {error && <div className="ut-login-message ut-login-message-error" role="alert">{error}</div>}
           <button className="ut-login-submit" type="submit" disabled={checking || busy} aria-busy={checking || busy}><span>{checking ? "Checking account..." : busy ? "Please wait..." : setupRequired ? "Create administrator" : "Sign in to your account"}</span><span className="ut-login-submit-icon"><ArrowRight size={18}/></span></button>
         </form>
@@ -146,6 +161,8 @@ export function Login({ onLogin, notice }: { onLogin: (profile: UserProfile) => 
           <span>© 2026 UNION TRADERS</span>
         </div>
       </section>
+      <AccountRecovery key={recovery || "closed"} mode={recovery} email={email} token={resetToken} onClose={message => { setRecovery(null); if (window.location.hash.startsWith("#/reset-password?")) window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/dashboard`); if (message) setRecoveryNotice(message); }}/>
+      {recoveryNotice && <div className="toast-stack" role="status"><div className="toast">{recoveryNotice}</div></div>}
     </main>
   );
 }

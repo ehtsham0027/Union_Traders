@@ -3,7 +3,6 @@ import { dirname, resolve } from "node:path";
 import { open, mkdir, unlink, type FileHandle } from "node:fs/promises";
 import type { Knex } from "knex";
 import { createDatabaseClient, getDatabase } from "../database/knex.js";
-import { completeExistingBillDocuments } from "./document-set.service.js";
 import {
   installationExists,
   privateDataDirectory,
@@ -18,7 +17,6 @@ export async function migrateInstalledApplication(): Promise<void> {
   if (!(await installationExists())) return;
   const database = await getDatabase();
   await database.migrate.latest({ directory: migrationsDirectory, extension: "cjs", loadExtensions: [".cjs"], tableName: "uts_knex_migrations" });
-  await completeExistingBillDocuments(database);
 }
 
 export async function testDatabaseConnection(credentials: DatabaseCredentials): Promise<void> {

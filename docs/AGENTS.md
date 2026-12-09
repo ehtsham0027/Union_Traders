@@ -44,7 +44,8 @@ with a generic admin template.
     the original quotation remains unchanged.
 7.  OCR data must be reviewed and approved by a human. Never auto-post
     OCR output.
-8.  Services are tax-free.
+8.  Line items have no Type, Unit or Source fields. Tax uses the entered
+    amount/percentage; no automatic tax exemption depends on item classification.
 9.  Shared catalogues are used across firms, but prices and customer
     associations can be firm-specific.
 10. Catalogue edits must not change historical transaction snapshots.

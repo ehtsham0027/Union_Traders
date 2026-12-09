@@ -81,7 +81,7 @@ in the documents have been confirmed or deliberately left configurable.
     totals are hidden by default.
 -   Services are tax-free.
 -   Financial values are calculated automatically, with controlled
-    manual tax and adjustment overrides.
+    manual tax overrides.
 -   Deleting one linked transaction document moves the linked set to the
     Recycle Bin; restoring it restores the set. Permanent deletion is
     Super Admin only.

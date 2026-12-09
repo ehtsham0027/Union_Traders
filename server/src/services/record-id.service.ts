@@ -1,7 +1,7 @@
 import type { Knex } from "knex";
 
 const prefixes: Record<string, string> = {
-  customers: "CUS", products: "PRD", firms: "FIR", bills: "BIL", invoices: "INV",
+  transactions: "TXN", customers: "CUS", products: "PRD", firms: "FIR", bills: "BIL", invoices: "INV",
   "delivery-challans": "DC", quotations: "QT", "purchase-orders": "PO", extractions: "OCR",
 };
 
