@@ -1,0 +1,897 @@
+[
+  {
+    "file": "bills-A4-landscape-bounds.json",
+    "bytes": 1933,
+    "sha256": "8dff79bfa10d42222e771492593640663be7c2a20e5bfb121312b89658c5bf9b"
+  },
+  {
+    "file": "bills-A4-landscape-layout.json",
+    "bytes": 3670,
+    "sha256": "83ed2838fa8df0aa0ecfbc8bc504ab2a1888f977a414f568a558e8d991dde572"
+  },
+  {
+    "file": "bills-A4-landscape-page-1.png",
+    "bytes": 29344,
+    "sha256": "5d43f4d6d5f827159c13a7fdccde61f2a15461f9c59912c22420f9dc74065780"
+  },
+  {
+    "file": "bills-A4-landscape.pdf",
+    "bytes": 7427,
+    "sha256": "606fd65cfc933cd1076970a18791fc14f8f55e252c90fcc8439ccddcf11345a5"
+  },
+  {
+    "file": "bills-A4-portrait-bounds.json",
+    "bytes": 1957,
+    "sha256": "ef745b221677087068ca9673103bbe52677c91eaa93ee54872b3cb9545a92847"
+  },
+  {
+    "file": "bills-A4-portrait-layout.json",
+    "bytes": 3679,
+    "sha256": "f1bc85c0f073cb9e95b6ce504fa23383cd985463d3ddbe09ea3a5e414e4d5cb1"
+  },
+  {
+    "file": "bills-A4-portrait-page-1.png",
+    "bytes": 30676,
+    "sha256": "24b26d9568b84f24fcc9e6c9dbee1197defb6fb23a08a3c4c9a0738167ae5866"
+  },
+  {
+    "file": "bills-A4-portrait.pdf",
+    "bytes": 7420,
+    "sha256": "541b2084588ee454bdb515dae553b4d958d537e08bf33773ef53daded25d7971"
+  },
+  {
+    "file": "bills-A5-landscape-bounds.json",
+    "bytes": 1957,
+    "sha256": "646142f1dcef444b67cf9e8a757c1bd05505a78869ba21c12654fd454b396700"
+  },
+  {
+    "file": "bills-A5-landscape-layout.json",
+    "bytes": 3704,
+    "sha256": "910648cbba1a749eda45a30584e4878b13b29f2b7e727d64818b38bb7015b847"
+  },
+  {
+    "file": "bills-A5-landscape-page-1.png",
+    "bytes": 26688,
+    "sha256": "39bfb2ce1b387ffaa81675c57817237b430bedcd709b87ac4758fe68035b327b"
+  },
+  {
+    "file": "bills-A5-landscape.pdf",
+    "bytes": 7420,
+    "sha256": "a7b5481ae99eafeba26519e5cb07fdf370e8b8d69d682bd1e4d16008dab49157"
+  },
+  {
+    "file": "bills-A5-portrait-bounds.json",
+    "bytes": 1872,
+    "sha256": "b8d1473346173c30e7f2be763c87dea0c7b216ed03cf2b45016e47afc9fac1cc"
+  },
+  {
+    "file": "bills-A5-portrait-layout.json",
+    "bytes": 3631,
+    "sha256": "8f3d0a038c2d124d0458ecf55655bd40fd46c115c9a4bc897b636a1b7b9916e6"
+  },
+  {
+    "file": "bills-A5-portrait-page-1.png",
+    "bytes": 26285,
+    "sha256": "2abdeeef52792191ea1b433e8186855c4c60b731df5d3ac6a9218ae96ec0b24d"
+  },
+  {
+    "file": "bills-A5-portrait.pdf",
+    "bytes": 7414,
+    "sha256": "a8bda9e00943c28cb03770d48271c498ee8e97f4e7b0a7b3f68f641a2e4edb28"
+  },
+  {
+    "file": "bills-custom-landscape-bounds.json",
+    "bytes": 1902,
+    "sha256": "47fc3af4091461c64b21ce4e6e7a52a7e6dcc2abb8eb16c0786da0102f54d836"
+  },
+  {
+    "file": "bills-custom-landscape-layout.json",
+    "bytes": 3641,
+    "sha256": "851a39ab11f853be9629bce134bb7b3f3ec5d3e6ade2ae340c1181530d817082"
+  },
+  {
+    "file": "bills-custom-landscape-page-1.png",
+    "bytes": 27357,
+    "sha256": "05361cd2810a6c8b50b1cd41c2e5837f0200a832d3e91d136a6006a26c7c19ef"
+  },
+  {
+    "file": "bills-custom-landscape.pdf",
+    "bytes": 7392,
+    "sha256": "43c05308c3f04b3e0542993376746c70c8b89c79aedbab8865bbc356c5b5f3d3"
+  },
+  {
+    "file": "bills-custom-portrait-bounds.json",
+    "bytes": 1906,
+    "sha256": "50e417c98a85e0aa53d593a768e3bb67835b69db9d28bbde984721ca4511559d"
+  },
+  {
+    "file": "bills-custom-portrait-layout.json",
+    "bytes": 3640,
+    "sha256": "5bae295695954bffe0547f8bad8d577986c38ff2c6d66a7d6aeb88cd30a035f2"
+  },
+  {
+    "file": "bills-custom-portrait-page-1.png",
+    "bytes": 28050,
+    "sha256": "aaa6cf0525a923b2894d46832d54d8b68bba05b44de1f81dc71999ff13517814"
+  },
+  {
+    "file": "bills-custom-portrait.pdf",
+    "bytes": 7393,
+    "sha256": "5a8ce5766f5e2122bcd90ce7cb0ef38f60ea89288a788cd83c36b5b0565625cc"
+  },
+  {
+    "file": "bills-Letter-landscape-bounds.json",
+    "bytes": 1902,
+    "sha256": "1add8426dc8c4732b863b8aedebaedf52ae5e779a200fca4a1a132e9d57c40fd"
+  },
+  {
+    "file": "bills-Letter-landscape-layout.json",
+    "bytes": 3616,
+    "sha256": "1a80c116a2ffd6900d900eb775b8cce763e363ce19f952c6ac3c1c3fc53c69f3"
+  },
+  {
+    "file": "bills-Letter-landscape-page-1.png",
+    "bytes": 28448,
+    "sha256": "7b0ca43a97cf98675e48ad40966694f12c594a940a53004e504ff9ce4922e451"
+  },
+  {
+    "file": "bills-Letter-landscape.pdf",
+    "bytes": 7395,
+    "sha256": "b593fe715fc54af2c9d74d71603b76abaa75fd62eba51bb1f29a587fd37b8d9e"
+  },
+  {
+    "file": "bills-Letter-portrait-bounds.json",
+    "bytes": 1906,
+    "sha256": "8daaa3b13ba1a910e06cd729886e3a29d3bc4e14f19fbd0f55e81550fad87fa1"
+  },
+  {
+    "file": "bills-Letter-portrait-layout.json",
+    "bytes": 3615,
+    "sha256": "bfbb73ed5cf7a03668b14e6ca85de9140226e79ab5f244cb2ce35de9b13f4066"
+  },
+  {
+    "file": "bills-Letter-portrait-page-1.png",
+    "bytes": 29272,
+    "sha256": "b84e702ff43433884861a5a64bb879c0a4a69a1c4f8f0dbe8444ff5e6d72a06a"
+  },
+  {
+    "file": "bills-Letter-portrait.pdf",
+    "bytes": 7390,
+    "sha256": "f003914bc86c297bd641836c321c668d7f5baf820e65a35ca401e489cc08e565"
+  },
+  {
+    "file": "delivery-challans-A4-landscape-bounds.json",
+    "bytes": 1151,
+    "sha256": "3f4f4efaea23573fea1ad2b824e65cd3393e88f2983e6762d0620eb167affd1c"
+  },
+  {
+    "file": "delivery-challans-A4-landscape-layout.json",
+    "bytes": 3180,
+    "sha256": "df358b63c9cff6495759c3c71917005d90dcd03069229b70cc5d7c550531ba5f"
+  },
+  {
+    "file": "delivery-challans-A4-landscape-page-1.png",
+    "bytes": 18913,
+    "sha256": "eb2f90735a2c77faef1205b79cfaafcc095de3d97908b49ff39d42b3246d337b"
+  },
+  {
+    "file": "delivery-challans-A4-landscape.pdf",
+    "bytes": 7226,
+    "sha256": "8ed7ca795faec67fa0d75479d729809cec58b485798f7b8f3a2704dd7d574731"
+  },
+  {
+    "file": "delivery-challans-A4-portrait-bounds.json",
+    "bytes": 1175,
+    "sha256": "bb9a60a101e5748b241e1913759360a9523190cd8781f2d58b153a6b4be42229"
+  },
+  {
+    "file": "delivery-challans-A4-portrait-layout.json",
+    "bytes": 3189,
+    "sha256": "74dfeb10fdb5cc97dc77865d9512e6715b00881c095bd6d1e52509f88bbf037f"
+  },
+  {
+    "file": "delivery-challans-A4-portrait-page-1.png",
+    "bytes": 19852,
+    "sha256": "7c5f46e406a12d87c3279aec81cdb092840065b0f482a1a00d67da6a3fdd51af"
+  },
+  {
+    "file": "delivery-challans-A4-portrait.pdf",
+    "bytes": 7220,
+    "sha256": "aef126e62f63d3db81a8167809f62c9e85da06b15b2ff2693e71455ce33357d7"
+  },
+  {
+    "file": "delivery-challans-A5-landscape-bounds.json",
+    "bytes": 1175,
+    "sha256": "dd80c41b45d129e83b13c0a23836f85342047e0ce177cd981fc4e0f7b64e694f"
+  },
+  {
+    "file": "delivery-challans-A5-landscape-layout.json",
+    "bytes": 3214,
+    "sha256": "a8ec1fb7165698c124118ee7e8339d977b503e2801a582e066a6195848e2254f"
+  },
+  {
+    "file": "delivery-challans-A5-landscape-page-1.png",
+    "bytes": 16543,
+    "sha256": "471faaf8fbdadebe607ef06424aef79fb3fe730b16fc96567a7374669f2de0e7"
+  },
+  {
+    "file": "delivery-challans-A5-landscape.pdf",
+    "bytes": 7221,
+    "sha256": "03d967c711cf49d0bd612d6856dd25db3d053826e6f48dae26a3311ddee25b44"
+  },
+  {
+    "file": "delivery-challans-A5-portrait-bounds.json",
+    "bytes": 1132,
+    "sha256": "2a402d01403c92ba3a1bdd6737bfcef19c711e2fb9c6fc2ab57546345c7a1b97"
+  },
+  {
+    "file": "delivery-challans-A5-portrait-layout.json",
+    "bytes": 3141,
+    "sha256": "9b4023f968551c3d433487216f87cf430d9c7ed7725497deed47a426a09b98d7"
+  },
+  {
+    "file": "delivery-challans-A5-portrait-page-1.png",
+    "bytes": 17033,
+    "sha256": "1d3fb68ba58072e29357fcee76dc328d0dc6dead054d0ba98fc7e421f2d5bafa"
+  },
+  {
+    "file": "delivery-challans-A5-portrait.pdf",
+    "bytes": 7216,
+    "sha256": "5ba682f36609a3a7474114531049620d0aefddc2441a18f117c719de7ee42a63"
+  },
+  {
+    "file": "delivery-challans-custom-landscape-bounds.json",
+    "bytes": 1139,
+    "sha256": "cb52a7b3d2eb011c8ad1bde4714cc6593bfcffa719746ca38709a6c6cb5d02bd"
+  },
+  {
+    "file": "delivery-challans-custom-landscape-layout.json",
+    "bytes": 3163,
+    "sha256": "78aac43044268370fb2fdbe009bffcc71b4673aea202cbf2ea7c365db94d8993"
+  },
+  {
+    "file": "delivery-challans-custom-landscape-page-1.png",
+    "bytes": 17840,
+    "sha256": "686b7722554068b09620bd4606ed26b93c89ed5c5bc205549da6af56246627b1"
+  },
+  {
+    "file": "delivery-challans-custom-landscape.pdf",
+    "bytes": 7202,
+    "sha256": "666017168e067ab39cc39e562ef0173fb101316a8cf8094f64f14e15434b2943"
+  },
+  {
+    "file": "delivery-challans-custom-portrait-bounds.json",
+    "bytes": 1139,
+    "sha256": "ecd8d218a2487a648947af57fd88d2c8117deab06cd96294e131995b47cb9fb4"
+  },
+  {
+    "file": "delivery-challans-custom-portrait-layout.json",
+    "bytes": 3162,
+    "sha256": "622d70644fd8664782903d3303ca2a4c4394bb4ac6ec62bf88daaa4cc6b8fd35"
+  },
+  {
+    "file": "delivery-challans-custom-portrait-page-1.png",
+    "bytes": 18418,
+    "sha256": "28a847f870982e5a0d33d001ebbdbd4cb6c3465a2f03838aa4c9a69810c20746"
+  },
+  {
+    "file": "delivery-challans-custom-portrait.pdf",
+    "bytes": 7202,
+    "sha256": "b302030bb5069f11c39ae3c675c77d6fef6c58b022d9080770a3b4e03ffeb372"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape-bounds.json",
+    "bytes": 1139,
+    "sha256": "ccb14e1c07c32ab1e0cd4c45bc1752d724040f3897bfc998c9f9eedf6133cfbb"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape-layout.json",
+    "bytes": 3138,
+    "sha256": "cf2944291dad403ba61b0888e45ce92ece7099e7bec2683d14b158cbd21cdaef"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape-page-1.png",
+    "bytes": 18715,
+    "sha256": "0e8c68886de7cd65b29ebeccafbefb2c97db92d81a98399e9d2f36ebf6cd360d"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape.pdf",
+    "bytes": 7201,
+    "sha256": "d0633f395f22029c63c73abec54dae64bbece815d3c4f085fe0b37e945b6f0f4"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait-bounds.json",
+    "bytes": 1139,
+    "sha256": "cfc06a1b2278301aebadbe9209f4f7b9827fbd9e3c5d0a6684804af155b482fa"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait-layout.json",
+    "bytes": 3137,
+    "sha256": "7e5d76fca6cacfab331a1e697620ba61af5fc0ebe1c9507e63ad4ea16f21e721"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait-page-1.png",
+    "bytes": 19415,
+    "sha256": "528da0355ab894809b25447c28d6100f374e26af254720245816e76234c791f3"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait.pdf",
+    "bytes": 7199,
+    "sha256": "404a514c8aa47ca22772613162b380f795ae195e0efeb947d586a58670a8e075"
+  },
+  {
+    "file": "fixed-390.png",
+    "bytes": 126420,
+    "sha256": "2f30b6441bdf09821a491f40e6b6a59629c4e8b3c33d3ac8cedad91ea40b23d5"
+  },
+  {
+    "file": "fixed-768.png",
+    "bytes": 164316,
+    "sha256": "edc6691ee30a6f6cad5ff28dacd93d257ba3c22e6e4e5042788e55bd4a2a4cfd"
+  },
+  {
+    "file": "fixed-continuation-desktop.png",
+    "bytes": 188531,
+    "sha256": "a964241517dd8df7b0bb8f34ce4f739edf6420ef40449cd686d914d2e9b46426"
+  },
+  {
+    "file": "fixed-first-desktop.png",
+    "bytes": 202405,
+    "sha256": "a05393f167e1e469cad73b6dfaec9e6eb04768f491117daa371653affaf589ec"
+  },
+  {
+    "file": "fixed-server-preview.png",
+    "bytes": 110066,
+    "sha256": "878329ddcc09ec53743f6ea9b32887829094c731c7e18914c2e8d2b2e5445094"
+  },
+  {
+    "file": "format-matrix.json",
+    "bytes": 3346,
+    "sha256": "6544bcdea4fe0316925e2540a88bce63dfb13f6397a4f375024368f9da15e331"
+  },
+  {
+    "file": "independent-contact-sheet.png",
+    "bytes": 89121,
+    "sha256": "fc9aad0099b67c4bbb2b0550f4a9affdaafdfc25b639f428de2dbc5ee77ce180"
+  },
+  {
+    "file": "independent-pdf-inspection.json",
+    "bytes": 6254,
+    "sha256": "549eb85f8530f109491390277c550d1d983ea24709e1c399557945ee103e71ec"
+  },
+  {
+    "file": "invoices-A4-landscape-bounds.json",
+    "bytes": 1945,
+    "sha256": "ce67be31ba7a00c079bad26bff2755ea7ab8963f762a89c20f7012fd60f2d100"
+  },
+  {
+    "file": "invoices-A4-landscape-layout.json",
+    "bytes": 3676,
+    "sha256": "5948afbe6a1e0eca7d2f3fddbb9539264bb22e98a680bcdccf24e5aae711b004"
+  },
+  {
+    "file": "invoices-A4-landscape-page-1.png",
+    "bytes": 29862,
+    "sha256": "9c3ebe3597ac4e1e1c7b6caa869e655ffb675c798383b2cb7cba2d70e73a4370"
+  },
+  {
+    "file": "invoices-A4-landscape.pdf",
+    "bytes": 7442,
+    "sha256": "30152afee6fcb75b04b03972d0def5e68483e0c1790c519404290e521d7069eb"
+  },
+  {
+    "file": "invoices-A4-portrait-bounds.json",
+    "bytes": 1969,
+    "sha256": "3a7211a4d44b4a7c19017772bf34f9965983a89ffa33333264d2968eb963c78d"
+  },
+  {
+    "file": "invoices-A4-portrait-layout.json",
+    "bytes": 3685,
+    "sha256": "2e17eb29a79aab0992b4c63614eaff03ee856a4101f49b32f321e50661159c2b"
+  },
+  {
+    "file": "invoices-A4-portrait-page-1.png",
+    "bytes": 31127,
+    "sha256": "9164b88c27451d52f5540237afbd19d0d061f0aa954382cf5071db934e506a48"
+  },
+  {
+    "file": "invoices-A4-portrait.pdf",
+    "bytes": 7434,
+    "sha256": "514e31efee98d566824834504a5a2e56f67cec4664bdf301198fc09724e232b5"
+  },
+  {
+    "file": "invoices-A5-landscape-bounds.json",
+    "bytes": 1969,
+    "sha256": "a6828b778543973f386beb006f279ba847424ecc1b2a85d4033eea966c9d15c4"
+  },
+  {
+    "file": "invoices-A5-landscape-layout.json",
+    "bytes": 3710,
+    "sha256": "4cc7960897882494322e9c1aa86c9c416c437414f1d2e49a5e5852c3706a2a82"
+  },
+  {
+    "file": "invoices-A5-landscape-page-1.png",
+    "bytes": 27153,
+    "sha256": "003f255f97d55fcbdb5eaec050e2d0136f9b47ddfd4ca62e691561bf71cd731e"
+  },
+  {
+    "file": "invoices-A5-landscape.pdf",
+    "bytes": 7435,
+    "sha256": "58d6c23d9cffb03a370ef052fc84bfa7aeee85797b119238b4653c3b9c32b9de"
+  },
+  {
+    "file": "invoices-A5-portrait-bounds.json",
+    "bytes": 1884,
+    "sha256": "d29b2005a821e0b90fbb60f1f4158588a88af5dc0acc831158e67f262a849c86"
+  },
+  {
+    "file": "invoices-A5-portrait-layout.json",
+    "bytes": 3637,
+    "sha256": "93ee9983d715b061ef491a8bd397f8d190e853391ec2b655d891b01e3a3b02d5"
+  },
+  {
+    "file": "invoices-A5-portrait-page-1.png",
+    "bytes": 26724,
+    "sha256": "c11fe39cc6660f1df37d715e41e38e5881a54d7369b3bcfaa71b41028e7f789c"
+  },
+  {
+    "file": "invoices-A5-portrait.pdf",
+    "bytes": 7428,
+    "sha256": "427e64ca9d7cc1f8519304e83c25d04c9cdf8228b05287402e92ece76b8a5b6b"
+  },
+  {
+    "file": "invoices-custom-landscape-bounds.json",
+    "bytes": 1914,
+    "sha256": "ab3da32e9ad34b07d776baaa9be1ca66b8489647770c629c57205960a859fbf7"
+  },
+  {
+    "file": "invoices-custom-landscape-layout.json",
+    "bytes": 3647,
+    "sha256": "3627795ea9175f073c6dd8cd374680872010ecf8bccf075edf68e9c6490d0f75"
+  },
+  {
+    "file": "invoices-custom-landscape-page-1.png",
+    "bytes": 27824,
+    "sha256": "ccecee6e294695fe453135a58e3d4676e1528873686a73597e031be21746fdd5"
+  },
+  {
+    "file": "invoices-custom-landscape.pdf",
+    "bytes": 7407,
+    "sha256": "d8fd32cc8fe91a21679543f5e72417022b311e552a146b5536d41de78ebac222"
+  },
+  {
+    "file": "invoices-custom-portrait-bounds.json",
+    "bytes": 1918,
+    "sha256": "3bca3d05a66b75e47ec583fb08357d9d36137875b64d1832287c2df986cb9334"
+  },
+  {
+    "file": "invoices-custom-portrait-layout.json",
+    "bytes": 3646,
+    "sha256": "65121cf5dcf866d409ad2bc62645892ee933e05e83332a440a6eac3a440ddcb9"
+  },
+  {
+    "file": "invoices-custom-portrait-page-1.png",
+    "bytes": 28513,
+    "sha256": "af196aafd21e64929c8baa75300baba6f39b9bdbd05ed337fc45863e1b921753"
+  },
+  {
+    "file": "invoices-custom-portrait.pdf",
+    "bytes": 7408,
+    "sha256": "c742591a298a5554ac0beb0f83e3d6f23341393a59bdabe91aa849406ee2d8b8"
+  },
+  {
+    "file": "invoices-Letter-landscape-bounds.json",
+    "bytes": 1914,
+    "sha256": "bf82960ec18fc28071886b0a69f0c4ccd64392beb7b8361818c3faae6474aa7e"
+  },
+  {
+    "file": "invoices-Letter-landscape-layout.json",
+    "bytes": 3622,
+    "sha256": "cc4e90b060b95d66df3f4a869cdad6a99f508b23d723844dc693c1ab81f967cb"
+  },
+  {
+    "file": "invoices-Letter-landscape-page-1.png",
+    "bytes": 28948,
+    "sha256": "ec2f6fe7da27b3ee7ac9ff1e4a48c6e7620754dc04355f6125180a1a15104c76"
+  },
+  {
+    "file": "invoices-Letter-landscape.pdf",
+    "bytes": 7409,
+    "sha256": "74d9500f6f3abd26bede1f4aa1cae8161aeae5db8b9d13cc2441c6c19d78cd7b"
+  },
+  {
+    "file": "invoices-Letter-portrait-bounds.json",
+    "bytes": 1918,
+    "sha256": "33a083742bcf9f5f32bb3acb4effa132f94237cc19c2bbd3e80fbb3692865908"
+  },
+  {
+    "file": "invoices-Letter-portrait-layout.json",
+    "bytes": 3621,
+    "sha256": "be5c8a15a87d000c321b73108305f69fda191cc1a026f24b4bff0299ce200cde"
+  },
+  {
+    "file": "invoices-Letter-portrait-page-1.png",
+    "bytes": 29771,
+    "sha256": "a681e83888082b84707573a6dd46aef4be106b422a92ec93d71d2c883cec627d"
+  },
+  {
+    "file": "invoices-Letter-portrait.pdf",
+    "bytes": 7404,
+    "sha256": "3ee3568ed97122b8ad5038b1989efc13e991f9c2030478ee16a9f0674beb1deb"
+  },
+  {
+    "file": "logs/build.log",
+    "bytes": 4246,
+    "sha256": "d5b66612238f1a3c29d7bc75e58e332b9cdce92b65df1a61c69d1274f3d2afa1"
+  },
+  {
+    "file": "logs/editor-model.log",
+    "bytes": 408,
+    "sha256": "87ec8080efab730d5d6d24f47655971d17eafbecc8fd5151a6f5f029a10b5eca"
+  },
+  {
+    "file": "logs/full-browser-regression.log",
+    "bytes": 2160,
+    "sha256": "ee284c72a6cff30be2b3e50e4d9e45a8730807798b80644698ea81c5ba89ee72"
+  },
+  {
+    "file": "logs/independent-pdf-review.log",
+    "bytes": 204,
+    "sha256": "49628b1f1084f7c63a998cabddb5e14a4d187e2080ef4d028fa4f3a72ba4d177"
+  },
+  {
+    "file": "logs/initial-regression-failures.log",
+    "bytes": 34770,
+    "sha256": "5bb3d952413c0dc27c16201cf36bc8039bf12698332bf115a8bf5bcc986fdf95"
+  },
+  {
+    "file": "logs/native-ocr.log",
+    "bytes": 896,
+    "sha256": "98d39455fa03117796351ca8845b8f13520a325de1a86d114ec3bc4c43ec5d0e"
+  },
+  {
+    "file": "logs/pagination-focused.log",
+    "bytes": 440,
+    "sha256": "0db804765425cf9c33c9c37d286c553c1de978d969708edfa0bc009fe1a6f327"
+  },
+  {
+    "file": "logs/server-regression.log",
+    "bytes": 32350,
+    "sha256": "46a58704eb100a915cfdb95fda8717d7591e32b41b2b338fbc42a787d8af2781"
+  },
+  {
+    "file": "logs/typecheck.log",
+    "bytes": 372,
+    "sha256": "1cddba7cefbc79ff5fa403f0e2210f4e552ee56f708ff2908905a9331c4b8cb4"
+  },
+  {
+    "file": "logs/v2-browser.log",
+    "bytes": 654,
+    "sha256": "ff7dbf160a8cb9b0d5ce4a3a78d9795c9701f974de846ace147c59e3051cadf7"
+  },
+  {
+    "file": "logs/v2-renderer.log",
+    "bytes": 1270,
+    "sha256": "92ed4b92d775b6edca0b497ce069d29030e1527dde3081628120a4d935f3f177"
+  },
+  {
+    "file": "multipage-page-1.png",
+    "bytes": 97975,
+    "sha256": "2dc56f6f42166d96313f91362076e37168b9fbbdba8a1045e44c77d7b233f242"
+  },
+  {
+    "file": "multipage-page-5.png",
+    "bytes": 26533,
+    "sha256": "955fb726b9e7ae81c6397aef0b1dc78bd0f196f5de8309d136ee8dfbba88f415"
+  },
+  {
+    "file": "multipage.pdf",
+    "bytes": 9139,
+    "sha256": "59e624c0d2a13c4843e26c7c60115ad22c9df86ee11d70efc992dd0fe6f27ea3"
+  },
+  {
+    "file": "phase4-regression/ai-repair.png",
+    "bytes": 182872,
+    "sha256": "9646d049c7942965374453cd84ae0360976d8c2330124d50db84a38da9f6b04e"
+  },
+  {
+    "file": "phase4-regression/baseline-proposed.pdf",
+    "bytes": 1968,
+    "sha256": "387bdfd28d28de7097909382dc99873958a0c77a0c7822edea9a82aa07515d56"
+  },
+  {
+    "file": "phase4-regression/baseline-review.png",
+    "bytes": 130392,
+    "sha256": "7a29f2bf1ab8426599de7c40c8d00cbc212eb60d27938895af61a2ab710cc00d"
+  },
+  {
+    "file": "phase4-regression/draft-conflict.png",
+    "bytes": 187213,
+    "sha256": "23eaaab0fee49f2f4f81f18c7d521bb3386a6ae2062c737b6eef168684a2b3a6"
+  },
+  {
+    "file": "phase4-regression/editor-1440.png",
+    "bytes": 151091,
+    "sha256": "6ec68e8d51993b30551f7507c53b6f83e5e8397fcd038d73ec05f00b97d6454c"
+  },
+  {
+    "file": "phase4-regression/editor-390.png",
+    "bytes": 112449,
+    "sha256": "0067d306e3387b57d1ec70ca52969886aa0650143ebccbd541bf6c168da951f2"
+  },
+  {
+    "file": "phase4-regression/editor-768.png",
+    "bytes": 144047,
+    "sha256": "63b5e5b2b277d94d899c881983353c10f4e5aeec9fe27a3c0dd88b36b5154dac"
+  },
+  {
+    "file": "phase4-regression/editor-desktop.png",
+    "bytes": 187635,
+    "sha256": "bf36551620f0a40e7d1eff513b77083e699aed33886e1979c09ea3a11c6a6a01"
+  },
+  {
+    "file": "phase4-regression/editor-multipage.pdf",
+    "bytes": 8439,
+    "sha256": "67432bf1c898c582c6c74b72195fd912fd4b4c38acf0e94c5ac7d9af61343138"
+  },
+  {
+    "file": "phase4-regression/print-history.png",
+    "bytes": 149592,
+    "sha256": "1c79345293068885f590e2a37af94683a0bb475da6ae2f703c95baf4919f7e47"
+  },
+  {
+    "file": "phase4-regression/publication-review.png",
+    "bytes": 144231,
+    "sha256": "488dce6d56b612f83c986b66f5b95f0cf953ad2d8db36486169f0e7211ada358"
+  },
+  {
+    "file": "phase4-regression/reapplication-proposed.pdf",
+    "bytes": 2410,
+    "sha256": "88f0c75621d4483cfd8d2444738d58d62c652af4410d166b1a7b8a5d81fbe473"
+  },
+  {
+    "file": "phase4-regression/reapplication-review.png",
+    "bytes": 140075,
+    "sha256": "5796f37af4f881123d893bc25e70ca8f1d8ad46f6bd0ed758f26cbefacd12a57"
+  },
+  {
+    "file": "phase4-regression/server-pdf-preview.png",
+    "bytes": 208578,
+    "sha256": "6044c7c4e1ef4e6c0e35f2df8b4cfb112632a04127caf132345a1af1c33d248f"
+  },
+  {
+    "file": "phase4-regression/synthetic-ai-prompt.txt",
+    "bytes": 19341,
+    "sha256": "b2c41f67ccbe6dda2e1671aa260b18c6a7bfc5353a418b7f30bc0c4b44db87f1"
+  },
+  {
+    "file": "phase4-regression/synthetic-export.json",
+    "bytes": 2732,
+    "sha256": "18c8271a24470e0751ed41a2e606f2a0e2ebdfb7881d73fe7fa65b29fe3b0183"
+  },
+  {
+    "file": "phase4-regression/synthetic-import.json",
+    "bytes": 3020,
+    "sha256": "a9228fdcd035df36cea03f2928565d81874a98b4238bb978fdf48310dae0d27d"
+  },
+  {
+    "file": "phase4-regression/synthetic-repair-prompt.txt",
+    "bytes": 19417,
+    "sha256": "6928b61e6561f159e8f853c515bd11871c2d494a0c4700b42f833af0ea750004"
+  },
+  {
+    "file": "phase4-regression/template-library.png",
+    "bytes": 127981,
+    "sha256": "ca7cd58d82f4b06d201d1afbb4414961067b2b059512fd175c78eaa47817a649"
+  },
+  {
+    "file": "quotations-A4-landscape-bounds.json",
+    "bytes": 1933,
+    "sha256": "e678ca46deb54716a267f065ac89b34d73877b96ab45446c2f1fc11568dbb69b"
+  },
+  {
+    "file": "quotations-A4-landscape-layout.json",
+    "bytes": 3680,
+    "sha256": "6cd66b7a39a221ede8371396dc730a7f6d2eedcf262779604b4c026a5fe67984"
+  },
+  {
+    "file": "quotations-A4-landscape-page-1.png",
+    "bytes": 30140,
+    "sha256": "b4829318272d394a6502d182516111e7debf419d67b5ac0b6318c75287fe1691"
+  },
+  {
+    "file": "quotations-A4-landscape.pdf",
+    "bytes": 7433,
+    "sha256": "e82f84714bd4c812056a3af2f7df4c97e1154343339a7908ec866a4b35f5963e"
+  },
+  {
+    "file": "quotations-A4-portrait-bounds.json",
+    "bytes": 1957,
+    "sha256": "8e03d47323510d0872c7896f333b78869ed2054e856d01603cceaaaca8f8b339"
+  },
+  {
+    "file": "quotations-A4-portrait-layout.json",
+    "bytes": 3689,
+    "sha256": "64ac6a8fe78a280f1cb5792a9abb8cb8d9783e3b0c4f15bc2f5b50b03d51dccf"
+  },
+  {
+    "file": "quotations-A4-portrait-page-1.png",
+    "bytes": 31395,
+    "sha256": "3bab6905b04268d5882aa2764ab3c68aef0e04bb36254bfa45ae16bccbd8c85d"
+  },
+  {
+    "file": "quotations-A4-portrait.pdf",
+    "bytes": 7427,
+    "sha256": "15e5a22314e08dd72b7398b999d7855c50343a0888ca50418594dfaf13bfcc1a"
+  },
+  {
+    "file": "quotations-A5-landscape-bounds.json",
+    "bytes": 1957,
+    "sha256": "5048ce2a1d5138551aa22100a709aa768340f142c39d7f119b9da39c22fb4f6c"
+  },
+  {
+    "file": "quotations-A5-landscape-layout.json",
+    "bytes": 3714,
+    "sha256": "66b9b7d0a24bed6b013a05765043a68722a7673d2066b0de2759c6208bf85742"
+  },
+  {
+    "file": "quotations-A5-landscape-page-1.png",
+    "bytes": 27449,
+    "sha256": "18d4e0f197a77ca3cd7f602af4e85ae81b71522bbb6bd41feec791dbacb34931"
+  },
+  {
+    "file": "quotations-A5-landscape.pdf",
+    "bytes": 7427,
+    "sha256": "9c040f300ed0be8b63ecfc1d87279ce71ae8a474e445cf93c659b537fcd108a8"
+  },
+  {
+    "file": "quotations-A5-portrait-bounds.json",
+    "bytes": 1872,
+    "sha256": "c6fc0da3b2a7f93b821e9c605ce4f2085ecc0411dc52a62dafcfe8db5bfc1509"
+  },
+  {
+    "file": "quotations-A5-portrait-layout.json",
+    "bytes": 3641,
+    "sha256": "003f53deecb48a419cdcf0d299420d7a8532e3c25bf6a2052cf28fb4283a6738"
+  },
+  {
+    "file": "quotations-A5-portrait-page-1.png",
+    "bytes": 27001,
+    "sha256": "a5d6ab11ea20f42a9f521b8d5e87df21e4cbcfd47177a3c35c690bd2bfd947e9"
+  },
+  {
+    "file": "quotations-A5-portrait.pdf",
+    "bytes": 7421,
+    "sha256": "38a16f61749de0245acefc15d3ad98364c09a63584ea0ad5c87cbeb0eb1da972"
+  },
+  {
+    "file": "quotations-custom-landscape-bounds.json",
+    "bytes": 1902,
+    "sha256": "7807b7993484d956dd379fbb953eda0c4e43b98ae55e6e4af341865caaa0306a"
+  },
+  {
+    "file": "quotations-custom-landscape-layout.json",
+    "bytes": 3651,
+    "sha256": "efd4cc0dc32796110b34721dc5c1c264938788b0dfc5064be30620c0ce03500d"
+  },
+  {
+    "file": "quotations-custom-landscape-page-1.png",
+    "bytes": 28096,
+    "sha256": "8826224f278e0152f9baa527bc373f4ab9d17dcfa79ff148b6ea6b4df98c3c0d"
+  },
+  {
+    "file": "quotations-custom-landscape.pdf",
+    "bytes": 7399,
+    "sha256": "7aaf1016f63e442313821a5a0ea2b29793460dc36a3790471f1bddb844887251"
+  },
+  {
+    "file": "quotations-custom-portrait-bounds.json",
+    "bytes": 1906,
+    "sha256": "3b8083e5e39db7a119ac9425b9f2c26347ab4a1f53c1a78c96fc061762b4c44a"
+  },
+  {
+    "file": "quotations-custom-portrait-layout.json",
+    "bytes": 3650,
+    "sha256": "5ecb27945abcd4696962a290f3d2b9090ce604633df656ba1303987c3152cf1b"
+  },
+  {
+    "file": "quotations-custom-portrait-page-1.png",
+    "bytes": 28789,
+    "sha256": "2c9cc21b2106bc9962bc96ab061ca26a1e6e821d14311ec86d37c3c8f416be16"
+  },
+  {
+    "file": "quotations-custom-portrait.pdf",
+    "bytes": 7400,
+    "sha256": "3c4545283d58c0cc8d9d12d1d8797eac05c591d8bb817cdcdac05e0583d4ab6c"
+  },
+  {
+    "file": "quotations-Letter-landscape-bounds.json",
+    "bytes": 1902,
+    "sha256": "e08330361a9640f301f5997309cc16fde94e4afc6f2208e19dc3b782ebaf4adc"
+  },
+  {
+    "file": "quotations-Letter-landscape-layout.json",
+    "bytes": 3626,
+    "sha256": "5586e3b25617325e1d1b1eb3256caaa63b81ae756d35520d9715efded7b0ab89"
+  },
+  {
+    "file": "quotations-Letter-landscape-page-1.png",
+    "bytes": 29239,
+    "sha256": "e89fde161ccd50b1536924e306c4e4e1ac5e86d2dd056cee7f412ec1948a97d4"
+  },
+  {
+    "file": "quotations-Letter-landscape.pdf",
+    "bytes": 7401,
+    "sha256": "94930719030c82c9722a7779019443dcbb752c953329b53dc9cc20a9c65da52a"
+  },
+  {
+    "file": "quotations-Letter-portrait-bounds.json",
+    "bytes": 1906,
+    "sha256": "c15d2afe5ca730fb9c66342608e6498c926337a4ab4bc811fe6c456c5627b50a"
+  },
+  {
+    "file": "quotations-Letter-portrait-layout.json",
+    "bytes": 3625,
+    "sha256": "ae9fea1fe73d16d6c95bdafcd8ca8d9eec148bc033921ae087ac800fb5d988c7"
+  },
+  {
+    "file": "quotations-Letter-portrait-page-1.png",
+    "bytes": 30052,
+    "sha256": "626d099e0a70abb7550469ed77efcb95a8194a4ea19c88f7739a8b7b8d03b55f"
+  },
+  {
+    "file": "quotations-Letter-portrait.pdf",
+    "bytes": 7396,
+    "sha256": "986cbe2069ca0fffda4d7743d76215efd791dca3196c9f0f20499fca62483fd1"
+  },
+  {
+    "file": "README.md",
+    "bytes": 5625,
+    "sha256": "42b3eba6da678b35ff8eb3733742adaf861a3af79f93a88dc8052bfb9d62379c"
+  },
+  {
+    "file": "rtl-corpus.json",
+    "bytes": 106,
+    "sha256": "e8d3933a97791f338292d124a2544d49c96bcf0c329f97ad1a9e2652d3a70c9b"
+  },
+  {
+    "file": "stamp-signature-page-1.png",
+    "bytes": 32460,
+    "sha256": "f6e6f25ce3cae5272256be202455ec5aec5d14af9c689101d9d7357e2eacd203"
+  },
+  {
+    "file": "stamp-signature.pdf",
+    "bytes": 2551,
+    "sha256": "9f2086bd100ad1734d98137b5fd59bb803d6c437fd06fb8511795cf4f62b2004"
+  },
+  {
+    "file": "tall-row-page-1.png",
+    "bytes": 67478,
+    "sha256": "4cd3038b16917b9013e091eeb9e9e8d01ecd9ff110cafe622e0cbc995a409e90"
+  },
+  {
+    "file": "tall-row-page-3.png",
+    "bytes": 36920,
+    "sha256": "b0e920ac5a09d60c9255688236bd98604617d56d6350c6934e244e0d1c333961"
+  },
+  {
+    "file": "tall-row.pdf",
+    "bytes": 4045,
+    "sha256": "b41b52d8f56f553e640b0e0e9d4c689bd6f289590e871f810ec9643e78cd7db1"
+  },
+  {
+    "file": "ui-multipage-page-1.png",
+    "bytes": 113468,
+    "sha256": "e33f5e705e335cb10e371bda67fefb0a3c162065d84806d9d5717c99c489e3bc"
+  },
+  {
+    "file": "ui-multipage-page-8.png",
+    "bytes": 86798,
+    "sha256": "ab989bd7e6c351df9937109c1a1c28a5915c33555eace925da32a753fad76459"
+  },
+  {
+    "file": "ui-multipage.pdf",
+    "bytes": 14226,
+    "sha256": "daeed4439701084517b67d66baaed866294b52799d577f9505be5b45b58986ca"
+  }
+]

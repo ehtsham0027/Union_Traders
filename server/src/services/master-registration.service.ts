@@ -5,7 +5,7 @@ import { audit, WorkflowError, type Data, type Actor } from './workflow-policy.s
 import {syncRelationalMaster} from './relational-master.service.js';
 
 const normalized = (value: unknown) => String(value || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toUpperCase();
-async function lockMasters(trx:Knex.Transaction){
+export async function lockMasters(trx:Knex.Transaction){
   const identity=createHash('sha256').update('master-registration-lock').digest('hex');
   await trx('uts_master_identities').insert({identity,kind:'lock'}).onConflict('identity').merge({identity:trx.raw('identity')});
   await trx('uts_master_identities').where({identity}).forUpdate().first();

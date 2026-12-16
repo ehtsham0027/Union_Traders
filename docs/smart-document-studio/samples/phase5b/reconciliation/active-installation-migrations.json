@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-12-13T16:47:57.316Z",
+  "target": "Existing workspace server configured installation, loaded from its encrypted configuration; no credentials or business rows exported",
+  "targetFingerprint": "7562dd587183f98a700528150ba0a8f53771c2ce439c99a746aa61c8dad8eac5",
+  "method": "START TRANSACTION READ ONLY; SELECT migration ledger and information_schema; ROLLBACK. Direct mysql2 connection; application startup and migration services were not invoked.",
+  "migrationRows": [
+    {
+      "name": "202612130004_document_studio_v2.cjs",
+      "batch": 8,
+      "migration_time": "2026-12-13 13:57:23"
+    },
+    {
+      "name": "202612140005_document_studio_v3.cjs",
+      "batch": 9,
+      "migration_time": "2026-12-13 14:51:39"
+    }
+  ],
+  "assetColumns": [
+    {
+      "COLUMN_NAME": "background_schema_version",
+      "DATA_TYPE": "int",
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "COLUMN_NAME": "metadata_json",
+      "DATA_TYPE": "longtext",
+      "IS_NULLABLE": "YES"
+    }
+  ],
+  "databaseTimeZone": {
+    "sessionTimeZone": "SYSTEM",
+    "systemTimeZone": "Asia/Karachi"
+  },
+  "conclusion": "004 AND 005 APPLIED; matching nullable columns present",
+  "attribution": "Ledger/schema state establishes application, not who or what ran the migrations or whether a past action was authorized.",
+  "scope": "This configured local installation only; external production installations were not inspected."
+}

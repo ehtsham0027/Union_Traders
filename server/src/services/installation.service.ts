@@ -16,7 +16,12 @@ const migrationsDirectory = resolve(serviceDirectory, "../../migrations");
 export async function migrateInstalledApplication(): Promise<void> {
   if (!(await installationExists())) return;
   const database = await getDatabase();
-  await database.migrate.latest({ directory: migrationsDirectory, extension: "cjs", loadExtensions: [".cjs"], tableName: "uts_knex_migrations" });
+  const options={directory:migrationsDirectory,extension:'cjs',loadExtensions:['.cjs'],tableName:'uts_knex_migrations'};
+  const [,pending]=await database.migrate.list(options);
+  // Phase 5A authorization excludes migration of an active installation. Keep
+  // pre-existing startup behavior for older migrations; apply v2 only by an
+  // independently authorized explicit migration command, never by app startup.
+  for(const migration of pending as {name:string}[])if(!['202612130004_document_studio_v2.cjs','202612140005_document_studio_v3.cjs'].includes(migration.name))await database.migrate.up({...options,name:migration.name});
 }
 
 export async function testDatabaseConnection(credentials: DatabaseCredentials): Promise<void> {

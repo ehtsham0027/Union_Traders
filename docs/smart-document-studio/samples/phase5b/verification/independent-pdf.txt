@@ -1,0 +1,2 @@
+{"pdfs": 72, "glyphs": 29459, "geometry": "PASS", "rtlExtraction": "PASS", "fontEmbedding": "PASS", "modes": "64-case matrix"}
+{"uiPdfs": 4, "uiGlyphs": 6089, "modes": "PASS", "reapplicationText": "UNCHANGED"}

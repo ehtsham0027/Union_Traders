@@ -1,0 +1,260 @@
+
+> union-traders-api@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ administrator setup, authenticated profile, password changes and session revocation (65059.735ms)
+▶ authorization boundaries across roles, firms, documents and revoked sessions
+  ✔ all business route families require a valid session (187.7402ms)
+  ✔ employees cannot administer users, settings, directories or permanent deletion (205.1607ms)
+API request failed: 5d16f034e3a37c341ced20e2 Error
+  ✔ read access cannot mutate transactions or run OCR (126.2681ms)
+API request failed: 75257f6de3480b8d66c7d652 Error
+API request failed: 39cb1f2f203e359a574c38b0 Error
+API request failed: e2e38ab7b432a2691d4f7109 Error
+  ✔ firm access applies to direct IDs, lists, histories, sources and PDFs (228.1103ms)
+  ✔ no readable firm means no shared directory data in workspace (41.4371ms)
+API request failed: 1284b70dc52294fca74de669 Error
+API request failed: 0bf8365e5363f93fb5230a0f Error
+API request failed: e3afa73a865a0bfe9067f48b Error
+  ✔ original PDFs and editor-generated PDFs honor print/export permissions (13027.5653ms)
+API request failed: a2a33571787ab55849532d1a Error
+API request failed: 7fab6d1e17fb4c5b3033e703 Error
+API request failed: 5c723ebf5666fd6da7c8978a Error
+  ✔ print and export grants remain independent (6981.294ms)
+  ✔ quotation retries recheck permissions after assignments are revoked (563.7149ms)
+  ✔ disabled users, expired sessions and tampered sessions are rejected (160.4953ms)
+API request failed: a21f3a8f56c571a23c3520ec Error
+  ✔ the final administrator and browser origin checks are protected (39.4972ms)
+  ✔ repeated failed logins are rate limited (1744.1562ms)
+✔ authorization boundaries across roles, firms, documents and revoked sessions (85764.5194ms)
+API request failed: c2d4b2b00459d2191a74f998 Error
+API request failed: 14cf3eb04b89dd4f65d49d2d Error
+API request failed: 1f9652bd705a73817b74dc2f Error
+API request failed: d69b5d154ebc329078c0ded9 Error
+API request failed: df8593d14c4ae8747ebf8bb5 Error
+✔ empty installation, PDF extraction, reviewed bill persistence and duplicate prevention (180566.1484ms)
+▶ Studio L1/L2/L3 isolated persistence, permissions, concurrency and recovery
+  ✔ populated synthetic migration preserves business values, numbers and exactly three relationships (50.7413ms)
+API request failed: 48e4a7b979a13854eb58308f Error
+  ✔ four kinds, independent firms, bounded pagination and empty explicit legacy defaults (564.4405ms)
+API request failed: 5e472d73156c8e814cd96c41 Error
+API request failed: 06b3f4fa81b645e8d83044a4 Error
+API request failed: db033de48543774d753b4315 Error
+API request failed: 93751a0724dcae1786af076c Error
+API request failed: 0b2a29c87d69d64d83a92747 Error
+API request failed: 2b5a0736bb242e79e732bd45 Error
+API request failed: 63cde72e521bf974874d29af Error
+API request failed: ae699805773134c7b6a8da60 Error
+API request failed: 32876322266bba8bf79d0261 Error
+API request failed: 35e25453f4ce91fd7f4d2da7 Error
+API request failed: 11901cd646784bbccec101ca Error
+  ✔ session and employee boundaries: no drafts, foreign firm metadata or authoring (213.5414ms)
+API request failed: a8c49c95455035c1e15a5f59 Error
+API request failed: 65dfcbadf12f09e10b01ba7e Error
+API request failed: 6d8177e2fced5bbc0348674e Error
+  ✔ optimistic concurrent draft updates and idempotent request payload conflicts (425.4139ms)
+API request failed: 28104afaeffb6ebb73c95b60 Error
+API request failed: 9aca1d4092c4b8b66e7a9458 Error
+API request failed: a03182938d71c70f1cf65110 Error
+API request failed: 6025c980d27c4aad79cdfbc4 Error
+API request failed: 09a9fe90466ffb9303b91b6b Error
+API request failed: e6b72230b1a885aaa91f2636 Error
+API request failed: 2412b226fd2bee55f3207432 Error
+  ✔ real PNG/JPEG decoding, private identities, immutable bytes and hostile media (353.2259ms)
+API request failed: 06fa99a9cee0d4932c987f9b Error
+API request failed: 6564517c1498e9d1d74e5881 Error
+API request failed: 7287a5692fe2e5c953955597 Error
+API request failed: 34c78df4db0fc9ecdb2c1bf2 Error
+API request failed: 2a2f4b1e71dbecdf148f0cdb Error
+API request failed: fcbca468c524abb8c1a543c0 Error
+API request failed: f4f139575fc6d69265be03a5 Error
+API request failed: 50bdecdc12fc18e68ad80ae4 Error
+API request failed: 67fb4d0591c7012e13b378f1 Error
+API request failed: 164604858bdf5b30198c6204 Error
+  ✔ imports enforce registry, policy, plain JSON, ownership and manifest remapping (452.457ms)
+API request failed: 037ac9f491e669ac5fa1585f Error
+API request failed: 33c47806e2d7c8e22d868017 Error
+API request failed: 9ddb492e627c074577134b7d Error
+  ✔ draft refs, immutable staged versions, concurrent ordinals and publication gate (20476.1177ms)
+API request failed: fd16618b66509e286426f775 Error
+API request failed: 0d97bb47b74b3ba552bb2467 Error
+API request failed: 4825f34a8abfedf1e3906c4c Error
+API request failed: ca685a9150e799e9b3433dab Error
+  ✔ canonical export roundtrip and independent same/cross firm copies with remapped bytes (763.5255ms)
+API request failed: a40c81ebed3420ee3d65be12 Error
+API request failed: ac52f4d68fade909d04746bd Error
+API request failed: 8872d56902415dd4d490bc28 Error
+API request failed: 2516e873fd718feff890fb5a Error
+API request failed: c1a678dc6e09b3f01d1adcbb Error
+  ✔ assignment concurrency, owner/kind checks, archive restrictions and set locks (444.9646ms)
+API request failed: 24b5df44f76354326bcd85b6 Error
+API request failed: 25f0eaa2399d3aa3cfe7575b Error
+API request failed: 8720d68bdfca89b006578299 Error
+  ✔ asset delete/reference race never leaves broken references or partial drafts (440.3293ms)
+API request failed: 6b28d38ff19c08b71f2fbede Error
+  ✔ retries reauthorize revoked users and firms (110.6926ms)
+  ✔ firm recycle/restore retains Studio ownership and permanent deletion fails clearly (280.741ms)
+  ✔ encrypted v3 full backup/empty restore, immutable bytes and v2 compatibility (4803.7832ms)
+  ✔ Studio operations do not modify existing commercial records, numbering or values (15.4867ms)
+✔ Studio L1/L2/L3 isolated persistence, permissions, concurrency and recovery (87776.9559ms)
+✔ S1: all four synthetic layouts, optional blocks and all v1 vocabulary validate (130.9712ms)
+✔ S1: strict rejection at root, block, style, row, column, page, image and theme (17.7122ms)
+✔ S1: schema/registry/kind/format/font/color/page-version compatibility is closed (18.8657ms)
+✔ S1: duplicate IDs across regions and nested rows have stable paths and block IDs (4.1846ms)
+✔ S1: invalid scopes, mandatory content, duplicate/malformed table columns rejected (18.5376ms)
+✔ S1: finite geometry, region bounds, string and global/depth resource budgets (28.5416ms)
+✔ S1: prototype keys, accessors, cycles, functions, dates, arrays and executable interpolation rejected (7.2303ms)
+✔ S1: financial restrictions apply to field blocks, columns, bands, labels and metadata (5.8159ms)
+✔ S2: legacy/custom and multipage-oriented synthetic contexts validate for every kind (128.5247ms)
+✔ S2: decimal strings are exact, bounded, not coerced or recalculated (23.0192ms)
+✔ S2: authoritative comparison uses existing commercial calculation outputs without altering them (4.6533ms)
+✔ S2: draft, first-save, baseline, edit and reapply provenance distinguish origins (12.3677ms)
+✔ S2: ordinary revisions inherit pinned branding/config/layout and preserve original pointer (19.5922ms)
+✔ S2: dependency integrity shapes, ownership separation, immutable renderer/version identities (8.3364ms)
+✔ S3: deterministic canonical UTF-8 serialization and domain-separated SHA-256 (19.529ms)
+✔ S3: JSON Schema generated directly from authoritative Zod, representative structural consistency (54.6483ms)
+✔ S3: frontend/backend contracts are the same exports and browser graph has no Node hashing (2.2623ms)
+✔ prompt foundation embeds official specification/example and works without providers or network (41.4378ms)
+✔ repair prompts sanitize messages, unknown paths, IDs and rejected content (6.3998ms)
+✔ shared API versions, optimistic identities, artifact readiness and reapply confirmation are distinct (5.5935ms)
+✔ OCR populates shared editor, tracks evidence and preserves manual corrections on rerun (8.5565ms)
+✔ starting manually before OCR produces explicit field conflicts and keeps existing rows (2.2814ms)
+✔ matching manual values retain their source and removed OCR rows stay removed on rerun (0.7909ms)
+✔ editor payload excludes transient OCR review and removed line attributes (0.9926ms)
+✔ per-item default tax uses decimal rounding and preserves explicit OCR tax (2.818ms)
+▶ H1/H2/H3 and HIST backend: real publication, atomic capture, immutable PDFs and recovery
+  ✔ Standard/Compact/Letterhead retain the original built-in PDF output (22453.226ms)
+  ✔ real authoritative publication validates all four kinds and activates only explicit operational versions (90886.4381ms)
+  ✔ atomic exactly-three first saves, independent quotation capture and commercial idempotency (14677.0396ms)
+  ✔ new version and assignment never rebind an old pending or ready document (28382.9514ms)
+API request failed: 017f9d9fc717ba6fff56975b Error
+API request failed: 2bf2281d393a49c05961ee9e Error
+  ✔ ordinary transaction and presentation edits inherit pinned branding/configuration and original pointer (20656.1993ms)
+API request failed: 62c78c7a2d236c3de327e598 Error
+  ✔ inconsistent saved financial projections fail rather than being silently repaired (75.4961ms)
+API request failed: 60d15fff568d5471489eeb41 Error
+API request failed: 85c20a6303bf44e2ab7bc7c8 Error
+  ✔ snapshot and pending-row failures roll back documents, numbers and every capture atomically (457.7833ms)
+  ✔ publication detects draft changes after actual validation starts and rejects impossible geometry (37512.4012ms)
+  ✔ assignment-set and settings/firm locks serialize with atomic first-save capture (13166.3399ms)
+  ✔ concurrent materialization uses one durable attempt and returns identical ready bytes (3907.0039ms)
+  ✔ expired leases, stale fencing and interrupted promotion never replace the winning artifact (4022.9276ms)
+API request failed: 283db05bc984d67d55749162 Error
+  ✔ storage failure and missing dependencies are durable; explicit retry never repeats commercial save (16524.2937ms)
+API request failed: 2540abe893893f4f8817ad68 Error
+API request failed: 12d53636c9665d393c122259 Error
+API request failed: 0f3cfd70a686d7d9d451b1fa Error
+  ✔ ready bytes are immutable after renderer/template changes and corruption never triggers regeneration (99.083ms)
+API request failed: 160a9eb8f8cdb583e5c19f2a Error
+API request failed: 6b1b911717908a81115bf03c Error
+API request failed: 4b5ec82687514fa7b3727e0e Error
+API request failed: 7898aba0cf2adf9e3e79bf96 Error
+  ✔ retention, restoration and cross-firm current authorization protect history and direct snapshot IDs (421.6528ms)
+API request failed: 1dd476dcd372d41563dac7bc Error
+API request failed: 2427ad6df017704b234a881d Error
+  ✔ explicit backend reapplication/baseline foundations preserve values and never invent an original (21368.5419ms)
+  ✔ catalogue/customer edits and template archive cannot alter pending or ready preserved output (4347.247ms)
+  ✔ v4 encrypted recovery preserves contexts, heads, artifacts, bytes and clears restored leases (4296.9399ms)
+✔ H1/H2/H3 and HIST backend: real publication, atomic capture, immutable PDFs and recovery (342440.0445ms)
+API request failed: 4cadff66c671796f6f1ef608 Error
+▶ Phase 4 authoring, guarded plans, batch recovery and permissions
+  ✔ four kinds use exact shared validation and real synthetic preview; prompts/repair omit records (48645.1898ms)
+API request failed: 1c03c2c1d40eaaf3877946d9 Error
+API request failed: cee3d6f8d8a744a7287fe1c7 Error
+API request failed: 6cee6e90f418fc0c4477cd1b Error
+  ✔ reapply requires preview, reason, bound token; concurrent retries preserve original/amounts (8928.4508ms)
+API request failed: 3d6c7537b3b4dd44adcb1000 Error
+API request failed: 3970b9759ee9cd86c2da363b Error
+  ✔ baseline batch resumes with per-document review/confirmation and null originals (16436.2424ms)
+  ✔ reapplication batch resumes without repeating a confirmed document (15465.2618ms)
+API request failed: 430844ec61fd554ed9f1e8c6 Error
+API request failed: 362eb7b47890ee5d04c8c588 Error
+API request failed: ceb866bcc179eff3e1d01638 Error
+API request failed: f479ec6e32a4c9e8c1ef85bd Error
+API request failed: 97ba96153477a92f8bd91fc1 Error
+API request failed: a177629fe95e5d1b408e94dd Error
+API request failed: bc34bedc190e1148db8eabce Error
+  ✔ stale/expired plans, foreign firms, revoked roles and changed source fail without mutation (15023.2224ms)
+  ✔ backup verifies plan integrity and restore expires pending confirmations (9094.0812ms)
+✔ Phase 4 authoring, guarded plans, batch recovery and permissions (173227.0227ms)
+▶ P1/P2 measured flow renderer: all kinds, blocks, fonts, pagination and bounded failure
+  ✔ bills: short, long, measured bounds and page-count bands (7196.1159ms)
+  ✔ invoices: short, long, measured bounds and page-count bands (6384.4003ms)
+  ✔ delivery-challans: short, long, measured bounds and page-count bands (8663.8951ms)
+  ✔ quotations: short, long, measured bounds and page-count bands (8518.778ms)
+  ✔ three built-in fonts, alignment, formats and safe null bindings (14569.7282ms)
+  ✔ impossible column/band/atomic geometry and unsupported glyphs fail with block IDs (19083.9534ms)
+  ✔ combined PDFs preserve source page content and order without drawing anew (16110.0707ms)
+  ✔ 1,000 rows remain complete and the 100-page budget fails safely (13551.3697ms)
+  ✔ two active render slots and a bounded four-request queue handle bursts (28546.1412ms)
+✔ P1/P2 measured flow renderer: all kinds, blocks, fonts, pagination and bounded failure (122636.2561ms)
+API request failed: 90936f986dc15d3e42b139d7 Error
+▶ Phase 5A isolated persistence, font ownership, custom snapshots and immutable v1 history
+  ✔ explicit upgrade creates independent drafts, optimistic retries, no reassignment or history changes (199.0754ms)
+API request failed: 3d68ac51fa643941646b1921 Error
+API request failed: 7cfcd183cee658f416c2e031 Error
+API request failed: 69e16390906cbe20e2ba3fb9 Error
+API request failed: a50db2792ad72c1f87948f99 Error
+  ✔ font upload authorization precedes parsing, validates metadata and immutable ownership (16668.4883ms)
+API request failed: 68c3ee8cf3c46778f07766b8 Error
+API request failed: 4a14b1da2fe74f1d2f195c17 Error
+API request failed: 254b73b212270b240d6e662f Error
+API request failed: aa64172e12ef97d6b0132633 Error
+API request failed: 8c5ed0f9cb33e8a619338e00 Error
+API request failed: ba3ac76d708f631ec38afac6 Error
+API request failed: 04daf4c68fa53b1a5b320a60 Error
+API request failed: b0b977e358693d6954b86806 Error
+  ✔ all four v2 kinds publish, pin fonts and fields, respect DC policy and retain original ready bytes (125972.7388ms)
+  ✔ owned font copy/import and encrypted backup retain exact dependencies (4803.9787ms)
+✔ Phase 5A isolated persistence, font ownership, custom snapshots and immutable v1 history (198681.6369ms)
+✔ V2 deterministic explicit upgrade preserves v1 canonical bytes and rejects unsafe geometry (135.7953ms)
+✔ V2 typed custom fields, passive DNF conditions and required-content policy (15.0449ms)
+✔ V2 secure fonts: metadata, truncation, signatures, embedding permissions and shaped joins (10831.5215ms)
+✔ V2 four kinds × four paper formats × two orientations with multilingual extraction artifacts (200353.1168ms)
+✔ V2 pagination, long rows, conditions, image dependencies, overflow and missing glyph failures (37901.9902ms)
+API request failed: 1000694c410461f00b70cf02 Error
+▶ Phase 5B isolated background persistence, ownership, reapplication, backup and immutable v1/v2 history
+  ✔ explicit upgrade creates independent drafts, optimistic retries, no reassignment or history changes (254.1282ms)
+API request failed: dd24a43feacddbe78a375b32 Error
+API request failed: 889a80bc922bff64190a111a Error
+API request failed: e889a7f25435917342ac8458 Error
+API request failed: c6c3c0379903b284875338c3 Error
+  ✔ font upload authorization precedes parsing, validates metadata and immutable ownership (15003.1228ms)
+API request failed: 6ec607b6e5e33ed3c90c0951 Error
+API request failed: dbe99f56960906b8683308a1 Error
+  ✔ background upload, explicit v3 upgrade, independent ownership and immutable v2 version (36158.1837ms)
+API request failed: 1fc99214bcd4bb1bdea2b135 Error
+API request failed: 46d7e0a3fd99b25d791de3b4 Error
+API request failed: 54821f55ffb9a1197f140e96 Error
+API request failed: b4470441fdd85f00ea76b5f1 Error
+API request failed: 2de03870d6d586ca477883b8 Error
+API request failed: 5bfd2c80b31e88b46fc83111 Error
+API request failed: 18cfae0d5b95617e1fa36067 Error
+API request failed: 42c277de4ad8ba2ea0d0a6a1 Error
+API request failed: 135ad95b01a96eec6ada30c4 Error
+API request failed: 7e72783944e5f72e6f99a380 Error
+API request failed: ea3b4f3396295130f88d9697 Error
+API request failed: 9be7cf6d0280b1ded20f2be0 Error
+  ✔ all four v3 kinds publish, pin fonts and fields, respect DC policy and retain original ready bytes (102521.1046ms)
+  ✔ ordinary edits pin full stationery; explicit reapplication alone switches to preprinted mode (34894.2322ms)
+  ✔ owned background/font copy/import and encrypted empty-target restore retain exact dependencies (22175.9486ms)
+✔ Phase 5B isolated background persistence, ownership, reapplication, backup and immutable v1/v2 history (265285.9849ms)
+✔ V3 preprinted mode retains conditional fields, authoritative totals, stamps, signatures and page numbers (23377.4518ms)
+✔ Letterhead correction uses explicit new geometry; historical legacy engine remains reproducible (224.9702ms)
+✔ V3 large passive vector backgrounds remain bounded and aggregate overflow is rejected (18737.0109ms)
+✔ V3 strict deterministic new draft upgrade, pinned modes, safe mappings and v1/v2 preservation (353.1388ms)
+✔ V3 passive upload validation: encrypted, malformed, actions, forms, annotations, external and oversized resources fail closed (6489.5821ms)
+✔ V3 four document kinds × four formats × two orientations × both modes preserve searchable RTL overlays (241367.7501ms)
+✔ V3 multipage selection, exact deterministic output, image artwork, transforms, offset bounds and missing dependencies (18135.1199ms)
+✔ decimal totals round each line, require tax override evidence (46.3253ms)
+✔ PDF output treats user fields as text and excludes financial values from a default DC (99.6771ms)
+✔ PDF repeats table headers across pages and retains long descriptions (789.8807ms)
+✔ PO identity uses normalized number and original PO date only (1.5609ms)
+ℹ tests 117
+ℹ suites 0
+ℹ pass 117
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 448619.8539

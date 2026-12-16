@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "assetBytes": 5941001,
+  "outputBytes": 5958789,
+  "aggregateRejectedBytes": 17823003,
+  "maxRssKiB": 232344,
+  "workerOldGenerationMiB": 192,
+  "workerYoungGenerationMiB": 32,
+  "timeoutMs": 20000,
+  "note": "RSS is the peak for this entire isolated test process, including its short-lived workers; this is not host capacity certification."
+}

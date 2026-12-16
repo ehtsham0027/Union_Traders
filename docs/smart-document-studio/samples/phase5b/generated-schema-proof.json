@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 3,
+  "independentValidator": "jsonschema Draft202012",
+  "validExample": "PASS",
+  "unknownStationeryPropertyRejected": "PASS"
+}

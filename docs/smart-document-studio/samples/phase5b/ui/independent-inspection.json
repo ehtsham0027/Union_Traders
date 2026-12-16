@@ -1,0 +1,29 @@
+{
+  "pdfs": [
+    {
+      "file": "full-multipage.pdf",
+      "pages": 8,
+      "glyphsChecked": 5538,
+      "result": "PASS"
+    },
+    {
+      "file": "historical-original.pdf",
+      "pages": 1,
+      "glyphsChecked": 185,
+      "result": "PASS"
+    },
+    {
+      "file": "preprinted-alignment.pdf",
+      "pages": 1,
+      "glyphsChecked": 193,
+      "result": "PASS"
+    },
+    {
+      "file": "proposed-preprinted.pdf",
+      "pages": 1,
+      "glyphsChecked": 173,
+      "result": "PASS"
+    }
+  ],
+  "reapplicationAuthoritativeText": "UNCHANGED"
+}

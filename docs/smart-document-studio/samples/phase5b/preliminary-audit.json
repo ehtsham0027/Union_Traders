@@ -1,0 +1,24 @@
+{
+  "phase": "5B preliminary audit",
+  "baselineServer": {
+    "command": "npm test --workspace server",
+    "pass": 103,
+    "fail": 0,
+    "duration_ms": 248079.8799
+  },
+  "baselineBrowser": {
+    "command": "$env:STUDIO_V2_UI_ONLY='true'; npm run test:ui",
+    "result": "PASS"
+  },
+  "checkpoint": ".tmp/checkpoints/phase5a-source-checkpoint.zip",
+  "preservation": "Original Phase 5A sample bytes restored from checkpoint after browser run; manifest checked before run. No active installation migrations or backups invoked.",
+  "findings": [
+    "Native iframe preview requires actual browser raster verification",
+    "Letterhead text after table inherits last column x coordinate",
+    "681.92 kB frontend bundle needs lazy boundaries",
+    "Existing bounded PDF workers/private immutable asset ownership can support v3 additively"
+  ],
+  "checkpointSha256": "9bb8d3e696f73412f2a80f5e0a6a997b2b12522fe494fe4cd54d8f1991edc5e5",
+  "finalAcceptedPhase5aArtifactHashes": "ALL MATCH original manifest",
+  "oldMigrations001Through004": "UNCHANGED from source checkpoint"
+}

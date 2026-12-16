@@ -1,0 +1,122 @@
+[
+  {
+    "document": "ARCHITECTURE.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "API-CONTRACT.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "FIELD-REGISTRY.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "IMPLEMENTATION-STATUS.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "MIGRATION-AND-ROLLBACK.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "TEMPLATE-SCHEMA.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "TEST-MATRIX.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  },
+  {
+    "document": "USER-GUIDE.md",
+    "currentSummary": "PASS",
+    "checks": {
+      "schemaVersion: 3": true,
+      "studio-pdfkit-v3": true,
+      "background-pdf": true,
+      "background-image": true,
+      "Ordinary edits inherit": true,
+      "both migrations already applied": true,
+      "202612130004_document_studio_v2.cjs": true,
+      "202612140005_document_studio_v3.cjs": true,
+      "NOT STARTED": true
+    }
+  }
+]

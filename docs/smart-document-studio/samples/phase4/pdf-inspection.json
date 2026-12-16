@@ -1,0 +1,31 @@
+[
+  {
+    "file": "baseline-proposed.pdf",
+    "pages": 1,
+    "clipping": "PASS",
+    "textCharacters": 301,
+    "rasters": [
+      "baseline-proposed-page-1.png"
+    ]
+  },
+  {
+    "file": "editor-multipage.pdf",
+    "pages": 4,
+    "clipping": "PASS",
+    "textCharacters": 6716,
+    "rasters": [
+      "editor-multipage-page-1.png",
+      "editor-multipage-page-3.png",
+      "editor-multipage-page-4.png"
+    ]
+  },
+  {
+    "file": "reapplication-proposed.pdf",
+    "pages": 1,
+    "clipping": "PASS",
+    "textCharacters": 283,
+    "rasters": [
+      "reapplication-proposed-page-1.png"
+    ]
+  }
+]

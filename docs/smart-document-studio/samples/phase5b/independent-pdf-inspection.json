@@ -1,0 +1,506 @@
+[
+  {
+    "file": "bills-A4-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A4-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A4-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A4-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A5-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A5-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A5-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A5-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-Letter-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-Letter-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-Letter-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-Letter-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-custom-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-custom-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-custom-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-custom-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A4-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A4-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A4-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A4-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A5-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A5-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A5-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A5-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-Letter-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-Letter-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-Letter-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-Letter-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-custom-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-custom-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-custom-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 198,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-custom-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A4-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A4-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A4-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A4-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A5-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A5-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A5-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A5-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-custom-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-custom-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-custom-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 119,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-custom-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A4-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A4-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A4-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A4-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A5-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A5-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A5-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A5-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-Letter-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-Letter-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-Letter-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-Letter-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-custom-portrait-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-custom-portrait-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-custom-landscape-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 200,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-custom-landscape-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "multipage-full.pdf",
+    "pages": 5,
+    "glyphsChecked": 4378,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "multipage-preprinted-aligned.pdf",
+    "pages": 5,
+    "glyphsChecked": 4318,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "multipage-page2-suppressed.pdf",
+    "pages": 5,
+    "glyphsChecked": 4366,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "image-cropped-rotated-watermark.pdf",
+    "pages": 5,
+    "glyphsChecked": 4354,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "stamp-signature-full.pdf",
+    "pages": 1,
+    "glyphsChecked": 215,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "stamp-signature-preprinted.pdf",
+    "pages": 1,
+    "glyphsChecked": 203,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "letterhead-corrected.pdf",
+    "pages": 1,
+    "glyphsChecked": 422,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "large-passive-vector.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  }
+]

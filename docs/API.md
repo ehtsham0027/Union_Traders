@@ -60,6 +60,13 @@ numbers, optional quotation, PO number, transaction ID, customer, firm and line
 snapshots. Results contain records, total, page and pageSize. Permissions apply
 before counting. Invoices and DCs cannot be independently created.
 
+Employees must have `read` plus the requested action on the relevant firm.
+Employees with no readable firm receive no workspace records, including shared
+directory entries. User administration, directory mutations, firm settings changes
+and permanent deletion require Super Admin. Role and assignment changes revoke
+the affected user's existing sessions. Quotation save retries recheck current
+`create` permission before returning a previously saved result.
+
 ## OCR, files and conversion
 
 | Method | Route under /business | Purpose |
@@ -80,6 +87,10 @@ Maximum size is 25 MiB; provider timeout is 180 seconds. States are Uploaded,
 Processing, Review Required, Failed and Converted. Checksums reuse retained
 sources. PO number plus original PO date prevents duplicate transactions.
 Failed attempts and raw evidence remain available for review.
+
+Original PDF attachments require `export`; inline PDF previews require `print`,
+matching generated document PDF permissions. Source metadata and OCR evidence
+remain available with `read`. Draft editor PDF previews also require `print`.
 
 Extraction lists accept page/pageSize (maximum 100), q, firmId, status, from/to,
 sort and direction. They return extractions, total, page and pageSize. Uploads

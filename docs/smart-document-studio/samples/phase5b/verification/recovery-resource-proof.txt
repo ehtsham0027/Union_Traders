@@ -1,0 +1,36 @@
+API request failed: 612b5fc79651d8ad4159df58 Error
+▶ Phase 5B isolated background persistence, ownership, reapplication, backup and immutable v1/v2 history
+  ✔ explicit upgrade creates independent drafts, optimistic retries, no reassignment or history changes (238.3067ms)
+API request failed: b674d19ce10269e816d2e138 Error
+API request failed: 53c8c70267b47b9728feaf90 Error
+API request failed: 6baa7e40b814c4718e9805fd Error
+API request failed: 78bddd990636ae276868d3d3 Error
+  ✔ font upload authorization precedes parsing, validates metadata and immutable ownership (10604.875ms)
+API request failed: 1884b807898d917917305f9c Error
+API request failed: 84b34e16b8725ee8c0ee0591 Error
+  ✔ background upload, explicit v3 upgrade, independent ownership and immutable v2 version (35079.515ms)
+API request failed: a8a45a75fa8e89a93180df61 Error
+API request failed: 7686f657b832353ca30c6c42 Error
+API request failed: 22a4b40410d01abfc5dcc1eb Error
+API request failed: 31cb40da82e199df48a754f7 Error
+API request failed: de71d3d181de58793be9c94d Error
+API request failed: 1bb1d7fc8b2fa5d878c9e954 Error
+API request failed: f43a79181f5380601655abbc Error
+API request failed: ae61b191a3b4373a934a2fee Error
+API request failed: 56a7f86cb61522c31f99d182 Error
+API request failed: 901cfda6731d1c63ee0e4068 Error
+API request failed: c693fbf2041753130d50da56 Error
+API request failed: 8bc0a467d59e1d96bdc2f007 Error
+  ✔ all four v3 kinds publish, pin fonts and fields, respect DC policy and retain original ready bytes (85541.1177ms)
+  ✔ ordinary edits pin full stationery; explicit reapplication alone switches to preprinted mode (20531.1196ms)
+  ✔ owned background/font copy/import and encrypted empty-target restore retain exact dependencies (15946.1459ms)
+✔ Phase 5B isolated background persistence, ownership, reapplication, backup and immutable v1/v2 history (206071.4245ms)
+✔ V3 large passive vector backgrounds remain bounded and aggregate overflow is rejected (18049.2349ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 214566.6887

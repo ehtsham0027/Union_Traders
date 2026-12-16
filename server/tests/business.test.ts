@@ -32,6 +32,7 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
   await new Promise<void>(resolve => mock.once("listening", resolve));
   const mockAddress = mock.address(); assert.ok(mockAddress && typeof mockAddress !== "string");
   process.env.OCR_URL = `http://127.0.0.1:${mockAddress.port}/ocr`;
+  process.env.OCR_MODE = "external";
   process.env.OCR_API_TOKEN = ocrToken;
   const directory = await mkdtemp(join(tmpdir(), "uts-business-test-"));
   const databaseName = `uts_business_test_${randomBytes(6).toString("hex")}`;
@@ -61,12 +62,20 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
       assert.equal(Number((await fresh(table).count({ count: "*" }).first())!.count), 0, `${table} starts empty`);
     }
     assert.equal(await fresh.schema.hasTable('uts_transaction_adjustments'),false);assert.equal(await fresh.schema.hasTable('uts_quotation_adjustments'),false);assert.equal(await fresh.schema.hasColumn('uts_transactions','adjustment_total'),false);
-    // The new schema can roll back and forward on an empty installation.
+    // Rehearse legacy baseline down/up in its own empty target. Additive Studio
+    // foreign keys deliberately protect firms in the installed application.
     const baseline=await import('../migrations/202612090001_application_schema.cjs');
     const editorMigration=await import('../migrations/202612090002_editor_sources.cjs');
-    await editorMigration.down(fresh);
-    await baseline.down(fresh); await baseline.up(fresh);
-    await editorMigration.up(fresh);
+    const baselineName=databaseName+'_baseline';
+    await admin.query(`CREATE DATABASE \`${baselineName}\` CHARACTER SET utf8mb4`);
+    const rehearsal=database.createDatabaseClient({...credentials,database:baselineName});
+    try {
+      await baseline.up(rehearsal);await editorMigration.up(rehearsal);
+      await editorMigration.down(rehearsal);await baseline.down(rehearsal);
+      assert.equal(await rehearsal.schema.hasTable('uts_transactions'),false);
+      await baseline.up(rehearsal);await editorMigration.up(rehearsal);
+      assert.equal(await rehearsal.schema.hasTable('uts_transactions'),true);
+    } finally {await rehearsal.destroy();await admin.query(`DROP DATABASE \`${baselineName}\``);}
     assert.equal(await fresh.schema.hasTable('uts_transactions'),true);
     const { app } = await import("../src/app.js");
     server = app.listen(0, "127.0.0.1");
@@ -253,9 +262,9 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     assert.equal((await readerRequest(`records/${permanentId}/permanent`, "DELETE")).status, 403);
     assert.equal((await business(`records/${permanentId}/permanent`, undefined, "DELETE")).status, 409);
     await business(`records/${permanentId}`, undefined, "DELETE");
-    assert.equal((await business(`records/${permanentId}/permanent`, undefined, "DELETE")).status, 200);
-    assert.equal(await db("uts_business_records").where({ id: permanentId }).first(), undefined);
-    assert.ok(await db("uts_document_numbers").where({ firm_id: firm.body.record.id, kind: "bills", number: "CUSTOM-000042", document_id: null }).first(), "purged numbers remain reserved");
+    assert.equal((await business(`records/${permanentId}/permanent`, undefined, "DELETE")).status, 409,'preserved print history forbids implicit purge');
+    assert.ok(await db("uts_business_records").where({ id: permanentId }).first());
+    assert.ok(await db("uts_document_numbers").where({ firm_id: firm.body.record.id, kind: "bills", number: "CUSTOM-000042", document_id: permanentId }).first(), "retained numbers remain reserved");
     const override = await business("records/bills", { ...details, po: "", numberOverride: "CUSTOM-000042" });
     assert.equal(override.status, 409);
     assert.equal((await business("records/bills", { ...details, po: "", numberOverride: "CUSTOM-UNIQUE" })).status, 201);
@@ -300,8 +309,11 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     preferences.templates["delivery-challans"] = { ...preferences.templates["delivery-challans"], layout: "letterhead", fontFamily: "Times-Roman", accentColor: "#334455", showParts: false, showServices: true, showPo: false, showRemarks: false, showReceivedBy: true, showAuthorizedBy: true, receivedByLabel: "Buyer acknowledgement", authorizedByLabel: "Supplier authorization" };
     assert.equal((await business(`settings/${firm.body.record.id}`, preferences, "PUT")).status, 200);
     const templateHtml = pdfText(Buffer.from(await (await fetch(businessBase + `documents/pdf?ids=${saved.body.record.deliveryChallanId}&inline=true`, { headers: { Cookie: cookie } })).arrayBuffer()));
-    assert.ok(templateHtml.includes("Supplier authorization"));
-    assert.ok(templateHtml.includes('Buyer acknowledgement') && !templateHtml.includes('PO reference:'));
+    assert.ok(!templateHtml.includes('Supplier authorization')&&!templateHtml.includes('Buyer acknowledgement'),'saved appearance inherits its prior settings');
+    assert.ok(templateHtml.includes('PO reference:'));
+    const newLayoutDocument=await business('records/bills',{...details,po:''});assert.equal(newLayoutDocument.status,201);
+    const newLayoutText=pdfText(Buffer.from(await (await fetch(businessBase+`documents/pdf?ids=${newLayoutDocument.body.record.deliveryChallanId}&inline=true`,{headers:{Cookie:cookie}})).arrayBuffer()));
+    assert.ok(newLayoutText.includes('Supplier authorization')&&newLayoutText.includes('Buyer acknowledgement')&&!newLayoutText.includes('PO reference:'));
     const events = await db('uts_audit_events').select('event_type');
     assert.ok(events.some(row => row.event_type === 'auth.login_succeeded')); assert.ok(events.some(row => row.event_type === 'ocr.completed'));
     // Restore the encrypted full backup into a generated, isolated empty DB.

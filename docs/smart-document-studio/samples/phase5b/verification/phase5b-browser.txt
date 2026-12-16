@@ -1,0 +1,13 @@
+
+> union-traders-business-suite@1.0.0 test:ui
+> node --import tsx tests/ui-acceptance.mts
+
+node.exe : API request failed: fadf5480618c96f11f872f87 Error
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (API request fai...11f872f87 Error:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS: Phase 5B actual Chrome PDF page pixels, source page navigation/zoom, v2 upgrade, upload validation, mapping/drag/undo, full/preprinted modes, publication, assignment and explicit history reapplication.
+PASS: Phase 5B browser workflow.

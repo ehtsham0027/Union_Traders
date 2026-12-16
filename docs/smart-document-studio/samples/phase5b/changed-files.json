@@ -1,0 +1,402 @@
+[
+  {
+    "file": "docs/smart-document-studio/API-CONTRACT.md",
+    "status": "modified",
+    "beforeSha256": "991fb91918a98b423990ccfb2a5fa03b16c3e3b48db71dcc5fbeea9452e8f01e",
+    "afterSha256": "dfef9e8c91b01ef210d6e5a7d3f0b7f948cdc151cbbaff66915bd79adbf1508a"
+  },
+  {
+    "file": "docs/smart-document-studio/ARCHITECTURE.md",
+    "status": "modified",
+    "beforeSha256": "71663af125c7199abc47374c5167e2496c755a1c3fd7de332683be27025a6a8c",
+    "afterSha256": "c2e426fc97d9429d8337f76439fb44e61e5c96e26779247ed5785ae276afff9c"
+  },
+  {
+    "file": "docs/smart-document-studio/FIELD-REGISTRY.md",
+    "status": "modified",
+    "beforeSha256": "10195ccd312ba5bc0f6d2d8b16b5411253b290a6883970cef495370e15becc18",
+    "afterSha256": "6ce7d8c8b30482f3cc3ace0695d5f9ee8fd6cca254a5c997bc0f33a9fb435912"
+  },
+  {
+    "file": "docs/smart-document-studio/IMPLEMENTATION-STATUS.md",
+    "status": "modified",
+    "beforeSha256": "2025d3a5213ca5387d46fe1ad96cd63eb6905faefdf62bf1d831826afbd294e6",
+    "afterSha256": "cf5f399b3e793c24fcf415dc0a3660c65dac3da671a953a7679972d1f71fac72"
+  },
+  {
+    "file": "docs/smart-document-studio/MIGRATION-AND-ROLLBACK.md",
+    "status": "modified",
+    "beforeSha256": "3eed4cd6a9e1242088a8020df9b0a4b843803e6e461e094c225b523a3b633d08",
+    "afterSha256": "c927ae2fefabf4c5f2ee3628eae6764398e48dee0564f604461de022164cb042"
+  },
+  {
+    "file": "docs/smart-document-studio/PHASE5B-DELIVERY.md",
+    "status": "new",
+    "afterSha256": "ff886a4b121d289bcbba0fe38349e4344325382c1ff8c80f1b1800a3df53e76c"
+  },
+  {
+    "file": "docs/smart-document-studio/PHASE6-READINESS.md",
+    "status": "new",
+    "afterSha256": "5592731a0ed35f26ecbb7daad79a0545a90148d6703d318b2e3288952e3fe00d"
+  },
+  {
+    "file": "docs/smart-document-studio/TEMPLATE-SCHEMA.md",
+    "status": "modified",
+    "beforeSha256": "a45d79d3871d27f955e5e47a782bcca709a17147230ebd7168d5eed5df6f96b8",
+    "afterSha256": "9349a978fdf3fa3626723ffe5e0df2ef3a8c37a54d5b497cc1810167f68eab7c"
+  },
+  {
+    "file": "docs/smart-document-studio/TEST-MATRIX.md",
+    "status": "modified",
+    "beforeSha256": "9143a40b4b8f6486cddf1a2f448077123f665c7e944c245f25f410adee9b4430",
+    "afterSha256": "91d4d700e66830ed4dd9d10ae80dc7361389e21100ffbe7defc2668e189bfeb8"
+  },
+  {
+    "file": "docs/smart-document-studio/USER-GUIDE.md",
+    "status": "modified",
+    "beforeSha256": "4910dd7cca3167733ed57d7a74b7105eca7ef8b489295832689a60cba1ab37c9",
+    "afterSha256": "1505812ccb864cc7c1698a0d1765759426ac3fbfa91a2fd53ad7726f765d8522"
+  },
+  {
+    "file": "package-lock.json",
+    "status": "modified",
+    "beforeSha256": "471289a3ec05ff55840fbb65aa734739733b2c50098137e9f951a335eced9dca",
+    "afterSha256": "5c594c62547eeb66e2551c6ac60d3cda9459441a0b4018ecc7ef5968d716c548"
+  },
+  {
+    "file": "package.json",
+    "status": "modified",
+    "beforeSha256": "737728ae19136f4ea9f58b905616afe3c5b3efde869dee81868e1e3acaa51602",
+    "afterSha256": "bf7e3eed726e2bb4c3bed4d89e3198bd90e67cbf3786dc5a5e17802db06f6795"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitDingbats.pfb",
+    "status": "new",
+    "afterSha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitFixed.pfb",
+    "status": "new",
+    "afterSha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitFixedBold.pfb",
+    "status": "new",
+    "afterSha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitFixedBoldItalic.pfb",
+    "status": "new",
+    "afterSha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitFixedItalic.pfb",
+    "status": "new",
+    "afterSha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitSerif.pfb",
+    "status": "new",
+    "afterSha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitSerifBold.pfb",
+    "status": "new",
+    "afterSha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitSerifBoldItalic.pfb",
+    "status": "new",
+    "afterSha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitSerifItalic.pfb",
+    "status": "new",
+    "afterSha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9"
+  },
+  {
+    "file": "public/pdfjs-standard/FoxitSymbol.pfb",
+    "status": "new",
+    "afterSha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539"
+  },
+  {
+    "file": "public/pdfjs-standard/LICENSE_FOXIT",
+    "status": "new",
+    "afterSha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+  },
+  {
+    "file": "public/pdfjs-standard/LICENSE_LIBERATION",
+    "status": "new",
+    "afterSha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc"
+  },
+  {
+    "file": "public/pdfjs-standard/LICENSE_PDFJS",
+    "status": "new",
+    "afterSha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+    "file": "public/pdfjs-standard/LiberationSans-Bold.ttf",
+    "status": "new",
+    "afterSha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc"
+  },
+  {
+    "file": "public/pdfjs-standard/LiberationSans-BoldItalic.ttf",
+    "status": "new",
+    "afterSha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d"
+  },
+  {
+    "file": "public/pdfjs-standard/LiberationSans-Italic.ttf",
+    "status": "new",
+    "afterSha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512"
+  },
+  {
+    "file": "public/pdfjs-standard/LiberationSans-Regular.ttf",
+    "status": "new",
+    "afterSha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+  },
+  {
+    "file": "public/pdfjs-standard/UPSTREAM.json",
+    "status": "new",
+    "afterSha256": "789cb6ed249e69dc0b95493cf83e36a7150ee4c4a4aea4a99280f624c7135ed2"
+  },
+  {
+    "file": "server/migrations/202612140005_document_studio_v3.cjs",
+    "status": "new",
+    "afterSha256": "5bc95e9310cce1d2dac85df5fc69a3e3d95b988d82e444cd8ae17f3ec07482a8"
+  },
+  {
+    "file": "server/package.json",
+    "status": "modified",
+    "beforeSha256": "d1622f8b7e85e95e771011951d4335b7f1e6a20b592e26c442d29bcebd55d330",
+    "afterSha256": "7cc3d94a512c6344639470952bb6ff39e948c0f513ab4835314470a1cdec801e"
+  },
+  {
+    "file": "server/src/routes/document-studio.routes.ts",
+    "status": "modified",
+    "beforeSha256": "be2ffafc38f2bc885ba147240679f2634ea0e910d6343dab5b93af8db2400c50",
+    "afterSha256": "a40ef6ea9877d5191c9373c7408f0d53a3c3d68deaf479352e6a5cbf26a34124"
+  },
+  {
+    "file": "server/src/services/backup.service.ts",
+    "status": "modified",
+    "beforeSha256": "92f674b26bbfdb5a95750916344fa383da57da827643d730f6371ec7c004f8d8",
+    "afterSha256": "dbb6c214dd1dd099b32de3194facbe1799de5111986e90a9ee5027984ed883d4"
+  },
+  {
+    "file": "server/src/services/document-studio-library.service.ts",
+    "status": "modified",
+    "beforeSha256": "e6b640bd6f7cc152ca90332d220ddbe9dfc97325c113bf4559f1a10e9ac5fd6c",
+    "afterSha256": "707df13430c753057fc433214d8579bf53beff7bbd31320d7df0544084f207c7"
+  },
+  {
+    "file": "server/src/services/document-studio-storage.service.ts",
+    "status": "modified",
+    "beforeSha256": "1ac3e6ae14a650217f2decd832d4f648297ce24920537c44de470bba0ce73b87",
+    "afterSha256": "8f9a18303aba8b0f50b62f45f45ea936c7df75b9b6c4ddeb5742e958b6f64692"
+  },
+  {
+    "file": "server/src/services/installation.service.ts",
+    "status": "modified",
+    "beforeSha256": "8cc3144a462e61d01263f811be9419ed67611f1fdb203f7e549f0ce74ebd1d96",
+    "afterSha256": "4431d9986bcc56693e5015f914f7f3ad25e9959e15cf7537882a3ee7ddc571e8"
+  },
+  {
+    "file": "server/src/services/pdf.service.ts",
+    "status": "modified",
+    "beforeSha256": "45ab926ae89539daf4aaf109b3d78433332cb1fdb727d0b9678a06c1c5024395",
+    "afterSha256": "532a28b2a6e5d76c9f7b68920541c22b0a27a036c527acc6772a3338cff5ac69"
+  },
+  {
+    "file": "server/src/services/print-context.service.ts",
+    "status": "modified",
+    "beforeSha256": "84584e67d411fe04aa67111fc140cb5136ddea4035a4c0aac84ba3a39a15d3e7",
+    "afterSha256": "7e46963e638787f5f0262a6f6728a599724829b684d40635926fab0e140a44e7"
+  },
+  {
+    "file": "server/src/services/print-dispatcher.service.ts",
+    "status": "modified",
+    "beforeSha256": "ca9653ba6b21e9ce0a902c41c2619488bce4e01b8499039d00362e38723c1a86",
+    "afterSha256": "fcb0975067fe173e456b3c9537ee8c44244a6c2ebc0c0f5edce7d2beebb5ba81"
+  },
+  {
+    "file": "server/src/services/print-revision-foundation.service.ts",
+    "status": "modified",
+    "beforeSha256": "d6054fb5d4dd2d5a239db8eca2d4cc675239b5f0c54176c19c2ca2f471d793bc",
+    "afterSha256": "ed232545a5aea76e7dcb5701c26fc50c3e9b2e8fbb92b5d2bf88c23a3bfe0310"
+  },
+  {
+    "file": "server/src/services/studio-custom-fields.service.ts",
+    "status": "modified",
+    "beforeSha256": "3eb042f26b835e3a417c7ac4d42e2ea3cc375ced07bae4b7911ef3a805d0da01",
+    "afterSha256": "c600444ce808a8362cce69ec755d3220a10c1823d87999447a82230bd3cfeec7"
+  },
+  {
+    "file": "server/src/services/studio-flow-renderer.service.ts",
+    "status": "modified",
+    "beforeSha256": "0690bd0f5f09f682218ec7001b832d435b3070b2ace228718471726da97c027f",
+    "afterSha256": "6d35069a041659ea6285a59509e88c4c3439f1d7cd3b64110b661ce489e4e85f"
+  },
+  {
+    "file": "server/src/services/studio-render-worker.ts",
+    "status": "modified",
+    "beforeSha256": "f2ecd3f542d3f9b1e8ee7e717150fcf1c6b3a5cc50d1de55eed242f40614fac2",
+    "afterSha256": "ac57d4322b29d15bf079f7b4b507555993ed513613f693e1109018905f668946"
+  },
+  {
+    "file": "server/src/services/studio-stationery.service.ts",
+    "status": "new",
+    "afterSha256": "4c9d13fb4a63a9647d276abe452ca022381846ce15f8dff98ea220e86061b4e4"
+  },
+  {
+    "file": "server/src/shared/document-studio/api-contract.ts",
+    "status": "modified",
+    "beforeSha256": "a7b884548b58a3274d6edae0bbdb8277081d286867dcadaf44505898244ee3eb",
+    "afterSha256": "232acef3c1833669af4e5ddcc95379932c9f1235466e5d2ee3d26e226ecb3d7c"
+  },
+  {
+    "file": "server/src/shared/document-studio/index.ts",
+    "status": "modified",
+    "beforeSha256": "6a3fc1c085971fed77022311242faa64cf4c318ba7b3bea1a2b843ad35dbca0a",
+    "afterSha256": "fed917b8c14b16f7015331bfec7bc651ca438da570d10c89d43b78f9dfe373eb"
+  },
+  {
+    "file": "server/src/shared/document-studio/json-schema.ts",
+    "status": "modified",
+    "beforeSha256": "e88609586e90a06bb305b810d9e2054a98d811e4b24f5bb518be8891d02258d1",
+    "afterSha256": "dd40ca238657961829bf2d99e9f6c7d4791d25f809951df4c7a8641569adbdcc"
+  },
+  {
+    "file": "server/src/shared/document-studio/primitives.ts",
+    "status": "modified",
+    "beforeSha256": "49f171ce6422210f15b9256f3752c2deb9a358df961e6d06b99f71f5f7b46060",
+    "afterSha256": "faae466958141b82fbe231ccf70a7b61ab62c71720c88f39b1090d9116beaac7"
+  },
+  {
+    "file": "server/src/shared/document-studio/print-contract.ts",
+    "status": "modified",
+    "beforeSha256": "9411f6b63383bfd19a00cedb3d4f09fddb4fa17bf92e5031589668e8543142b3",
+    "afterSha256": "1bd1e2f6b019cd3518f578a50f073f202472ede83ecfdcced50350723a648203"
+  },
+  {
+    "file": "server/src/shared/document-studio/prompts.ts",
+    "status": "modified",
+    "beforeSha256": "99f8d246b0e29735b61e8c51cb158fcf4caec35f9134e6286da1f81bddfd7734",
+    "afterSha256": "659e7735a2093a184c8a798e0eda1f6bf24f539f866500f344408a7c5aabe3f0"
+  },
+  {
+    "file": "server/src/shared/document-studio/stationery.ts",
+    "status": "new",
+    "afterSha256": "ec0d85ab1be54cc97c60d0d85952827d32d05b17f484542e9d513c55de322bf1"
+  },
+  {
+    "file": "server/src/shared/document-studio/template-schema.ts",
+    "status": "modified",
+    "beforeSha256": "3a683d4e8dcb5e5f66c0437741d361fbe918f50c57f4c6c7142bc6882a71b525",
+    "afterSha256": "3b84fc5ef0d282e1018d2124660a5915bb7c8d237bbe7b2d71287c407064404f"
+  },
+  {
+    "file": "server/tests/inspect-studio-v3-pdfs.py",
+    "status": "new",
+    "afterSha256": "e0675b61f9389e69f27d349192477577142e894be25f76111e83ff43e17b9c2c"
+  },
+  {
+    "file": "server/tests/studio-v2.test.ts",
+    "status": "modified",
+    "beforeSha256": "f7bfc1a4f55bc3e67e73bb849cc1498f7cda157265fa1017bbe8f2ba7f066883",
+    "afterSha256": "770e607eccbd76a2a8a5c86b261c1ab95ca2f49e0a114b9f899b7c023c2e3d27"
+  },
+  {
+    "file": "server/tests/studio-v3-fixtures.ts",
+    "status": "new",
+    "afterSha256": "e4785b7133579812ab242d7e6d1e0180592c505721ff6ab2e9494f1b09b787a9"
+  },
+  {
+    "file": "server/tests/studio-v3-library.test.ts",
+    "status": "new",
+    "afterSha256": "b838780f6e452952d748f5cb3874e8d3e61ff0dab46aff63686e10a2d829c059"
+  },
+  {
+    "file": "server/tests/studio-v3-overlay.test.ts",
+    "status": "new",
+    "afterSha256": "62a306a794903cf88ceefc1becc34c51dc9621bfc8640afb5e5a60b409e21cb4"
+  },
+  {
+    "file": "server/tests/studio-v3-resources.test.ts",
+    "status": "new",
+    "afterSha256": "2fa3abf7136fd23a5638a8aa9b2c822c378456234d57f05d4466d9b7b0b256ad"
+  },
+  {
+    "file": "server/tests/studio-v3.test.ts",
+    "status": "new",
+    "afterSha256": "738060090ec479541961c0905cb9fee7698ee1a8e6351b6cdfb1299908111f85"
+  },
+  {
+    "file": "src/App.tsx",
+    "status": "modified",
+    "beforeSha256": "5d0448e219dd2765f82f9ec991ba31bb3ff7b71a4b4289a51b564cdfc7227196",
+    "afterSha256": "6e73b082e92860549186d5fbe8cc321347c7f6f19b3beb0446cc4e9f971533f8"
+  },
+  {
+    "file": "src/pages/DocumentStudio.tsx",
+    "status": "modified",
+    "beforeSha256": "1571659c778f8b1aceaa09d89433038f5ba8c9ddc9af1a4eee7b6820408d9180",
+    "afterSha256": "70485c90c94e6689cd8d6c994a6bbc3fd9cc026e492b4b8743e02206f65cc0c7"
+  },
+  {
+    "file": "src/studio/BackgroundStationery.tsx",
+    "status": "new",
+    "afterSha256": "1b8b2d2f6db45ff7c30cad7856948916db488dc707eac04880ca491f3b35c56d"
+  },
+  {
+    "file": "src/studio/FixedTemplateEditor.tsx",
+    "status": "modified",
+    "beforeSha256": "a8c41eddc0ee9596be0bcc94e822a9c7544ee169c8fe61d39580142c62243603",
+    "afterSha256": "dd5e20fa2478e4689bcbada567c7a58bf68ab430b2a69b10ecf6e41308edd80a"
+  },
+  {
+    "file": "src/studio/PdfViewer.tsx",
+    "status": "modified",
+    "beforeSha256": "cb5f32a1e3a7d6a3a4a26a5b6ac476caf70df010cf495e16a8f03b08396cad6c",
+    "afterSha256": "e0cd53ebe08743c4820d69bf0d9a93910c8600e63f5f330b4980f021f657023f"
+  },
+  {
+    "file": "src/studio/PromptImport.tsx",
+    "status": "modified",
+    "beforeSha256": "6275e502c39bb0aec1d9c8b802447cdd3f9fc5369a98755978bb9e28e2617543",
+    "afterSha256": "48529a86d1de3e122fe56b1f6d124e015a3feaf1440db0ad2cd61150dedcccdb"
+  },
+  {
+    "file": "src/studio/editor-model.ts",
+    "status": "modified",
+    "beforeSha256": "fcc77cf10810b5af1249d602cf26f51f84f3d23a7dc1dba2e7bdc7175e78681c",
+    "afterSha256": "2df588d00b590fb3a83c58ce59d82cc313ac4f3c9d8dfe6adfd8dba86b4467ae"
+  },
+  {
+    "file": "src/studio/pdf-browser.ts",
+    "status": "new",
+    "afterSha256": "5289b06ace98f22584170ae81df079fdc95c2d7110093bfb7551706e3bf0f127"
+  },
+  {
+    "file": "tests/studio-ui-acceptance.mts",
+    "status": "modified",
+    "beforeSha256": "a6dc0483d9e85e3f8e662f2f3c44d83526a93566cd56caf149d98c2d7f64764f",
+    "afterSha256": "fea4188dcb76e3869bf3030304226e9bbca80db48282f9ca93b542fc261f5819"
+  },
+  {
+    "file": "tests/studio-v2-ui-acceptance.mts",
+    "status": "modified",
+    "beforeSha256": "98f0f6b85f6f3e83db9d51740ee578466c37eaff9298a3e2d4d96a9a6fdf65b3",
+    "afterSha256": "c3d883ad1e41df1480655281c3c869e07d63065daba0eb9dba39341b68feca2f"
+  },
+  {
+    "file": "tests/studio-v3-ui-acceptance.mts",
+    "status": "new",
+    "afterSha256": "87494218bd8ecd5d974deb9ff2351e22e4ecbd385467c38c921ba87c3b5bcad7"
+  },
+  {
+    "file": "tests/ui-acceptance.mts",
+    "status": "modified",
+    "beforeSha256": "a9846e911bf8d9c25bf88ae80576ab738c40aa008851a00c43a3814005a282ee",
+    "afterSha256": "02989624397bc345d73c13e5e0ea2818aab2562f1d2d46aac07375ee833b08b7"
+  }
+]

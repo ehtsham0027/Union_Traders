@@ -17,7 +17,8 @@ generated PDF; original POs always use retained private files.
 2. For a new checkout, copy `server/.env.example` to `server/.env` and configure
    independent INSTALLATION_SECRET and APP_ENCRYPTION_KEY values. The encryption
    key must contain 64 hexadecimal characters. Preserve the existing local .env.
-3. Create an empty database using your local MySQL/MariaDB administration tool.
+3. Install Python 3.11+ and Tesseract with English data, then run `npm run ocr:setup`.
+   Create an empty database using your local MySQL/MariaDB administration tool.
 4. Run `npm run dev`, open http://localhost:5173 and complete database setup.
    A database account without a password may leave the password blank.
 5. Create the first Super Admin interactively using the installation key.
@@ -28,8 +29,24 @@ old databases are not automatically converted.
 
 For local recovery set APP_URL=http://localhost:5173 and LOCAL_MAILBOX=true with
 NODE_ENV=development. Forgot password offers a local email inbox. Configure
-OCR_URL and OCR_API_TOKEN server-side for BuildTrack OCR. Never put secrets in
-React or source control. Public hosting migration is deferred.
+OCR_MODE=local (the default) uses the bundled BuildTrack OCR engine. Node starts
+Python on a private, automatically allocated loopback port, shares a temporary
+token and restarts it after unexpected exits. No external OCR domain is needed.
+Windows automatically detects Tesseract under Program Files; set OCR_PYTHON or
+TESSERACT_CMD in server/.env for custom executable locations. Never put secrets
+in React or source control. Public hosting migration is deferred.
+
+OCR uploads continue through the authenticated application route
+`/api/v1/business/purchase-orders/extract`; users review results before saving.
+Missing OCR dependencies leave manual entry available and return a retryable OCR
+error. The engine processes one PDF at a time; other requests receive a busy
+response and can be retried. No persistent queue is added.
+
+For production, keep the OCR directory alongside server/, outside the public web
+root. Run `npm run build`, then `npm start`; set SERVE_FRONTEND=true in server/.env
+to serve React and API from one public URL. Python and Tesseract must also be
+installed on that host. For hosting that cannot run Python child processes, use
+OCR_MODE=external and explicitly configure OCR_URL and OCR_API_TOKEN.
 
 ## Verification
 
@@ -38,6 +55,7 @@ npm run typecheck
 npm run build
 npm test --workspace server
 npm run test:ui
+npm run test:ocr
 ```
 
 Tests use generated, isolated MySQL databases and synthetic records, then remove

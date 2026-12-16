@@ -1,0 +1,8 @@
+
+> union-traders-business-suite@1.0.0 typecheck
+> tsc -b --pretty && npm run typecheck --workspace server
+
+
+> union-traders-api@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+

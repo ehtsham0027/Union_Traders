@@ -6,6 +6,8 @@ import { allocateNumber } from "./numbering.service.js";
 import { registerTransactionMasters } from "./master-registration.service.js";
 import { syncRelationalMaster } from './relational-master.service.js';
 import {validateEditorSource} from './editor-metadata.service.js';
+import { captureDocumentPrint,lockPrintFirm } from './print-context.service.js';
+import {kindSchema} from '../shared/document-studio/primitives.js';
 import { audit, permit, resolveFirm, totals, transactionSchema, WorkflowError, type Actor, type Data } from "./workflow-policy.service.js";
 
 export const documentKinds = ["bills", "invoices", "delivery-challans"];
@@ -13,8 +15,10 @@ export async function snapshot(trx: Knex.Transaction, id: string, data: Data, ac
   const record=await trx('uts_business_records').where({id}).first();
   if(record && ['firms','customers','products','quotations'].includes(record.kind)) await syncRelationalMaster(trx,id,record.kind,data);
   await trx('uts_business_records').where({id}).forUpdate().first();
-  const latest=await trx('uts_record_versions').where({record_id:id}).max({version:'version'}).first();
-  await trx("uts_record_versions").insert({ record_id: id, transaction_id: data.transactionId || null, version: Number(latest?.version||0)+1, snapshot: JSON.stringify(data), actor_id: actor?.id || null, action });
+  const latest=await trx('uts_record_versions').where({record_id:id}).orderBy('version','desc').forUpdate().first();
+  const [recordSnapshotId]=await trx("uts_record_versions").insert({ record_id: id, transaction_id: data.transactionId || null, version: Number(latest?.version||0)+1, snapshot: JSON.stringify(data), actor_id: actor?.id || null, action });
+  const kind=kindSchema.safeParse(record?.kind);
+  if(kind.success&&actor)await captureDocumentPrint(trx,id,kind.data,data,actor,action,String(recordSnapshotId));
 }
 async function saveLines(trx: Knex.Transaction, id: string, items: Data[]) {
   await trx("uts_transaction_lines").where({ transaction_id: id }).delete();
@@ -43,6 +47,9 @@ async function validated(trx: Knex.Transaction, input: Data, actor: Actor, actio
   return { ...details, firmId: firm.id, firm: JSON.parse(firm.data).name, ...totals(details.items) };
 }
 export async function createTransaction(trx: Knex.Transaction, input: Data, actor: Actor, source: Data = {}) {
+  const checked=transactionSchema.safeParse(input);
+  if(!checked.success)throw new WorkflowError(checked.error.issues[0].message,400,Object.fromEntries(checked.error.issues.map(i=>[i.path.join('.'),i.message])));
+  const owner=await resolveFirm(trx,input);await lockPrintFirm(trx,actor,owner.id,'create');
   const details = await validated(trx, input, actor, "create");
   if((source.sourceExtractionId||input.sourceExtractionId)&&!details.po)throw new WorkflowError('Enter the PO reference before converting an attached purchase order.');
   let requestKey: string | null = null;
@@ -77,6 +84,8 @@ export async function createTransaction(trx: Knex.Transaction, input: Data, acto
     throw error;
   }
   const records: Data[] = [];
+  // Canonical DECIMAL lines exist before the atomic print capture comparison.
+  await saveLines(trx, transactionId, details.items);
   for (const kind of documentKinds) {
     const id = ids[kind];
     await trx("uts_business_records").insert({ id, kind, data: "{}" });
@@ -87,7 +96,6 @@ export async function createTransaction(trx: Knex.Transaction, input: Data, acto
     await snapshot(trx, id, document, actor, "created");
     records.push({ ...document, id, kind });
   }
-  await saveLines(trx, transactionId, details.items);
   await trx('uts_transactions').where({id:transactionId}).update({internal_notes:details.internalNotes||''});
   if(extractionId){const extraction=await trx('uts_ocr_extractions').where({id:extractionId}).first();await trx('uts_ocr_extractions').where({id:extractionId}).update({bill_id:ids.bills,firm_id:details.firmId,state:'Converted',po_number:details.po,po_date:details.poDate,customer:details.customer,estimated_total:details.amount});await trx('uts_business_records').where({id:extraction.po_record_id}).update({data:JSON.stringify({firmId:details.firmId,firm:details.firm,customer:details.customer,number:details.po,po:details.po,date:details.poDate,amount:details.amount,items:details.items,billId:ids.bills,sourceExtractionId:extractionId,sourceTransactionId:transactionId,status:'Converted',fileName:extraction.file_name})});}
   await audit(trx, actor, "transaction.created", transactionId, { firmId: details.firmId });
@@ -97,6 +105,8 @@ export async function createTransaction(trx: Knex.Transaction, input: Data, acto
 export async function updateTransaction(trx: Knex.Transaction, id: string, input: Data, actor: Actor) {
   const link = await trx("uts_transaction_documents").where({ document_id: id }).first();
   if (!link) throw new WorkflowError("Data integrity issue: this document has no canonical transaction.", 409);
+  const initial=await trx('uts_transactions').where({id:link.transaction_id}).first();if(!initial)throw new WorkflowError('Transaction not found.',404);
+  await lockPrintFirm(trx,actor,initial.firm_id,'edit');
   const row = await trx("uts_transactions").where({ id: link.transaction_id }).whereNull("deleted_at").forUpdate().first();
   if (!row) throw new WorkflowError("Transaction not found.", 404);
   const old = JSON.parse(row.data);
@@ -140,7 +150,8 @@ export async function changeDeletion(trx: Knex.Transaction, id: string, actor: A
     const transactions = await trx("uts_transactions").where({ firm_id: id }).first();
     const extraction = await trx("uts_ocr_extractions").where({ firm_id: id }).first();
     const numbered = await trx("uts_document_numbers").where({ firm_id: id }).first();
-    if (transactions || extraction || numbered) throw new WorkflowError("This firm has saved documents or PDFs and must be retained.", 409);
+    const preserved=await trx('uts_document_print_heads').where({owner_firm_id:id}).first();
+    if (transactions || extraction || numbered||preserved) throw new WorkflowError("This firm has saved documents or PDFs and must be retained.", 409);
   }
   const deleted_at = restore ? null : trx.fn.now();
   let ids = [id];

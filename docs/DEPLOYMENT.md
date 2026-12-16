@@ -111,11 +111,24 @@ not return a 404.
 
 ## 9. OCR deployment check
 
-The existing OCR service is hosted separately at
-`ocr.mlkdevelopers.online`. The Node application needs outbound HTTPS
-access to it and a valid rotated token.
+OCR_MODE=local is now the default. Deploy BuildTrack_OCR_V2_4_FINAL alongside
+server/, outside the public web root. Install Python 3.11+, Tesseract 5.x with
+English trained data and run `npm run ocr:setup` at the repository root.
+The Node startup owns the Python child process, allocates a private loopback
+port and generates a fresh server-only token. It restarts failed workers and
+closes them when Node stops. No separate public OCR domain is required.
 
-Test: - `/health` from the server environment. - Valid PDF upload. -
+Local Python dependencies and Tesseract have been verified on the development
+machine. Shared cPanel support remains unverified: confirm that the account
+allows Python child processes, loopback sockets, native packages, Tesseract and
+the required CPU/memory and request duration before enabling local OCR there.
+If unsupported, select OCR_MODE=external and configure OCR_URL and OCR_API_TOKEN
+for a separately hosted engine. There is no automatic fallback that sends PDFs
+to an external service.
+
+Run `npm run test:ocr` for private worker startup, token rejection, valid PDF
+extraction, invalid PDF handling, mandatory review and shutdown. Also test:
+authenticated `/api/v1/business/ocr/status`. - Valid PDF upload. -
 Invalid PDF. - Oversized PDF. - OCR busy/429 response. - Request
 duration through the cPanel application. - Response parsing and review
 UI.
@@ -139,7 +152,7 @@ dependencies and resource usage on shared hosting.
 -   Production mode enabled.
 -   Database selected/tested and migrations applied.
 -   Initial Super Admin created.
--   OCR token rotated and stored privately.
+-   Local OCR dependencies/process support verified, or external OCR token rotated.
 -   Private file storage verified.
 -   Installer locked.
 -   Session/cookie settings verified over HTTPS.

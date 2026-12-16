@@ -1,0 +1,386 @@
+[
+  {
+    "name": "bills-A4-portrait-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "bills-A4-portrait-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "bills-A4-landscape-full",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "bills-A4-landscape-preprinted",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "bills-A5-portrait-full",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "bills-A5-portrait-preprinted",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "bills-A5-landscape-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "bills-A5-landscape-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "bills-Letter-portrait-full",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "bills-Letter-portrait-preprinted",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "bills-Letter-landscape-full",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "bills-Letter-landscape-preprinted",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "bills-custom-portrait-full",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "bills-custom-portrait-preprinted",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "bills-custom-landscape-full",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "bills-custom-landscape-preprinted",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "invoices-A4-portrait-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "invoices-A4-portrait-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "invoices-A4-landscape-full",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "invoices-A4-landscape-preprinted",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "invoices-A5-portrait-full",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "invoices-A5-portrait-preprinted",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "invoices-A5-landscape-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "invoices-A5-landscape-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "invoices-Letter-portrait-full",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "invoices-Letter-portrait-preprinted",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "invoices-Letter-landscape-full",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "invoices-Letter-landscape-preprinted",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "invoices-custom-portrait-full",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "invoices-custom-portrait-preprinted",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "invoices-custom-landscape-full",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "invoices-custom-landscape-preprinted",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "delivery-challans-A4-portrait-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "delivery-challans-A4-portrait-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "delivery-challans-A4-landscape-full",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "delivery-challans-A4-landscape-preprinted",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "delivery-challans-A5-portrait-full",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "delivery-challans-A5-portrait-preprinted",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "delivery-challans-A5-landscape-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "delivery-challans-A5-landscape-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "delivery-challans-Letter-portrait-full",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "delivery-challans-Letter-portrait-preprinted",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "delivery-challans-Letter-landscape-full",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "delivery-challans-Letter-landscape-preprinted",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "delivery-challans-custom-portrait-full",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "delivery-challans-custom-portrait-preprinted",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "delivery-challans-custom-landscape-full",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "delivery-challans-custom-landscape-preprinted",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "quotations-A4-portrait-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "quotations-A4-portrait-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 841.89
+  },
+  {
+    "name": "quotations-A4-landscape-full",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "quotations-A4-landscape-preprinted",
+    "pages": 1,
+    "width": 841.89,
+    "height": 595.28
+  },
+  {
+    "name": "quotations-A5-portrait-full",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "quotations-A5-portrait-preprinted",
+    "pages": 1,
+    "width": 419.53,
+    "height": 595.28
+  },
+  {
+    "name": "quotations-A5-landscape-full",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "quotations-A5-landscape-preprinted",
+    "pages": 1,
+    "width": 595.28,
+    "height": 419.53
+  },
+  {
+    "name": "quotations-Letter-portrait-full",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "quotations-Letter-portrait-preprinted",
+    "pages": 1,
+    "width": 612,
+    "height": 792
+  },
+  {
+    "name": "quotations-Letter-landscape-full",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "quotations-Letter-landscape-preprinted",
+    "pages": 1,
+    "width": 792,
+    "height": 612
+  },
+  {
+    "name": "quotations-custom-portrait-full",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "quotations-custom-portrait-preprinted",
+    "pages": 1,
+    "width": 540,
+    "height": 720
+  },
+  {
+    "name": "quotations-custom-landscape-full",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  },
+  {
+    "name": "quotations-custom-landscape-preprinted",
+    "pages": 1,
+    "width": 720,
+    "height": 540
+  }
+]

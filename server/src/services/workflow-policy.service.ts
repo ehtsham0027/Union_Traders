@@ -1,3 +1,4 @@
+import {customValuesSchema} from '../shared/document-studio/fixed-design.js';
 import { Decimal } from "decimal.js";
 import { z } from "zod";
 import type { Knex } from "knex";
@@ -10,12 +11,14 @@ export type Data = Record<string, any>;
 export const validDate = (value: string) => { const date = new Date(value); return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value; };
 const decimal = (places: number, maximum = "1000000000000") => z.union([z.number().finite(), z.string()]).transform(value => String(value)).refine(value => /^\d+(\.\d+)?$/.test(value) && new Decimal(value).decimalPlaces() <= places && new Decimal(value).lte(maximum), "Enter a non-negative decimal value within the allowed precision.");
 export const lineSchema = z.object({
+  customFields:customValuesSchema.optional(),
   description: z.string().trim().min(1).max(2000),
   quantity: decimal(6, "1000000000"), price: decimal(2), tax: decimal(2).optional(),
   itemId: z.string().max(36).nullable().optional(),
   taxRate: decimal(6, "100").nullable().optional(), taxOverrideReason: z.string().trim().max(500).optional(),
 });
 export const transactionSchema = z.object({
+  customFields:customValuesSchema.optional(),
   internalNotes:z.string().max(4000).default(''),
   sourceExtractionId:z.string().max(36).nullable().optional(),
   documentNotes:z.record(z.string(),z.string().max(4000)).optional(),

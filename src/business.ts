@@ -62,7 +62,7 @@ export async function uploadPurchaseOrder(file:File,firmId:string){
 }
 export async function downloadDocuments(ids: string[]) {
   const response=await fetch(documentPdfUrl(ids,false),{credentials:'same-origin'});
-  if(!response.ok)throw new Error((await response.json()).error?.message||'PDF download failed.');
+    if(response.status===202||!response.ok||!response.headers.get('Content-Type')?.includes('application/pdf')){const failure=await response.json().catch(()=>({}));throw new Error(failure.error?.message||failure.message||'PDF is not ready. Retry after generation completes.');}
   const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');a.href=url;a.download=ids.length===1?`${ids[0]}.pdf`:'transaction-documents.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function useSavedState<T>(key:string, initial:T) {

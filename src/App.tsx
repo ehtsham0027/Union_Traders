@@ -1,6 +1,6 @@
 import { Transactions } from './pages/Transactions';
 import {allowNavigation} from './navigation';
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Sidebar } from "./components/Sidebar";
 import { Topbar } from "./components/Topbar";
@@ -16,7 +16,9 @@ import { Database, RefreshCw } from "lucide-react";
 import type { PageKey } from "./types";
 import type { UserProfile } from "./auth";
 
-const pageTitles: Record<PageKey,string>={dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin'};
+const DocumentStudio=lazy(()=>import('./pages/DocumentStudio').then(m=>({default:m.DocumentStudio})));
+
+const pageTitles: Record<PageKey,string>={dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin','document-studio':'Document Studio'};
 
 function pageFromUrl(): PageKey {
   const page = window.location.hash.replace(/^#\/?/, "").split("?")[0];
@@ -103,7 +105,7 @@ export default function App() {
   if (!profile) return <Login notice={loginNotice} onLogin={(user) => { setProfile(user); setLoginNotice(""); notify(`Welcome back, ${user.name}.`); }}/>;
 
   return <div className={`app-shell ${editorOpen?"editor-shell":""}`}>
-    <Sidebar active={active} onNavigate={setActive} collapsed={editorOpen ? !mobileOpen : collapsed} overlayMode={editorOpen} onToggle={() => editorOpen ? setMobileOpen(!mobileOpen) : setCollapsed(!collapsed)} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)}/>
+    <Sidebar superAdmin={profile.role==='super_admin'} active={active} onNavigate={setActive} collapsed={editorOpen ? !mobileOpen : collapsed} overlayMode={editorOpen} onToggle={() => editorOpen ? setMobileOpen(!mobileOpen) : setCollapsed(!collapsed)} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)}/>
     <div className={`app-main ${editorOpen || collapsed ? "main-collapsed" : ""}`}>
       <Topbar pageTitle={pageTitle} onBack={goBack} canGoBack={navigationTrail.current.length>0||active!=="dashboard"} profile={profile} onProfileChange={setProfile} firm={firm} onFirmChange={setFirm} onMenu={() => setMobileOpen(true)} onToast={(m) => notify(m,"info")} onLogout={(message) => { setProfile(null); for(const key of Object.keys(sessionStorage))if(key.startsWith("uts:"))sessionStorage.removeItem(key); setLoginNotice(message || ""); setActive("dashboard"); setMobileOpen(false); setToasts([]); }}/>
       <main className="main-content">
@@ -112,6 +114,7 @@ export default function App() {
             {active === "transactions" && <Transactions firm={firm} onToast={notify}/>}
             {["customers","products","firms"].includes(active) && <MasterDataPage page={active} onToast={notify}/>}
             {active === "reports" && <Reports firm={firm} onToast={notify}/>}
+            {active === 'document-studio' && (profile.role==='super_admin'?<Suspense fallback={<p role="status">Loading Document Studio…</p>}><DocumentStudio firm={firm} onToast={notify}/></Suspense>:<p role="alert">Super Admin access is required.</p>)}
             {active === "settings" && <Settings onToast={notify}/>}
             {active === "recycle-bin" && <RecycleBin onToast={notify}/>}
           </motion.div>

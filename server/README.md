@@ -37,8 +37,11 @@ independent per firm/type and remains reserved after purge. Shared commercial
 edits synchronize generated documents; independent document remarks/numbers do
 not propagate. Saved firm identity is locked to protect numbers and sources.
 
-The OCR proxy uses the configured BuildTrack JSON endpoint, multipart field file
-and X-OCR-Token; it does not scrape purchase_order.php. PDFs up to 25 MiB are
+OCR_MODE=local (default) starts the bundled BuildTrack Python engine on a private
+loopback port with a generated token, automatic restart and parent shutdown.
+Run `npm run ocr:setup` from the repository root first. OCR_PYTHON and TESSERACT_CMD
+override executable detection. OCR_MODE=external uses OCR_URL and OCR_API_TOKEN
+instead. The OCR proxy uses multipart field file and X-OCR-Token. PDFs up to 25 MiB are
 retained under PRIVATE_DATA_DIR/uploads before processing, with checksums, states
 and attempt history. Failed processing is retryable. Save unfinished review
 corrections without posting; only explicitly confirmed review creates documents.

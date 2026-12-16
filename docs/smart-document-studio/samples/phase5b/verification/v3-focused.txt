@@ -1,0 +1,12 @@
+✔ V3 strict deterministic new draft upgrade, pinned modes, safe mappings and v1/v2 preservation (110.7829ms)
+✔ V3 passive upload validation: encrypted, malformed, actions, forms, annotations, external and oversized resources fail closed (1605.3422ms)
+✔ V3 four document kinds × four formats × two orientations × both modes preserve searchable RTL overlays (172708.1275ms)
+✔ V3 multipage selection, exact deterministic output, image artwork, transforms, offset bounds and missing dependencies (19241.0433ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195662.8331

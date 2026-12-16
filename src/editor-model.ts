@@ -1,7 +1,8 @@
+import type {CustomField} from './document-studio';
 import {Decimal} from 'decimal.js';
 export type Evidence={manual:boolean;originalValue?:string|null;extractionId?:string|null};
-export type EditorLine={id:string;description:string;quantity:string;price:string;tax:string;taxRate:string;taxOverrideReason:string;itemId:string|null};
-export type EditorData={firm:string;firmId:string;customer:string;customerId:string|null;date:string;po:string;poDate:string;remarks:string;internalNotes:string;items:EditorLine[];documentNotes:Record<string,string>;ocrReview:Record<string,Evidence>};
+export type EditorLine={customFields?:Record<string,string|number|boolean|null>;id:string;description:string;quantity:string;price:string;tax:string;taxRate:string;taxOverrideReason:string;itemId:string|null};
+export type EditorData={customFields?:Record<string,string|number|boolean|null>;firm:string;firmId:string;customer:string;customerId:string|null;date:string;po:string;poDate:string;remarks:string;internalNotes:string;items:EditorLine[];documentNotes:Record<string,string>;ocrReview:Record<string,Evidence>};
 export type Conflict={path:string;label:string;current:string;incoming:string};
 export function emptyLine(taxRate=''):EditorLine{return {id:crypto.randomUUID(),description:'',quantity:'1',price:'0',tax:'0',taxRate,taxOverrideReason:'',itemId:null};}
 export function setPath(data:EditorData,path:string,value:string):EditorData{

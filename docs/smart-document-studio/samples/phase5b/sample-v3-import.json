@@ -1,0 +1,426 @@
+{
+  "layout": {
+    "bands": {
+      "footer": {
+        "blocks": [
+          {
+            "binding": "page.number",
+            "format": "integer",
+            "id": "page-number",
+            "type": "field"
+          }
+        ],
+        "repeat": "everyPage"
+      },
+      "header": {
+        "blocks": [
+          {
+            "binding": "firm.name",
+            "format": "text",
+            "id": "firm-name",
+            "type": "field"
+          }
+        ],
+        "repeat": "everyPage"
+      }
+    },
+    "body": [
+      {
+        "binding": "document.title",
+        "format": "text",
+        "id": "title",
+        "type": "field"
+      },
+      {
+        "binding": "document.number",
+        "format": "text",
+        "id": "number",
+        "type": "field"
+      },
+      {
+        "binding": "document.date",
+        "format": "date",
+        "id": "date",
+        "type": "field"
+      },
+      {
+        "binding": "customer.name",
+        "format": "text",
+        "id": "customer",
+        "type": "field"
+      },
+      {
+        "binding": "purchaseOrder.number",
+        "empty": "hide",
+        "format": "text",
+        "id": "po",
+        "type": "field"
+      },
+      {
+        "columns": [
+          {
+            "binding": "items[].description",
+            "format": "text",
+            "label": "Description",
+            "width": 5
+          },
+          {
+            "binding": "items[].quantity",
+            "format": "quantity",
+            "label": "Qty",
+            "width": 1
+          },
+          {
+            "binding": "items[].unitPrice",
+            "format": "money",
+            "label": "Unit price",
+            "width": 2
+          },
+          {
+            "binding": "items[].taxAmount",
+            "format": "money",
+            "label": "Tax",
+            "width": 2
+          },
+          {
+            "binding": "items[].lineTotal",
+            "format": "money",
+            "label": "Amount",
+            "width": 2
+          }
+        ],
+        "id": "items",
+        "repeatHeader": true,
+        "source": "items",
+        "splitTallRows": true,
+        "type": "itemsTable"
+      },
+      {
+        "bindings": [
+          "totals.subtotal",
+          "totals.tax",
+          "totals.grandTotal"
+        ],
+        "id": "totals",
+        "keepTogether": true,
+        "type": "totals"
+      },
+      {
+        "binding": "document.remarks",
+        "empty": "hide",
+        "format": "text",
+        "id": "remarks",
+        "type": "field"
+      }
+    ],
+    "design": {
+      "customElements": [],
+      "fields": [],
+      "itemColumns": [],
+      "placements": [
+        {
+          "blockId": "firm-name",
+          "continuation": {
+            "height": 24,
+            "width": 555.28,
+            "x": 20,
+            "y": 20
+          },
+          "direction": "rtl",
+          "first": {
+            "height": 24,
+            "width": 555.28,
+            "x": 20,
+            "y": 20
+          },
+          "fontAssetId": "amiri-regular",
+          "on": "every"
+        },
+        {
+          "blockId": "title",
+          "continuation": {
+            "height": 28,
+            "width": 177.09333333333333,
+            "x": 20,
+            "y": 50
+          },
+          "direction": "auto",
+          "first": {
+            "height": 28,
+            "width": 177.09333333333333,
+            "x": 20,
+            "y": 50
+          },
+          "on": "first"
+        },
+        {
+          "blockId": "number",
+          "continuation": {
+            "height": 28,
+            "width": 177.09333333333333,
+            "x": 205.09333333333333,
+            "y": 50
+          },
+          "direction": "auto",
+          "first": {
+            "height": 28,
+            "width": 177.09333333333333,
+            "x": 205.09333333333333,
+            "y": 50
+          },
+          "on": "first"
+        },
+        {
+          "blockId": "date",
+          "continuation": {
+            "height": 28,
+            "width": 185.09333333333333,
+            "x": 390.18666666666667,
+            "y": 50
+          },
+          "direction": "auto",
+          "first": {
+            "height": 28,
+            "width": 185.09333333333333,
+            "x": 390.18666666666667,
+            "y": 50
+          },
+          "on": "first"
+        },
+        {
+          "blockId": "customer",
+          "continuation": {
+            "height": 28,
+            "width": 555.28,
+            "x": 20,
+            "y": 86
+          },
+          "direction": "rtl",
+          "first": {
+            "height": 28,
+            "width": 555.28,
+            "x": 20,
+            "y": 86
+          },
+          "fontAssetId": "amiri-regular",
+          "on": "first"
+        },
+        {
+          "blockId": "po",
+          "continuation": {
+            "height": 24,
+            "width": 555.28,
+            "x": 20,
+            "y": 122
+          },
+          "direction": "auto",
+          "first": {
+            "height": 24,
+            "width": 555.28,
+            "x": 20,
+            "y": 122
+          },
+          "on": "first"
+        },
+        {
+          "blockId": "items",
+          "continuation": {
+            "height": 623.89,
+            "width": 555.28,
+            "x": 20,
+            "y": 60
+          },
+          "direction": "auto",
+          "first": {
+            "height": 527.89,
+            "width": 555.28,
+            "x": 20,
+            "y": 156
+          },
+          "on": "every"
+        },
+        {
+          "blockId": "totals",
+          "continuation": {
+            "height": 62,
+            "width": 555.28,
+            "x": 20,
+            "y": 693.89
+          },
+          "direction": "auto",
+          "first": {
+            "height": 62,
+            "width": 555.28,
+            "x": 20,
+            "y": 693.89
+          },
+          "on": "last"
+        },
+        {
+          "blockId": "remarks",
+          "continuation": {
+            "height": 30,
+            "width": 555.28,
+            "x": 20,
+            "y": 763.89
+          },
+          "direction": "rtl",
+          "first": {
+            "height": 30,
+            "width": 555.28,
+            "x": 20,
+            "y": 763.89
+          },
+          "fontAssetId": "amiri-regular",
+          "on": "last"
+        },
+        {
+          "blockId": "page-number",
+          "continuation": {
+            "height": 18,
+            "width": 555.28,
+            "x": 20,
+            "y": 801.89
+          },
+          "direction": "auto",
+          "first": {
+            "height": 18,
+            "width": 555.28,
+            "x": 20,
+            "y": 801.89
+          },
+          "on": "every"
+        }
+      ],
+      "version": 1
+    },
+    "documentKind": "bills",
+    "fieldRegistryVersion": 1,
+    "name": "Synthetic bills",
+    "page": {
+      "footerHeight": 24,
+      "headerHeight": 60,
+      "margins": {
+        "bottom": 20,
+        "left": 20,
+        "right": 20,
+        "top": 20
+      },
+      "orientation": "portrait",
+      "size": "A4"
+    },
+    "schema": "union-traders.document-template",
+    "schemaVersion": 3,
+    "stationery": {
+      "continuation": {
+        "alignX": "center",
+        "alignY": "center",
+        "assetId": "stationery-pdf",
+        "box": {
+          "height": 841.89,
+          "width": 595.28,
+          "x": 0,
+          "y": 0
+        },
+        "crop": {
+          "height": 1,
+          "width": 1,
+          "x": 0,
+          "y": 0
+        },
+        "fit": "stretch",
+        "layer": "behind",
+        "opacity": 1,
+        "rotation": 0,
+        "scale": 1,
+        "sha256": "ec224eef826ec9f4b2a4940d9fec6d13db6329a3ea7196dbb80a88d377d6c2d0",
+        "sourcePage": 2,
+        "visible": true
+      },
+      "final": {
+        "alignX": "center",
+        "alignY": "center",
+        "assetId": "stationery-pdf",
+        "box": {
+          "height": 841.89,
+          "width": 595.28,
+          "x": 0,
+          "y": 0
+        },
+        "crop": {
+          "height": 1,
+          "width": 1,
+          "x": 0,
+          "y": 0
+        },
+        "fit": "stretch",
+        "layer": "behind",
+        "opacity": 1,
+        "rotation": 0,
+        "scale": 1,
+        "sha256": "ec224eef826ec9f4b2a4940d9fec6d13db6329a3ea7196dbb80a88d377d6c2d0",
+        "sourcePage": 3,
+        "visible": true
+      },
+      "first": {
+        "alignX": "center",
+        "alignY": "center",
+        "assetId": "stationery-pdf",
+        "box": {
+          "height": 841.89,
+          "width": 595.28,
+          "x": 0,
+          "y": 0
+        },
+        "crop": {
+          "height": 1,
+          "width": 1,
+          "x": 0,
+          "y": 0
+        },
+        "fit": "stretch",
+        "layer": "behind",
+        "opacity": 1,
+        "rotation": 0,
+        "scale": 1,
+        "sha256": "ec224eef826ec9f4b2a4940d9fec6d13db6329a3ea7196dbb80a88d377d6c2d0",
+        "sourcePage": 1,
+        "visible": true
+      },
+      "mode": "full",
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "overrides": [],
+      "version": 1
+    },
+    "theme": {
+      "accentColor": "#c58b24",
+      "color": "#10263f",
+      "fontFamily": "Helvetica",
+      "fontSize": 8,
+      "spacing": 8
+    }
+  },
+  "assets": [
+    {
+      "assetId": "stationery-pdf",
+      "sha256": "ec224eef826ec9f4b2a4940d9fec6d13db6329a3ea7196dbb80a88d377d6c2d0",
+      "role": "background-pdf",
+      "mediaType": "application/pdf",
+      "byteLength": 2325,
+      "width": 596,
+      "height": 842
+    },
+    {
+      "assetId": "amiri-regular",
+      "sha256": "ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7",
+      "role": "font",
+      "mediaType": "font/ttf",
+      "byteLength": 431116,
+      "width": 0,
+      "height": 0
+    }
+  ]
+}

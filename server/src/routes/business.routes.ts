@@ -13,6 +13,7 @@ import { z } from "zod";
 import { getDatabase } from "../database/knex.js";
 import { findSession } from "./auth.routes.js";
 import { OcrError } from "../services/ocr.service.js";
+import { ocrAvailable } from "../services/local-ocr.service.js";
 import { env } from "../config/env.js";
 import { nextRecordId } from "../services/record-id.service.js";
 import { allocateNumber } from "../services/numbering.service.js";
@@ -23,6 +24,8 @@ import { workspaceSummary } from "../services/summary.service.js";
 import { queryRecords } from "../services/record-query.service.js";
 import settingsRouter from "./settings.routes.js";
 import transactionWorkspaceRouter from './transaction-workspace.routes.js';
+import documentStudioRouter from './document-studio.routes.js';
+import {lockPrintFirm} from '../services/print-context.service.js';
 
 const router = Router();
 const handle = (fn: (req: Request, res: Response) => Promise<void>) => (req: Request, res: Response, next: NextFunction) => {
@@ -43,6 +46,7 @@ router.use((req, res, next) => {
 
 router.use(settingsRouter);
 router.use(transactionWorkspaceRouter);
+router.use('/document-studio',documentStudioRouter);
 
 const kinds = ["bills", "invoices", "delivery-challans", "quotations", "purchase-orders", "customers", "products", "firms"] as const;
 const kindSchema = z.enum(kinds);
@@ -71,6 +75,7 @@ router.get("/workspace", handle(async (req, res) => {
   const actor = res.locals.actor as Actor;
   const access = actor.role === "super_admin" ? null : await db("uts_user_firms").where({ user_id: actor.id });
   const permitted = new Set(access?.filter(row => JSON.parse(row.permissions).includes("read")).map(row => row.firm_id));
+  if (access && !permitted.size) rows = [];
   const summary = req.query.summary === "true" ? await workspaceSummary(db, actor) : null;
   if (summary) rows = [...rows, ...summary.recent];
   const settings = await db("uts_firm_settings");
@@ -112,6 +117,7 @@ router.post("/records/:kind", handle(async (req, res) => {
   const db = await getDatabase();
   if (!directory && !validDate(parsed.data.date!)) { res.status(400).json({ error: "Enter a valid document date." }); return; }
   const record = await db.transaction(async trx => {
+    if(kind.data==='quotations'){const owner=await resolveFirm(trx,req.body);await lockPrintFirm(trx,res.locals.actor,owner.id,'create');}
     if(['customers','products','firms'].includes(kind.data)){
       const id=await registerMaster(trx,kind.data,parsed.data,res.locals.actor);
       const saved=await trx('uts_business_records').where({id}).first();
@@ -122,7 +128,7 @@ router.post("/records/:kind", handle(async (req, res) => {
       const key=transactionSchema.shape.clientRequestId.parse(req.body.clientRequestId);quotationRequest=createHash('sha256').update(`${res.locals.actor.id}:${key}`).digest('hex');const hash=createHash('sha256').update(JSON.stringify(req.body)).digest('hex');
       await trx('uts_quotation_requests').insert({id:quotationRequest,request_hash:hash}).onConflict('id').merge({id:trx.raw('id')});const request=await trx('uts_quotation_requests').where({id:quotationRequest}).forUpdate().first();
       if(request.request_hash!==hash)throw new WorkflowError('This save key was used with different quotation details.',409);
-      if(request.record_id){const saved=await trx('uts_business_records').where({id:request.record_id}).whereNull('deleted_at').first();if(!saved)throw new WorkflowError('This quotation was saved and subsequently removed.',409);return {...JSON.parse(saved.data),id:saved.id,kind:saved.kind};}
+      if(request.record_id){const saved=await trx('uts_business_records').where({id:request.record_id}).whereNull('deleted_at').forUpdate().first();if(!saved)throw new WorkflowError('This quotation was saved and subsequently removed.',409);const savedData=JSON.parse(saved.data);await permit(trx,res.locals.actor,savedData.firmId,'create');return {...savedData,id:saved.id,kind:saved.kind};}
     }
     const id = await nextRecordId(trx, kind.data);
     let data: Record<string, any> = { ...parsed.data, status: directory ? "Active" : "Draft" };
@@ -156,6 +162,9 @@ router.patch("/records/:id", handle(async (req, res) => {
     if (documentKinds.includes(row.kind)) return updateTransaction(trx, row.id, req.body, res.locals.actor);
     if (row.kind === "quotations") {
       const old = JSON.parse(row.data), firm = await resolveFirm(trx, old);
+      await lockPrintFirm(trx,res.locals.actor,firm.id,'edit');
+      const locked=await trx('uts_business_records').where({id:row.id}).forUpdate().first();
+      if(locked.data!==row.data)throw new WorkflowError('Quotation changed. Reload before saving.',409);
       await permit(trx, res.locals.actor, firm.id, "edit");
       const parsed = transactionSchema.safeParse({ ...old, ...req.body });
       if (!parsed.success) throw new WorkflowError(parsed.error.issues[0].message);
@@ -198,9 +207,11 @@ router.delete("/records/:id/permanent", handle(async (req, res) => {
     const row = await trx("uts_business_records").where({ id: req.params.id }).first();
     if (!row || !row.deleted_at) throw new WorkflowError("Only records in the Recycle Bin can be permanently deleted.", 409);
     const data = JSON.parse(row.data);
+    if(await trx('uts_document_print_heads').where({document_id:row.id}).first())throw new WorkflowError('This document has retained print history and cannot be permanently deleted. Restore it from the Recycle Bin.',409);
     const link = await trx("uts_transaction_documents").where({ document_id: row.id }).first();
     let ids = [row.id];
     if (link) {
+      if(await trx('uts_document_print_heads').whereIn('document_id',trx('uts_transaction_documents').where({transaction_id:link.transaction_id}).select('document_id')).first())throw new WorkflowError('The linked documents have retained print history and cannot be permanently deleted. Restore the linked set.',409);
       const transaction = await trx("uts_transactions").where({ id: link.transaction_id }).forUpdate().first();
       if (!transaction.deleted_at) throw new WorkflowError("This transaction was restored. Refresh before deleting.", 409);
       ids = (await trx("uts_transaction_documents").where({ transaction_id: link.transaction_id })).map(item => item.document_id);
@@ -217,6 +228,11 @@ router.delete("/records/:id/permanent", handle(async (req, res) => {
       }
     }
     if (["firms", "customers", "products"].includes(row.kind)) {
+      if(row.kind==='firms') {
+        await trx('uts_business_records').where({id:row.id}).forUpdate().first();
+        for(const table of ['uts_document_templates','uts_document_template_assets','uts_document_template_assignments'])
+          if(await trx(table).where({owner_firm_id:row.id}).first())throw new WorkflowError('This firm owns Studio templates, assets or assignments and must be retained. Restore the firm to access its library.',409);
+      }
       const referenced = await trx("uts_transactions").where(row.kind === "firms" ? { firm_id: row.id } : row.kind === "customers" ? { customer_id: row.id } : { id: "" }).first();
       if (referenced) throw new WorkflowError("This directory record is referenced by saved transactions and must be retained.", 409);
       if(row.kind==='products'&&(await trx('uts_transaction_lines').where({item_id:row.id}).first()||await trx('uts_quotation_lines').where({item_id:row.id}).first()))throw new WorkflowError('This catalogue item is referenced by saved documents.',409);
@@ -254,6 +270,9 @@ router.get("/records/:id/versions", handle(async (req, res) => {
 }));
 router.post("/quotations/:id/convert", handle(async (req, res) => {
   const result = await (await getDatabase()).transaction(async trx => {
+    const candidate=await trx('uts_business_records').where({id:req.params.id,kind:'quotations'}).first();
+    if(!candidate)throw new WorkflowError('Quotation not found.',404);
+    await lockPrintFirm(trx,res.locals.actor,JSON.parse(candidate.data).firmId,'create');
     const row = await trx("uts_business_records").where({ id: req.params.id, kind: "quotations" }).whereNull("deleted_at").forUpdate().first();
     if (!row) throw new WorkflowError("Quotation not found.", 404);
     if (await trx("uts_transactions").where({ source_quotation_id: row.id }).first()) throw new WorkflowError("This quotation has already been converted.", 409);
@@ -283,7 +302,7 @@ router.post("/quotations/:id/convert", handle(async (req, res) => {
   res.status(201).json(result);
 }));
 
-router.get("/ocr/status", handle(async (_req, res) => { res.json({ configured: !!env.OCR_API_TOKEN, provider: "BuildTrack OCR", maxFileSizeMB: 25 }); }));
+router.get("/ocr/status", handle(async (_req, res) => { res.json({ configured: ocrAvailable(), provider: "BuildTrack OCR", maxFileSizeMB: 25 }); }));
 const ocrLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-7", legacyHeaders: false, message: { error: "Too many OCR requests. Please wait and try again." } });
 router.post("/purchase-orders/extract", ocrLimiter, express.raw({ type: "application/pdf", limit: "25mb" }), handle(async (req, res) => {
   if (!Buffer.isBuffer(req.body)) { res.status(400).json({ error: "Upload a PDF using application/pdf." }); return; }
@@ -304,7 +323,7 @@ router.get("/purchase-orders/:id/file", handle(async (req, res) => {
   const db = await getDatabase();
   const row = await db("uts_ocr_extractions").where({ id: req.params.id }).first();
   if (!row) throw new WorkflowError("Extraction not found.", 404);
-  if (row.firm_id) await permit(db, res.locals.actor, row.firm_id); else if (res.locals.actor.role !== "super_admin" && row.created_by !== res.locals.userId) throw new WorkflowError("Access denied.", 403);
+  if (row.firm_id) await permit(db, res.locals.actor, row.firm_id, req.query.inline === "true" ? "print" : "export"); else if (res.locals.actor.role !== "super_admin" && row.created_by !== res.locals.userId) throw new WorkflowError("Access denied.", 403);
   if (!row.file_path) throw new WorkflowError("The original PDF was not retained by the earlier application version. Upload it again to retain a copy.", 404);
   res.type("application/pdf"); if(req.query.inline!=="true")res.attachment(row.file_name); res.sendFile(resolve(privateDataDirectory(), row.file_path));
 }));
@@ -314,6 +333,7 @@ router.post("/purchase-orders/:id/bill", handle(async (req, res) => {
   if (!parsed.success) { res.status(400).json({ error: "Review the customer, firm, PO reference, date and all item quantities/prices, then confirm verification." }); return; }
   const db = await getDatabase();
   const result = await db.transaction(async trx => {
+    const targetFirm = await resolveFirm(trx, req.body);await lockPrintFirm(trx,res.locals.actor,targetFirm.id,'create');
     const extraction = await trx("uts_ocr_extractions").where({ id: req.params.id }).forUpdate().first();
     if (!extraction) return { status: 404, error: "Extraction not found." };
     if (extraction.firm_id) await permit(trx, res.locals.actor, extraction.firm_id, "create");
@@ -325,7 +345,6 @@ router.post("/purchase-orders/:id/bill", handle(async (req, res) => {
     const references = new Set(sections.map((section: { metadata?: { po_number?: string } }) => section.metadata?.po_number).filter(Boolean));
     if (references.size > 1) return { status: 400, error: "This PDF contains multiple purchase orders. Split it into one PO per upload before making a bill." };
     const details = parsed.data;
-    const targetFirm = await resolveFirm(trx, req.body);
     if (extraction.firm_id && extraction.firm_id !== targetFirm.id) throw new WorkflowError("Use the firm selected when this PDF was uploaded.");
     const set = await createTransaction(trx, req.body, res.locals.actor, { sourceExtractionId: extraction.id });
     const id = set.record.id;

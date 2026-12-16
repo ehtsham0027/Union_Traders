@@ -1,0 +1,6 @@
+
+> union-traders-business-suite@1.0.0 test:ui
+> node --import tsx tests/ui-acceptance.mts
+
+PASS: Phase 5A real UI upgrade, fonts, RTL, drag/resize, undo/redo, conditions, first/continuation, authoritative PDF and responsive viewports.
+PASS: Phase 5A focused browser run; commercial regression assertions run separately.

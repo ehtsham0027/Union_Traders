@@ -3,7 +3,7 @@ import type { Data } from './workflow-policy.service.js';
 import {WorkflowError} from './workflow-policy.service.js';
 
 // Pure JS renderer: no headless browser, network fetches or native runtime.
-export async function renderPdf(documents: {kind:string; data:Data; firm:Data; settings:Data}[]) {
+export async function renderPdf(documents: {kind:string; data:Data; firm:Data; settings:Data}[], correctedGeometry=false) {
   const pdf=new PDFDocument({size:'A4',margin:44,autoFirstPage:false,bufferPages:true});
   const chunks:Buffer[]=[];
   const finished=new Promise<Buffer>((resolve,reject)=>{pdf.on('data',chunk=>chunks.push(chunk));pdf.on('end',()=>resolve(Buffer.concat(chunks)));pdf.on('error',reject);});
@@ -47,7 +47,7 @@ export async function renderPdf(documents: {kind:string; data:Data; firm:Data; s
         if(offset<count){pdf.addPage();header();pdf.font(normal).fontSize(t.layout==='compact'?8:9);}
       }
     }
-    const block=(content:string,boldText=false)=>{if(pdf.y+pdf.heightOfString(content,{width:507})+15>740)pdf.addPage();pdf.font(boldText?bold:normal).fontSize(10).text(content,{width:507});pdf.moveDown(.5);};
+    const block=(content:string,boldText=false)=>{if(correctedGeometry)pdf.x=44;if(pdf.y+pdf.heightOfString(content,{width:507})+15>740)pdf.addPage();pdf.font(boldText?bold:normal).fontSize(10).text(content,{width:507});pdf.moveDown(.5);};
     pdf.moveDown();
     if(total){block('Subtotal: '+money(data.subtotal));if(tax)block('Tax: '+money(data.taxTotal));block('Grand total: '+money(data.amount),true);}
     if(t.showRemarks!==false)block(text(data.documentRemarks??data.remarks));

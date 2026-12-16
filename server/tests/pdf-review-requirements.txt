@@ -1,0 +1,5 @@
+# Independent test-only PDF engines. Python 3.12; not server runtime dependencies.
+pymupdf==2.2
+pypdf==7.3.1
+pypdfium2==5.15.2
+pillow==13.0.0

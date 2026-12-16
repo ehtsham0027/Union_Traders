@@ -12,3 +12,11 @@ server/private-data/*
 !.env.example
 *.log
 .tmp/
+.venv/
+__pycache__/
+*.pyc
+BuildTrack_OCR_V2_4_FINAL/test_outputs/
+
+# Local project backup archives
+/Union Tradres.zip
+/Union_Traders 1.zip

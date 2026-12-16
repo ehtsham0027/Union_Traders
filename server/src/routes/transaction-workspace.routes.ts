@@ -11,6 +11,10 @@ import {intakePdf} from '../services/ocr-intake.service.js';
 import {stat} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {privateDataDirectory} from '../services/database-config.service.js';
+import {previewDocumentPdf,savedDocumentPdf} from '../services/document-print.service.js';
+import {lockPrintFirm} from '../services/print-context.service.js';
+import {runPdfWorker} from '../services/studio-render-runner.service.js';
+import {idSchema} from '../shared/document-studio/primitives.js';
 const router=Router();
 const handle=(fn:(req:Request,res:Response)=>Promise<void>)=>(req:Request,res:Response,next:NextFunction)=>{void fn(req,res).catch(next);};
 router.post('/editor/upload',express.raw({type:'application/pdf',limit:'25mb'}),handle(async(req,res)=>{
@@ -33,27 +37,34 @@ router.post('/editor/calculate',handle(async(req,res)=>{
 router.post('/editor/preview',handle(async(req,res)=>{
  const parsed=transactionSchema.safeParse(req.body);if(!parsed.success)throw new WorkflowError(parsed.error.issues[0].message,400,Object.fromEntries(parsed.error.issues.map(i=>[i.path.join('.'),i.message])));
  const kind=z.enum(['bills','invoices','delivery-challans','quotations']).safeParse(req.query.kind);if(!kind.success)throw new WorkflowError('Select a document preview.');
- const db=await getDatabase(),firm=await resolveFirm(db,parsed.data);await permit(db,res.locals.actor,firm.id);
+ const db=await getDatabase(),firm=await resolveFirm(db,parsed.data);await permit(db,res.locals.actor,firm.id,'print');
  await validateEditorSource(db,{...parsed.data,firmId:firm.id},res.locals.actor);
  const settings=await db('uts_firm_settings').where({firm_id:firm.id}).first();
  const data={...parsed.data,...totals(parsed.data.items),number:parsed.data.numberOverride||'Assigned on saving',status:'Draft preview',documentRemarks:parsed.data.documentNotes?.[kind.data]};
- res.type('application/pdf').send(await renderPdf([{kind:kind.data,data,firm:JSON.parse(firm.data),settings:settings?JSON.parse(settings.data):{}}]));
+ res.type('application/pdf').send((await previewDocumentPdf(db,res.locals.actor,firm.id,kind.data,data,typeof req.query.documentId==='string'?req.query.documentId:undefined)).bytes);
 }));
 
 router.get('/documents/pdf',handle(async(req,res)=>{
   const ids=String(req.query.ids||'').split(',').filter(Boolean);
   if(!ids.length||ids.length>4||new Set(ids).size!==ids.length)throw new WorkflowError('Select one to four documents.');
-  const db=await getDatabase(),documents=[];
-  for(const id of ids){
+  if(req.query.snapshotId!=null&&ids.length!==1)throw new WorkflowError('Use one document for snapshotId, or matching snapshotIds for combined output.',422);
+  const snapshotIds=typeof req.query.snapshotIds==='string'?req.query.snapshotIds.split(','):[];
+  if(snapshotIds.length&&(snapshotIds.length!==ids.length||!z.array(idSchema).max(4).safeParse(snapshotIds).success))throw new WorkflowError('Provide one valid snapshot identity for each selected document.',422);
+  const db=await getDatabase(),documents:Buffer[]=[];let preservation='preserved',firstFirmId='';
+  for(const [index,id] of ids.entries()){
     const row=await db('uts_business_records').where({id}).whereNull('deleted_at').first();
     if(!row||!['bills','invoices','delivery-challans','quotations'].includes(row.kind))throw new WorkflowError('Document not found.',404);
     const data=JSON.parse(row.data),firm=await resolveFirm(db,data);
     await permit(db,res.locals.actor,firm.id,req.query.inline==='true'?'print':'export');
-    const settings=await db('uts_firm_settings').where({firm_id:firm.id}).first();
-    documents.push({kind:row.kind,data,firm:JSON.parse(firm.data),settings:settings?JSON.parse(settings.data):{}});
+    if(!firstFirmId)firstFirmId=firm.id;
+    const result=await savedDocumentPdf(db,res.locals.actor,id,req.query.inline==='true'?'print':'export',String(req.query.selection||'latest'),snapshotIds[index]??(ids.length===1&&typeof req.query.snapshotId==='string'?req.query.snapshotId:undefined));
+    if(result.state==='failed')throw new WorkflowError('PDF generation previously failed. Retry materialization for this revision after correcting its dependencies.',422);
+    if(result.state!=='ready'){res.setHeader('Retry-After','2');res.status(202).json({state:'pending',artifactId:result.artifactId,snapshotId:result.snapshotId,message:'PDF generation is in progress. Retry this output request; do not save the document again.'});return;}
+    if(result.preservation!=='preserved')preservation=result.preservation;documents.push(result.bytes);
   }
-  const buffer=await renderPdf(documents);
-  await audit(db,res.locals.actor,'documents.pdf',ids.join(','),{firmId:documents[0].data.firmId,count:ids.length});
+  const buffer=documents.length===1?documents[0]:(await runPdfWorker({type:'compose',members:documents})).bytes;
+  await audit(db,res.locals.actor,'documents.pdf',ids.join(','),{firmId:firstFirmId,count:ids.length});
+  res.setHeader('X-Print-Preservation',preservation);
   res.setHeader('Content-Disposition',`${req.query.inline==='true'?'inline':'attachment'}; filename="${ids.length===1?ids[0]:'transaction-documents'}.pdf"`);
   res.type('application/pdf').send(buffer);
 }));
@@ -75,6 +86,8 @@ router.patch('/records/:id/presentation',handle(async(req,res)=>{
   if(typeof req.body.remarks!=='string'||req.body.remarks.length>4000||req.body.number!=null&&(typeof req.body.number!=='string'||!req.body.number.trim()||req.body.number.length>180))throw new WorkflowError('Enter valid document remarks and number.');
   const db=await getDatabase();
   await db.transaction(async trx=>{
+    const candidate=await trx('uts_business_records').where({id:req.params.id}).first();if(!candidate)throw new WorkflowError('Document not found.',404);
+    await lockPrintFirm(trx,res.locals.actor,JSON.parse(candidate.data).firmId,'edit');
     const row=await trx('uts_business_records').where({id:req.params.id}).whereNull('deleted_at').forUpdate().first();
     if(!row||!['bills','invoices','delivery-challans','quotations'].includes(row.kind))throw new WorkflowError('Document not found.',404);
     const data=JSON.parse(row.data);await permit(trx,res.locals.actor,data.firmId,'edit');

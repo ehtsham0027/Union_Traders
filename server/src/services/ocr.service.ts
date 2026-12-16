@@ -1,11 +1,12 @@
 import { env } from "../config/env.js";
+import { ocrAvailable } from "./local-ocr.service.js";
 
 export class OcrError extends Error {
   constructor(message: string, public status = 502) { super(message); }
 }
 
 export async function extractPurchaseOrder(pdf: Buffer, fileName: string): Promise<Record<string, unknown>> {
-  if (!env.OCR_API_TOKEN) throw new OcrError("OCR is not configured. Set OCR_API_TOKEN on the server.", 503);
+  if (!ocrAvailable() || !env.OCR_API_TOKEN) throw new OcrError(env.OCR_MODE === "local" ? "The local OCR engine is starting or unavailable. Please retry shortly, or enter the document manually." : "OCR is not configured. Set OCR_API_TOKEN on the server.", 503);
   if (!pdf.length || !pdf.subarray(0, 1024).includes(Buffer.from("%PDF-"))) throw new OcrError("Select a valid, non-empty PDF.", 400);
   if (pdf.length > 25 * 1024 * 1024) throw new OcrError("The PDF must be 25 MB or smaller.", 413);
   const form = new FormData();

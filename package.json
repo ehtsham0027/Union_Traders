@@ -8,6 +8,9 @@
     "dev:web": "vite --host 127.0.0.1",
     "server:dev": "npm run dev --workspace server",
     "server:build": "npm run build --workspace server",
+    "ocr:setup": "node server/scripts/setup-ocr.mjs",
+    "test:ocr": "npm run test:ocr --workspace server",
+    "start": "npm run start --workspace server",
     "build": "tsc -b && vite build && npm run build --workspace server",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -b --pretty && npm run typecheck --workspace server",
@@ -26,6 +29,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
+    "pdfjs-dist": "6.5.438",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   },

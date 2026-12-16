@@ -1,0 +1,560 @@
+[
+  {
+    "file": "bills-custom-multipage.pdf",
+    "pages": 64,
+    "textCharacters": 127041,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 33,
+        "inkBounds": [
+          44,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 64,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "bills-custom-short.pdf",
+    "pages": 1,
+    "textCharacters": 300,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "compact-baseline-original.pdf",
+    "pages": 1,
+    "textCharacters": 371,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          44,
+          584,
+          319
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "compact-baseline-preserved.pdf",
+    "pages": 1,
+    "textCharacters": 371,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          44,
+          584,
+          319
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "delivery-challans-custom-multipage.pdf",
+    "pages": 28,
+    "textCharacters": 119043,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 15,
+        "inkBounds": [
+          44,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 28,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "delivery-challans-custom-short.pdf",
+    "pages": 1,
+    "textCharacters": 202,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "invoices-custom-multipage.pdf",
+    "pages": 64,
+    "textCharacters": 127044,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 33,
+        "inkBounds": [
+          44,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 64,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "invoices-custom-short.pdf",
+    "pages": 1,
+    "textCharacters": 303,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "letterhead-baseline-original.pdf",
+    "pages": 1,
+    "textCharacters": 371,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          44,
+          596,
+          305
+        ]
+      }
+    ],
+    "clipping": "EXISTING BUILT-IN DEFECT",
+    "clippingIssues": [
+      {
+        "page": 1,
+        "character": "0",
+        "bounds": [
+          591.3200073242188,
+          570.198974609375,
+          595.6900024414062,
+          576.8189697265625
+        ]
+      },
+      {
+        "page": 1,
+        "character": "0",
+        "bounds": [
+          597.3200073242188,
+          570.198974609375,
+          601.6900024414062,
+          576.8189697265625
+        ]
+      },
+      {
+        "page": 1,
+        "character": "m",
+        "bounds": [
+          590.5999755859375,
+          554.573974609375,
+          596.4299926757812,
+          558.9539794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "a",
+        "bounds": [
+          597.2000122070312,
+          554.4239501953125,
+          601.9199829101562,
+          558.9539794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "r",
+        "bounds": [
+          603.3300170898438,
+          554.573974609375,
+          607.9400024414062,
+          558.9039916992188
+        ]
+      },
+      {
+        "page": 1,
+        "character": "k",
+        "bounds": [
+          609.4299926757812,
+          554.573974609375,
+          614.219970703125,
+          560.7039794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "s",
+        "bounds": [
+          615.510009765625,
+          554.4239501953125,
+          619.489990234375,
+          558.9539794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "e",
+        "bounds": [
+          591.1300048828125,
+          538.5989990234375,
+          595.72998046875,
+          543.1290283203125
+        ]
+      },
+      {
+        "page": 1,
+        "character": "r",
+        "bounds": [
+          597.3300170898438,
+          538.7490234375,
+          601.9400024414062,
+          543.0790405273438
+        ]
+      },
+      {
+        "page": 1,
+        "character": "m",
+        "bounds": [
+          602.5999755859375,
+          538.7490234375,
+          608.4299926757812,
+          543.1290283203125
+        ]
+      },
+      {
+        "page": 1,
+        "character": "s",
+        "bounds": [
+          609.510009765625,
+          538.5989990234375,
+          613.489990234375,
+          543.1290283203125
+        ]
+      }
+    ]
+  },
+  {
+    "file": "letterhead-baseline-preserved.pdf",
+    "pages": 1,
+    "textCharacters": 371,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          44,
+          596,
+          305
+        ]
+      }
+    ],
+    "clipping": "EXISTING BUILT-IN DEFECT",
+    "clippingIssues": [
+      {
+        "page": 1,
+        "character": "0",
+        "bounds": [
+          591.3200073242188,
+          570.198974609375,
+          595.6900024414062,
+          576.8189697265625
+        ]
+      },
+      {
+        "page": 1,
+        "character": "0",
+        "bounds": [
+          597.3200073242188,
+          570.198974609375,
+          601.6900024414062,
+          576.8189697265625
+        ]
+      },
+      {
+        "page": 1,
+        "character": "m",
+        "bounds": [
+          590.5999755859375,
+          554.573974609375,
+          596.4299926757812,
+          558.9539794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "a",
+        "bounds": [
+          597.2000122070312,
+          554.4239501953125,
+          601.9199829101562,
+          558.9539794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "r",
+        "bounds": [
+          603.3300170898438,
+          554.573974609375,
+          607.9400024414062,
+          558.9039916992188
+        ]
+      },
+      {
+        "page": 1,
+        "character": "k",
+        "bounds": [
+          609.4299926757812,
+          554.573974609375,
+          614.219970703125,
+          560.7039794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "s",
+        "bounds": [
+          615.510009765625,
+          554.4239501953125,
+          619.489990234375,
+          558.9539794921875
+        ]
+      },
+      {
+        "page": 1,
+        "character": "e",
+        "bounds": [
+          591.1300048828125,
+          538.5989990234375,
+          595.72998046875,
+          543.1290283203125
+        ]
+      },
+      {
+        "page": 1,
+        "character": "r",
+        "bounds": [
+          597.3300170898438,
+          538.7490234375,
+          601.9400024414062,
+          543.0790405273438
+        ]
+      },
+      {
+        "page": 1,
+        "character": "m",
+        "bounds": [
+          602.5999755859375,
+          538.7490234375,
+          608.4299926757812,
+          543.1290283203125
+        ]
+      },
+      {
+        "page": 1,
+        "character": "s",
+        "bounds": [
+          609.510009765625,
+          538.5989990234375,
+          613.489990234375,
+          543.1290283203125
+        ]
+      }
+    ]
+  },
+  {
+    "file": "quotations-custom-multipage.pdf",
+    "pages": 64,
+    "textCharacters": 127046,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 33,
+        "inkBounds": [
+          44,
+          43,
+          552,
+          784
+        ]
+      },
+      {
+        "page": 64,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "quotations-custom-short.pdf",
+    "pages": 1,
+    "textCharacters": 305,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          552,
+          784
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "standard-baseline-original.pdf",
+    "pages": 1,
+    "textCharacters": 371,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          596,
+          329
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "file": "standard-baseline-preserved.pdf",
+    "pages": 1,
+    "textCharacters": 371,
+    "rasterChecks": [
+      {
+        "page": 1,
+        "inkBounds": [
+          43,
+          43,
+          596,
+          329
+        ]
+      }
+    ],
+    "clipping": "PASS",
+    "clippingIssues": []
+  },
+  {
+    "baseline": "compact-baseline-original.pdf",
+    "visualParity": "PASS"
+  },
+  {
+    "baseline": "letterhead-baseline-original.pdf",
+    "visualParity": "PASS"
+  },
+  {
+    "baseline": "standard-baseline-original.pdf",
+    "visualParity": "PASS"
+  }
+]

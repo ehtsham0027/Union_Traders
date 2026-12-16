@@ -7,7 +7,8 @@ export type PageKey =
   | "firms"
   | "reports"
   | "settings"
-  | "recycle-bin";
+  | "recycle-bin"
+  | "document-studio";
 
 export type Status = "Issued" | "Draft" | "Pending review" | "Converted" | "Active" | "Archived" | "Needs review";
 

@@ -1,0 +1,25 @@
+BuildTrack OCR Engine 2.4.0 — Finalized sample-tested release
+
+Core files:
+- buildtrack_ocr.py: OCR engine and automatic document dispatcher
+- native_financial_docs.py: quoted-price and comparative-statement native PDF table parsers
+- purchase_postprocess.py: conservative PO date/quantity/tax/total reconciliation with evidence
+- api.py: authenticated FastAPI service
+- requirements.txt: pinned Python dependencies
+- README.md: installation, supported layouts, API and Laravel integration
+- CHANGELOG.md: release history
+- test_full_sample_batch_v24.py: full regression suite for all 23 supplied PDFs and API smoke checks
+- test_cross_document_consistency_v24.py: cross-checks the 7 supplied PO/Comparative Statement pairs
+- test_ocr.py: existing PO/supplier-ledger smoke tests
+- test_samples/: all 23 user-supplied Purchase Order, Quoted Price and Comparative Statement PDFs
+- test_outputs/v24_full_sample_batch/: per-file JSON and consolidated test report
+
+Financial safeguards:
+- manual_review_required is always true for financial documents
+- auto_post_allowed is always false
+- derived fields and OCR normalizations are labelled in the JSON
+- OCR service does not store financial data or assign tenant IDs
+
+Run:
+  python test_full_sample_batch_v24.py --api-smoke
+  python test_cross_document_consistency_v24.py

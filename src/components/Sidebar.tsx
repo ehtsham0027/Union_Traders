@@ -1,17 +1,17 @@
 import {
   BarChart3, Building2, ChevronLeft, ChevronRight,
-  LayoutDashboard, Package, Receipt, Settings, Trash2, Users
+  PanelsTopLeft, LayoutDashboard, Package, Receipt, Settings, Trash2, Users
 } from "lucide-react";
 import { Brand } from "./Brand";
 import type { PageKey } from "../types";
 import {useEffect} from 'react';
 
 export function Sidebar({
-  active, onNavigate, collapsed, onToggle, mobileOpen, onMobileClose, overlayMode = false
+  active, onNavigate, collapsed, onToggle, mobileOpen, onMobileClose, overlayMode = false, superAdmin = false
 }: {
   active: PageKey; onNavigate: (page: PageKey) => void; collapsed: boolean; onToggle: () => void;
   mobileOpen: boolean; onMobileClose: () => void;
-  overlayMode?: boolean;
+  overlayMode?: boolean; superAdmin?: boolean;
 }) {
   useEffect(()=>{
     if(!mobileOpen)return;
@@ -29,6 +29,7 @@ export function Sidebar({
         <div className="nav-caption">{!collapsed && "WORKSPACE"}</div>
         <button className={`nav-item ${active === "dashboard" ? "active" : ""}`} onClick={() => go("dashboard")} title="Dashboard"><LayoutDashboard size={18}/>{!collapsed && <span>Dashboard</span>}</button>
         <button className={`nav-item ${active === "transactions" ? "active" : ""}`} onClick={() => go("transactions")} title="Transactions"><Receipt size={18}/>{!collapsed && <span>Transactions</span>}</button>
+        {superAdmin && <button className={`nav-item ${active === "document-studio" ? "active" : ""}`} onClick={() => go("document-studio")} title="Document Studio"><PanelsTopLeft size={18}/>{!collapsed && <span>Document Studio</span>}</button>}
         <div className="nav-caption">{!collapsed && "DIRECTORY"}</div>
         <button className={`nav-item ${active === "customers" ? "active" : ""}`} onClick={() => go("customers")} title="Customers"><Users size={18}/>{!collapsed && <span>Customers</span>}</button>
         <button className={`nav-item ${active === "products" ? "active" : ""}`} onClick={() => go("products")} title="Products & Services"><Package size={18}/>{!collapsed && <span>Products & Services</span>}</button>

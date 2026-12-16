@@ -1,0 +1,254 @@
+[
+  {
+    "file": "bills-A4-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A4-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A5-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-A5-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-Letter-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-Letter-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-custom-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "bills-custom-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 183,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A4-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A4-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A5-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-A5-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-Letter-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-Letter-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-custom-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "invoices-custom-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 186,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A4-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A4-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A5-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-A5-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-Letter-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-Letter-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-custom-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "delivery-challans-custom-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 107,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A4-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A4-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A5-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-A5-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-Letter-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-Letter-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-custom-portrait.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "quotations-custom-landscape.pdf",
+    "pages": 1,
+    "glyphsChecked": 188,
+    "pageBounds": "PASS",
+    "rtlExtraction": "PASS (MuPDF + ActualText)"
+  },
+  {
+    "file": "multipage.pdf",
+    "pages": 5,
+    "glyphsChecked": 3837,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "tall-row.pdf",
+    "pages": 3,
+    "glyphsChecked": 1714,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "ui-multipage.pdf",
+    "pages": 8,
+    "glyphsChecked": 5450,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  },
+  {
+    "file": "stamp-signature.pdf",
+    "pages": 1,
+    "glyphsChecked": 195,
+    "pageBounds": "PASS",
+    "rtlExtraction": "n/a"
+  }
+]
