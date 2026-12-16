@@ -23,7 +23,70 @@ development. The login inbox is restricted to loopback addresses and localhost
 hosts. Production recovery requires SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER,
 SMTP_PASSWORD, SMTP_FROM and a public HTTPS APP_URL.
 
+### Gmail password-reset emails
+
+Set these values in `server/.env` (the file is ignored by Git):
+
+```dotenv
+APP_URL=http://localhost:5173
+LOCAL_MAILBOX=false
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=aseo6999@gmail.com
+SMTP_PASSWORD=
+SMTP_FROM=aseo6999@gmail.com
+```
+
+Sign in to the sending Google account, enable 2-Step Verification, then create
+an app password at https://myaccount.google.com/apppasswords (name it Union Traders).
+Paste that app password without spaces after `SMTP_PASSWORD=` in `server/.env`.
+See Google's instructions: https://support.google.com/accounts/answer/185833.
+Restart the API after changing `.env`; from the repository root use `npm run dev`.
+Port 587 uses STARTTLS, so `SMTP_SECURE=false` is correct; Gmail connections
+require the TLS upgrade. Recovery is unavailable until the password is filled in.
+
+Use **Forgot password?** and enter an existing active app account's email to test.
+The sender is `aseo6999@gmail.com`; the recipient is the account being recovered.
+For deployment, replace APP_URL with the public HTTPS address of the frontend so
+recipients can open the reset link. Reset links expire after 30 minutes.
+
 ## Business services
+
+### Reference document designs
+
+Three A4 invoice templates adapt the supplied green, purple/coral and blue
+references. They use passive vector stationery with dynamic firm details,
+customer, invoice number, dates, line items and saved financial totals. Bank
+details and payment terms are optional firm custom fields in Document Studio;
+due date is an optional document custom field. The green design also has optional
+project and location fields. Sample bank accounts, payment policies and signatures
+are not imported.
+
+Matching bill templates use the same firm stationery and financial layout.
+Delivery challans use matching branding with a goods/quantity table, delivery
+details and receiver signature area. Their columns and financial summary follow
+the firm's current challan policy at installation; prices, tax and totals are
+hidden by default. Bank/payment fields are omitted from challans. Changing the
+firm's policy later requires validating/publishing a matching template before
+assignment, as with other custom templates.
+
+The explicitly requested firm mapping is in `scripts/install-reference-invoices.ts`.
+Run from `server` using `node --import tsx scripts/install-reference-invoices.ts`
+to create the missing named firm and template drafts and generate previews in
+`../.tmp/invoice-reference-designs`. Add `--apply` to publish each template after
+short, multipage and long-description render checks and assign it to future
+invoice first saves. Existing documents retain their pinned templates. The script
+uses the installed database credentials and records changes through the existing
+audited services. It does not create sample transactions.
+
+To create and assign the matching bills and delivery challans, run from `server`:
+
+```powershell
+node --import tsx scripts/install-reference-invoices.ts --kinds=bills,delivery-challans --apply
+```
+
+Use `--kinds=invoices,bills,delivery-challans` for all three document types.
 
 Canonical transactions own DECIMAL line/adjustment rows and explicit links to
 three documents. Typed firms, customers, catalogue, association, firm price and

@@ -191,7 +191,10 @@ export async function renderStudioFlow(layout:TemplateLayout,context:PrintContex
   try{
     for(const ops of pages){pdf.addPage();for(const op of ops){
       if(op.y<0||op.y+op.height>pageHeight+.01||op.x<0||op.x+op.width>pageWidth+.01)fail(op.blockId,'Measured content exceeds page bounds.');
-      if(op.type==='text'){if(fixed){selectTypography(pdf,op.font,op.size,op.direction??'auto',op.blockId);pdf.markContent('Span',{actual:op.text});}else pdf.font(op.font).fontSize(op.size);pdf.fillColor(op.color).text(op.text,op.x,op.y,{width:Math.max(1,op.width),lineBreak:false,align:op.align});if(fixed)pdf.endMarkedContent();}
+      if(op.type==='text'){if(fixed){selectTypography(pdf,op.font,op.size,op.direction??'auto',op.blockId);pdf.markContent('Span',{actual:op.text});}else pdf.font(op.font).fontSize(op.size);
+        // Fixed lines are already wrapped and aligned. An exact advance-width
+        // drawing box can trigger PDFKit to wrap again due to rounding/kerning.
+        pdf.fillColor(op.color).text(op.text,op.x,op.y,{width:Math.max(1,fixed?pageWidth-op.x:op.width),lineBreak:false,align:op.align});if(fixed)pdf.endMarkedContent();}
       else if(op.type==='rule')pdf.strokeColor(op.color).lineWidth(op.height).moveTo(op.x,op.y).lineTo(op.x+op.width,op.y).stroke();
       else {let source=imageSources.get(op.assetId);if(!source){const buffer=Buffer.from(images[op.assetId]);source=`data:image/${buffer[0]===137?'png':'jpeg'};base64,${buffer.toString('base64')}`;imageSources.set(op.assetId,source);}pdf.image(source,op.x,op.y,{fit:[op.width,op.height],align:'center',valign:'center'});}
     }}pdf.end();return {bytes:await finished,pages:pages.length,bounds};

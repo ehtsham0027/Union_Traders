@@ -11,6 +11,7 @@ import mysql from "mysql2/promise";
 
 test("administrator setup, authenticated profile, password changes and session revocation", async () => {
   const deliveries: string[] = [];
+  let failDelivery = false;
   const smtp = createServer(socket => {
     socket.write('220 test SMTP ready\r\n'); let pending = '', message = '', data = false;
     socket.on('data', chunk => { pending += chunk.toString(); let newline;
@@ -18,6 +19,7 @@ test("administrator setup, authenticated profile, password changes and session r
         const line = pending.slice(0, newline); pending = pending.slice(newline + 2);
         if (data) { if (line === '.') { deliveries.push(message); message = ''; data = false; socket.write('250 queued\r\n'); } else message += line + '\r\n'; continue; }
         if (/^EHLO|^HELO/i.test(line)) socket.write('250-test.local\r\n250 SIZE 1000000\r\n');
+        else if (failDelivery && /^MAIL FROM/i.test(line)) socket.write('550 sender rejected\r\n');
         else if (/^DATA/i.test(line)) { data = true; socket.write('354 send data\r\n'); }
         else if (/^QUIT/i.test(line)) { socket.end('221 bye\r\n'); }
         else socket.write('250 OK\r\n');
@@ -107,8 +109,19 @@ test("administrator setup, authenticated profile, password changes and session r
     const sessionBeforeReset = await request('login', { email: updated.email, password: nextPassword }); assert.equal(sessionBeforeReset.status, 200);
     const cookieBeforeReset = sessionBeforeReset.cookie!.split(';')[0];
     const unknown = await request('forgot-password', { email: 'unknown@example.test' });
+    assert.equal(await db('uts_password_resets').count({ total: '*' }).first().then(row => Number(row!.total)), 0);
+    assert.equal(deliveries.length, 0, 'unknown accounts do not receive email');
+    await db('uts_users').where({ email: updated.email }).update({ active: false });
+    const inactive = await request('forgot-password', { email: updated.email });
+    assert.equal(inactive.status, 403);
+    assert.match(inactive.body.error.message, /account is inactive/);
+    await db('uts_users').where({ email: updated.email }).update({ active: true });
     const known = await request('forgot-password', { email: updated.email });
-    assert.equal(unknown.status, 202); assert.deepEqual(unknown.body, known.body, 'recovery does not enumerate accounts');
+    assert.equal(unknown.status, 400);
+    assert.match(unknown.body.error.message, /This email is not registered/);
+    assert.equal(unknown.body.error.fields.email, unknown.body.error.message);
+    assert.equal(known.status, 202);
+    assert.match(known.body.message, /reset email has been sent/);
     for (let i = 0; i < 100 && !deliveries.length; i++) await new Promise(resolve => setTimeout(resolve, 30));
     assert.equal(deliveries.length, 1);
     const decoded = deliveries[0].replace(/=\r\n/g, '').replace(/=([0-9A-F]{2})/g, (_, value) => String.fromCharCode(parseInt(value, 16)));
@@ -122,6 +135,12 @@ test("administrator setup, authenticated profile, password changes and session r
     assert.equal((await request('me', undefined, cookieBeforeReset, 'GET')).status, 401, 'recovery revokes old sessions');
     assert.equal((await request('login', { email: updated.email, password: nextPassword })).status, 401);
     assert.equal((await request('login', { email: updated.email, password: resetDetails.newPassword })).status, 200);
+    failDelivery = true;
+    const failed = await request('forgot-password', { email: updated.email });
+    assert.equal(failed.status, 502);
+    assert.match(failed.body.error.message, /reset email could not be sent/);
+    assert.equal(await db('uts_password_resets').count({ total: '*' }).first().then(row => Number(row!.total)), 0, 'failed delivery removes the reset token');
+    failDelivery = false;
     const expiredToken = randomBytes(32).toString('hex');
     const resetUser = await db('uts_users').first();
     await db('uts_password_resets').insert({ token_hash: createHash('sha256').update(expiredToken).digest('hex'), user_id: resetUser.id, password_hash_at_request: resetUser.password_hash, expires_at: new Date(Date.now() - 60000) });

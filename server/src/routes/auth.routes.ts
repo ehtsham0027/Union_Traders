@@ -98,8 +98,12 @@ const recoveryLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standar
 router.post("/forgot-password", recoveryLimiter, handle(async (req, res) => {
   const parsed = z.object({ email: z.string().trim().email().max(254).transform(value => value.toLowerCase()) }).safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: "Enter a valid email address.", fields: { email: "Enter a valid email address." } }); return; }
-  if (!recoveryConfigured()) { res.status(503).json({ error: "Email recovery is unavailable. Contact your Super Admin to reset your password." }); return; }
   const db = await getDatabase();
+  const account = await db<User>("uts_users").where({ email: parsed.data.email }).first("id", "active");
+  const unregistered = "This email is not registered. Enter the email address for your Union Traders account.";
+  if (!account) { res.status(400).json({ error: unregistered, fields: { email: unregistered } }); return; }
+  if (!account.active) { res.status(403).json({ error: "Your account is inactive. Contact your Super Admin." }); return; }
+  if (!recoveryConfigured()) { res.status(503).json({ error: "Email recovery is unavailable. Contact your Super Admin to reset your password." }); return; }
   const token = randomBytes(32).toString("hex");
   const user = await db.transaction(async trx => {
     const user = await trx<User>("uts_users").where({ email: parsed.data.email, active: true }).forUpdate().first();
@@ -110,15 +114,17 @@ router.post("/forgot-password", recoveryLimiter, handle(async (req, res) => {
     await audit(trx, user, "auth.recovery_requested", String(user.id));
     return user;
   });
-  res.status(202).json({ message: localMailboxEnabled() ? "If an active account matches that email, its reset link will appear in the local email inbox." : "If an active account matches that email, a password reset link will be sent. Check your inbox and spam folder.", localMailbox: localMailboxEnabled() });
-  if (user) {
-    // Respond identically before contacting SMTP; delivery latency cannot reveal
-    // whether an email address belongs to an account.
-    void sendRecoveryEmail(user.email, token).then(() => audit(db, user, "auth.recovery_delivered", String(user.id))).catch(async () => {
-      await db("uts_password_resets").where({ token_hash: hashToken(token) }).delete();
-      await audit(db, user, "auth.recovery_delivery_failed", String(user.id));
-    }).catch(() => { console.error("Password recovery delivery could not complete."); });
+  if (!user) { res.status(400).json({ error: unregistered, fields: { email: unregistered } }); return; }
+  try {
+    await sendRecoveryEmail(user.email, token);
+  } catch {
+    await db("uts_password_resets").where({ token_hash: hashToken(token) }).delete();
+    await audit(db, user, "auth.recovery_delivery_failed", String(user.id));
+    res.status(502).json({ error: "The reset email could not be sent. Please try again or contact your Super Admin." });
+    return;
   }
+  await audit(db, user, "auth.recovery_delivered", String(user.id));
+  res.status(202).json({ message: localMailboxEnabled() ? "Your reset link is ready in the local email inbox." : "Your password reset email has been sent. Check your inbox and spam folder.", localMailbox: localMailboxEnabled() });
 }));
 router.post("/reset-password", recoveryLimiter, handle(async (req, res) => {
   const parsed = z.object({ token: z.string().regex(/^[a-f0-9]{64}$/), newPassword: newPasswordSchema, confirmPassword: z.string().max(256) }).refine(value => value.newPassword === value.confirmPassword, "The new passwords do not match.").safeParse(req.body);
