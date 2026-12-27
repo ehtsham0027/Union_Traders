@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "format": "uts-encrypted-backup-v4",
+  "target": "generated completely empty test database",
+  "tablesRestored": 55,
+  "filesRestored": 14,
+  "readyPdfsCompared": 10,
+  "backgroundSha256": "e6f2d484a7e3130e795cfbe1067752a4ffa43ea4896c6b0729ae8b1546fccd0c",
+  "fontSha256": "ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7",
+  "checks": [
+    "exact background bytes and metadata",
+    "exact embedded font identity and bytes",
+    "all ready PDF bytes unchanged",
+    "v1 canonical version unchanged",
+    "v2 ready PDF bytes unchanged",
+    "owned copied/imported backgrounds retained",
+    "ordinary edits retained full stationery",
+    "explicit reapply changed mode only in new revision",
+    "restored sessions revoked"
+  ]
+}

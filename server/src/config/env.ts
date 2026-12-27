@@ -10,6 +10,7 @@ const envSchema = z.object({
   PRIVATE_DATA_DIR: z.string().default("./private-data"),
   PUBLIC_WEB_ROOT: z.string().optional(),
   OCR_MODE: z.enum(["local", "external"]).default("local"),
+  OCR_LOCAL_TRANSPORT: z.enum(["http", "stdio"]).default("http"),
   OCR_PYTHON: z.string().optional(),
   TESSERACT_CMD: z.string().optional(),
   OCR_URL: z.string().url().default("http://127.0.0.1:8001/ocr"),

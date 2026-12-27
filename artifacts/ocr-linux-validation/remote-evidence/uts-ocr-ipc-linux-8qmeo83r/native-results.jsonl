@@ -1,0 +1,18 @@
+{"name":"raw Python token rejection and authenticated ping","pass":true,"ms":266,"wrong_token":401,"correct_token":"pong","scratch_removed":true}
+{"name":"persistent Node22 Python scan, exact ledger and manual-review parity","pass":false,"ms":610,"error":"Local OCR transport failed."}
+{"name":"raw Python token rejection and authenticated ping","pass":true,"ms":270,"wrong_token":401,"correct_token":"pong","scratch_removed":true}
+{"name":"persistent Node22 Python scan, exact ledger and manual-review parity","pass":true,"ms":1343,"scanned_values":["25","120.01","3000.25"],"ledger_totals":{"debit":"100.01","credit":"25.00","net_debit_minus_credit":"75.01"},"persistent_pid":3582585,"private_mode":"0700","job_scratch_empty":true}
+{"name":"timeout during owned real Tesseract","pass":true,"ms":4151,"worker":3583852,"tesseract":3584320,"expected_error":504,"child_final":"absent","wrapper_final":"absent","worker_final":"absent","scratch_removed":true,"recovered":true}
+{"name":"worker-crash during owned real Tesseract","pass":true,"ms":2113,"worker":3584564,"tesseract":3584628,"expected_error":503,"child_final":"zombie","wrapper_final":"absent","worker_final":"absent","scratch_removed":true,"recovered":true}
+{"name":"stdin-eof during owned real Tesseract","pass":true,"ms":1905,"worker":3584707,"tesseract":3584764,"expected_error":503,"child_final":"absent","wrapper_final":"absent","worker_final":"absent","scratch_removed":true,"recovered":true}
+{"name":"Node parent SIGKILL delivers EOF and Python kills its owned group","pass":true,"ms":837,"parent":3584867,"owned_worker":3584886,"finals":{"python":"zombie","wrapper":"zombie","tesseract":"absent"},"scratch_removed_by_python":true}
+{"name":"no HTTP localhost calls and Python audit guards active","pass":true,"ms":1,"node_network_calls":0,"python_network_calls":0,"python_guard_processes":25}
+{"summary":"PASS","tests":7,"node":"22.24.0","scratch_empty":true,"main_peak_rss_bytes":59244544}
+{"name":"raw Python token rejection and authenticated ping","pass":true,"ms":254,"wrong_token":401,"correct_token":"pong","scratch_removed":true}
+{"name":"persistent Node22 Python scan, exact ledger and manual-review parity","pass":true,"ms":1211,"scanned_values":["25","120.01","3000.25"],"ledger_totals":{"debit":"100.01","credit":"25.00","net_debit_minus_credit":"75.01"},"persistent_pid":3598518,"private_mode":"0700","job_scratch_empty":true}
+{"name":"timeout during owned real Tesseract","pass":true,"ms":4097,"worker":3598576,"tesseract":3598615,"expected_error":504,"child_final":"absent","wrapper_final":"absent","worker_final":"absent","scratch_removed":true,"recovered":true}
+{"name":"worker-crash during owned real Tesseract","pass":true,"ms":2047,"worker":3598902,"tesseract":3598960,"expected_error":503,"child_final":"absent","wrapper_final":"absent","worker_final":"absent","scratch_removed":true,"recovered":true}
+{"name":"stdin-eof during owned real Tesseract","pass":true,"ms":1852,"worker":3599011,"tesseract":3599038,"expected_error":503,"child_final":"absent","wrapper_final":"absent","worker_final":"absent","scratch_removed":true,"recovered":true}
+{"name":"Node parent SIGKILL delivers EOF and Python kills its owned group","pass":true,"ms":835,"parent":3599119,"owned_worker":3599132,"finals":{"python":"absent","wrapper":"absent","tesseract":"absent"},"scratch_removed_by_python":true}
+{"name":"no HTTP localhost calls and Python audit guards active","pass":true,"ms":0,"node_network_calls":0,"python_network_calls":0,"python_guard_processes":42}
+{"summary":"PASS","tests":7,"node":"22.24.0","scratch_empty":true,"main_peak_rss_bytes":62255104}

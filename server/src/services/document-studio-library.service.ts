@@ -97,7 +97,7 @@ export class DocumentStudioLibrary {
     const {row}=await this.owner(id,actor);return this.write(actor,[row.owner_firm_id],`firm-fields:${id}`,undefined,values,async(trx,a)=>{
       const layout=await layoutForFirm(trx,row.owner_firm_id,JSON.parse(row.draft_json)),parsed=parseLibraryInput(customValuesSchema,values),fields=layout.design?.fields.filter(f=>f.scope==='firm')??[];
       for(const [key,value] of Object.entries(parsed))if(!fields.some(f=>f.id===key&&validCustomValue(f,value)))throw new WorkflowError('Invalid firm custom field.',422);
-      const record=await trx('uts_business_records').where({id:row.owner_firm_id}).forUpdate().first(),data=JSON.parse(record.data);data.customFields={...data.customFields,...parsed};await trx('uts_business_records').where({id:row.owner_firm_id}).update({data:JSON.stringify(data)});await audit(trx,a,'studio.firm_custom_fields_updated',row.owner_firm_id);return {saved:true};
+      const record=await trx('uts_business_records').where({id:row.owner_firm_id}).forUpdate().first(),data=JSON.parse(record.data);data.customFields={...data.customFields,...parsed};await trx('uts_business_records').where({id:row.owner_firm_id}).update({data:JSON.stringify(data)});await audit(trx,a,'studio.firm_custom_fields_updated',row.owner_firm_id,{module:'document-studio',entity:'firm',before:JSON.parse(record.data),after:data});return {saved:true};
     });
   }
   async previewLayout(actor:Actor,firmId:string,input:unknown,profile='short'){
@@ -144,7 +144,7 @@ export class DocumentStudioLibrary {
         for(const entry of manifest){const asset=assets.find(a=>a.id===(map[entry.assetId]??entry.assetId));if(!asset||entry.sha256!==asset.sha256||entry.mediaType!==asset.media_type||entry.role!==asset.role||entry.byteLength!==asset.byte_count||entry.width!==asset.width||entry.height!==asset.height)throw new WorkflowError('Asset manifest integrity mismatch.',422);}
       }
       const row={id:randomUUID(),owner_firm_id:firmId,document_kind:layout.documentKind,name:layout.name,draft_json:canonicalSerialize(layout),draft_revision:1,metadata_revision:1,created_by:a.id,updated_by:a.id};
-      await trx(T).insert(row);await draftRefs(trx,row,layout);await audit(trx,a,'studio.draft_created',row.id,{firmId});return metadata(row);
+      await trx(T).insert(row);await draftRefs(trx,row,layout);await audit(trx,a,'studio.draft_created',row.id,{module:'document-studio',before:null,after:row,firmId});return metadata(row);
     });
   }
   async upgrade(actor:Actor,id:string,expectedRevision:number,key?:string,target:2|3=2){
@@ -154,7 +154,7 @@ export class DocumentStudioLibrary {
       const v1=await layoutForFirm(trx,row.owner_firm_id,JSON.parse(source.draft_json));if(target===2&&v1.schemaVersion!==1||target===3&&v1.schemaVersion!==2)throw new WorkflowError('Select the immediately preceding draft schema.',422);
       const layout=target===3?upgradeV2ToV3(v1):upgradeV1ToV2(v1);await layoutForFirm(trx,row.owner_firm_id,layout);layout.name=`${layout.name.slice(0,110)} v${target}`;
       const next={id:randomUUID(),owner_firm_id:row.owner_firm_id,document_kind:layout.documentKind,name:layout.name,draft_json:canonicalSerialize(layout),draft_revision:1,metadata_revision:1,created_by:a.id,updated_by:a.id};
-      await trx(T).insert(next);await draftRefs(trx,next,layout);await audit(trx,a,`studio.v${target}_draft_upgraded`,next.id,{firmId:row.owner_firm_id,sourceId:id,sourceRevision:expectedRevision});return metadata(next);
+      await trx(T).insert(next);await draftRefs(trx,next,layout);await audit(trx,a,`studio.v${target}_draft_upgraded`,next.id,{module:'document-studio',firmId:row.owner_firm_id,sourceId:id,sourceRevision:expectedRevision,before:null,after:next});return metadata(next);
     });
   }
   async list(actor:Actor,firmId:string,kind?:PrintKind,page=1,pageSize=25) {
@@ -185,7 +185,7 @@ export class DocumentStudioLibrary {
       const layout=await layoutForFirm(trx,row.owner_firm_id,input);if(layout.documentKind!==row.document_kind)throw new WorkflowError('Document kind cannot change.',422);
       await draftRefs(trx,current,layout);
       await trx(T).where({id}).update({draft_json:canonicalSerialize(layout),name:layout.name,draft_revision:expectedRevision+1,updated_by:a.id,updated_at:trx.fn.now()});
-      await audit(trx,a,'studio.draft_updated',id,{firmId:row.owner_firm_id});return {draftRevision:expectedRevision+1};
+      await audit(trx,a,'studio.draft_updated',id,{module:'document-studio',before:{draft:JSON.parse(current.draft_json),revision:current.draft_revision},after:{draft:layout,revision:expectedRevision+1},firmId:row.owner_firm_id});return {draftRevision:expectedRevision+1};
     });
   }
   async validate(actor:Actor,id:string,expectedRevision:number) {
@@ -207,7 +207,7 @@ export class DocumentStudioLibrary {
       const last=await trx(V).where({template_id:id}).max({ordinal:'ordinal'}).first();
       const version={id:randomUUID(),template_id:id,owner_firm_id:row.owner_firm_id,document_kind:row.document_kind,ordinal:Number(last?.ordinal??0)+1,schema_version:layout.schemaVersion,registry_version:1,renderer_compatibility:rendererForSchema(layout.schemaVersion),validation_state:'pending',canonical_json:serializeTemplate(layout),sha256:hashTemplate(layout).sha256,published_by:a.id,reason};
       await trx(V).insert(version);if(assets.length)await trx(R).insert(assets.map(asset=>({version_id:version.id,asset_id:asset.id,owner_firm_id:row.owner_firm_id})));
-      await audit(trx,a,'studio.version_staged',id,{firmId:row.owner_firm_id,versionId:version.id,reason});return {id:version.id,ordinal:version.ordinal,sha256:version.sha256,validationState:'pending' as const};
+      await audit(trx,a,'studio.version_staged',id,{module:'document-studio',firmId:row.owner_firm_id,versionId:version.id,reason,before:null,after:{...version,assetIds:assets.map(a=>a.id)}});return {id:version.id,ordinal:version.ordinal,sha256:version.sha256,validationState:'pending' as const};
     });
   }
   async publish(actor:Actor,id:string,expectedRevision:number,reason:string,key?:string) {
@@ -244,7 +244,7 @@ export class DocumentStudioLibrary {
       const last=await trx(V).where({template_id:id}).max({ordinal:'ordinal'}).first();
       const version={id:randomUUID(),template_id:id,owner_firm_id:row.owner_firm_id,document_kind:row.document_kind,ordinal:Number(last?.ordinal??0)+1,schema_version:layout.schemaVersion,registry_version:1,renderer_compatibility:rendererForSchema(layout.schemaVersion),validation_state:'render-validated',canonical_json:serializeTemplate(layout),sha256:hashTemplate(layout).sha256,published_by:a.id,reason};
       await trx(V).insert(version);if(assets.length)await trx(R).insert(assets.map(asset=>({version_id:version.id,asset_id:asset.id,owner_firm_id:row.owner_firm_id})));
-      await audit(trx,a,'studio.template_published',id,{firmId:row.owner_firm_id,versionId:version.id,reason,validationCases:['short','multipage','tall']});return {id:version.id,ordinal:version.ordinal,sha256:version.sha256,validationState:'render-validated'};
+      await audit(trx,a,'studio.template_published',id,{module:'document-studio',firmId:row.owner_firm_id,versionId:version.id,reason,before:{latestPublished:await trx(V).where({template_id:id,validation_state:'render-validated'}).whereNot({id:version.id}).orderBy('ordinal','desc').first()??null},after:{...version,assetIds:assets.map(a=>a.id)},validationCases:['short','multipage','tall']});return {id:version.id,ordinal:version.ordinal,sha256:version.sha256,validationState:'render-validated'};
     });
   }
   async fromVersion(actor:Actor,id:string,versionId:string,expectedRevision:number,key?:string) {
@@ -254,7 +254,7 @@ export class DocumentStudioLibrary {
       const version=await trx(V).where({id:versionId,template_id:id,owner_firm_id:row.owner_firm_id}).first();if(!version)throw new WorkflowError('Template version not found.',404);
       const layout=await layoutForFirm(trx,row.owner_firm_id,JSON.parse(version.canonical_json).content);await draftRefs(trx,current,layout);
       await trx(T).where({id}).update({draft_json:canonicalSerialize(layout),name:layout.name,draft_revision:expectedRevision+1,updated_by:a.id,updated_at:trx.fn.now()});
-      await audit(trx,a,'studio.draft_from_version',id,{firmId:row.owner_firm_id,versionId});return {draftRevision:expectedRevision+1};
+      await audit(trx,a,'studio.draft_from_version',id,{module:'document-studio',firmId:row.owner_firm_id,versionId,before:current,after:await trx(T).where({id}).first()});return {draftRevision:expectedRevision+1};
     });
   }
   async archive(actor:Actor,id:string,expectedMetadataRevision:number,reason:string,key?:string) {
@@ -264,7 +264,7 @@ export class DocumentStudioLibrary {
       const active=await trx(S).join(V,`${V}.id`,`${S}.version_id`).where({[`${V}.template_id`]:id}).first();
       if(active)throw new WorkflowError('Replace the active assignment before archiving.',409);
       await trx(T).where({id}).update({archived_at:trx.fn.now(),metadata_revision:expectedMetadataRevision+1,updated_by:a.id,updated_at:trx.fn.now()});
-      await audit(trx,a,'studio.template_archived',id,{firmId:row.owner_firm_id,reason});return {metadataRevision:expectedMetadataRevision+1,archived:true};
+      await audit(trx,a,'studio.template_archived',id,{module:'document-studio',before:{archived:!!current.archived_at,revision:current.metadata_revision},after:{archived:true,revision:expectedMetadataRevision+1},firmId:row.owner_firm_id,reason});return {metadataRevision:expectedMetadataRevision+1,archived:true};
     });
   }
   async assignments(actor:Actor,firmId:string) {
@@ -285,7 +285,7 @@ export class DocumentStudioLibrary {
       }
       const record={owner_firm_id:firmId,document_kind:kind,mode:input.mode,version_id:input.mode==='custom'?input.publishedVersionId!:null,revision:input.expectedRevision+1,updated_by:a.id,reason:input.reason};
       await trx(S).insert(record).onConflict(['owner_firm_id','document_kind']).merge({...record,updated_at:trx.fn.now()});
-      await audit(trx,a,'studio.assignment_changed',firmId,{firmId,kind,mode:input.mode,revision:record.revision,reason:input.reason});return {revision:record.revision,mode:record.mode};
+      await audit(trx,a,'studio.assignment_changed',firmId,{module:'document-studio',before:previous||null,after:record,firmId,kind,mode:input.mode,revision:record.revision,reason:input.reason});return {revision:record.revision,mode:record.mode};
     });
   }
   async upload(actor:Actor,firmId:string,role:string,bytes:Buffer,mediaType:string) {
@@ -298,7 +298,7 @@ export class DocumentStudioLibrary {
     const inspected=role==='font'?await runPdfWorker({type:'font-inspect',bytes}):role.startsWith('background-')?await runPdfWorker({type:'background-inspect',bytes,mediaType}):null;
     const stored=await writeAsset(bytes,mediaType,inspected?.metadata);
     try{return await this.write(actor,[firmId],'asset-upload',undefined,{firmId,hash:stored.sha256},async(trx,user)=>{
-      const row={id:randomUUID(),owner_firm_id:firmId,role,...stored,...(role.startsWith('background-')?{background_schema_version:1}:{}),created_by:user.id};await trx(A).insert(row);await audit(trx,user,'studio.asset_created',row.id,{firmId});
+      const row={id:randomUUID(),owner_firm_id:firmId,role,...stored,...(role.startsWith('background-')?{background_schema_version:1}:{}),created_by:user.id};await trx(A).insert(row);await audit(trx,user,'studio.asset_created',row.id,{module:'document-studio',firmId,before:null,after:row});
       return {id:row.id,role,mediaType,width:row.width,height:row.height,byteLength:row.byte_count,sha256:row.sha256};
     });}catch(error){await unlink(assetPath(stored.storage_key)).catch(()=>{});throw error;}
   }
@@ -316,7 +316,7 @@ export class DocumentStudioLibrary {
       if(await trx(R).where({asset_id:id}).first()||await trx(D).where({asset_id:id}).first()||await trx('uts_document_print_snapshot_assets').where({asset_id:id}).first())throw new WorkflowError('This asset is referenced. Replace draft references; published and saved print dependencies are retained.',409);
       if(await trx.schema.hasTable('uts_studio_plan_assets')&&await trx('uts_studio_plan_assets').where({asset_id:id}).first())throw new WorkflowError('This asset is retained by confirmation history.',409);
       // Delete row first, commit, and clean bytes afterward to avoid breaking data on rollback.
-      await trx(A).where({id}).delete();await audit(trx,user,'studio.asset_deleted',id,{firmId:row.owner_firm_id});return {deleted:true,storageKey:row.storage_key};
+      await trx(A).where({id}).delete();await audit(trx,user,'studio.asset_deleted',id,{module:'document-studio',before:current,after:null,firmId:row.owner_firm_id});return {deleted:true,storageKey:row.storage_key};
     }).then(async result=>{await unlink(assetPath(result.storageKey)).catch(()=>{});return {deleted:true};});
   }
   async copy(actor:Actor,id:string,destinationFirmId:string,name:string,key?:string) {
@@ -326,11 +326,11 @@ export class DocumentStudioLibrary {
       const assets=await dependencies(trx,row.owner_firm_id,layout),map:Record<string,string>={};
       for(const asset of assets) {
         const stored=await writeAsset(await readAssetBytes({storage_key:asset.storage_key,sha256:asset.sha256,byte_count:asset.byte_count}),asset.media_type,asset.metadata_json?JSON.parse(asset.metadata_json):undefined);createdFiles.push(stored.storage_key);const assetId=randomUUID();map[asset.id]=assetId;
-        await trx(A).insert({id:assetId,owner_firm_id:destinationFirmId,role:asset.role,...stored,created_by:a.id});
+        const copiedAsset={id:assetId,owner_firm_id:destinationFirmId,role:asset.role,...stored,created_by:a.id};await trx(A).insert(copiedAsset);await audit(trx,a,'studio.asset_copied',assetId,{module:'document-studio',firmId:destinationFirmId,sourceId:asset.id,before:null,after:copiedAsset});
       }
       layout=remap(layout,map);layout.name=name;layout=await layoutForFirm(trx,destinationFirmId,layout);
       const copy={id:randomUUID(),owner_firm_id:destinationFirmId,document_kind:layout.documentKind,name,draft_json:canonicalSerialize(layout),draft_revision:1,metadata_revision:1,created_by:a.id,updated_by:a.id};
-      await trx(T).insert(copy);await draftRefs(trx,copy,layout);await audit(trx,a,'studio.template_copied',copy.id,{firmId:destinationFirmId,sourceId:id});return metadata(copy);
+      await trx(T).insert(copy);await draftRefs(trx,copy,layout);await audit(trx,a,'studio.template_copied',copy.id,{module:'document-studio',firmId:destinationFirmId,sourceId:id,before:null,after:{...copy,assetMap:map}});return metadata(copy);
     });}catch(error){await Promise.all(createdFiles.map(f=>unlink(assetPath(f)).catch(()=>{})));throw error;}
   }
   async export(actor:Actor,id:string,versionId?:string) {

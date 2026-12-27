@@ -12,6 +12,46 @@ needed. The worker stops when its parent closes and is restarted by Node after
 unexpected exits. Custom executable paths belong in server/.env as OCR_PYTHON
 and TESSERACT_CMD. Run `npm run test:ocr` to verify this integration.
 
+`OCR_LOCAL_TRANSPORT=http` is the default and preserves that loopback behavior.
+For hosts where localhost connections are unavailable, explicitly select
+`OCR_MODE=local` and `OCR_LOCAL_TRANSPORT=stdio`. Node then starts
+`stdio_worker.py` using the same interpreter and Tesseract settings. No socket,
+public OCR endpoint or manually configured token is used for this transport.
+`OCR_MODE=external` continues to use the authenticated HTTP API below and ignores
+the local transport selector. There is no automatic external fallback.
+
+The stdio worker uses a versioned binary protocol: a four-byte big-endian JSON
+header length (1–8192 bytes), the UTF-8 header, then its declared binary payload.
+Requests carry a fresh per-worker token, generation and request ID. PDFs are
+limited to 25 MiB; encoded JSON responses to 10 MiB. Stdout is reserved for frames;
+ordinary diagnostics go to stderr and Node withholds their contents from logs.
+An authenticated ping/pong establishes readiness. One extraction runs at a time;
+another gets a busy error. The complete request has a 180-second deadline. A
+failed or timed-out worker is stopped and restarted without replaying requests.
+Temporary processing PDFs are private and are removed after the job/worker exits.
+
+Linux workers own a separate process group. Windows uses a lightweight Python
+supervisor and a kill-on-close Job Object to protect Tesseract descendants; if
+assignment fails, startup fails closed. Parent EOF during extraction terminates
+the owned process tree. This does not create a durable purchase-order attachment:
+the application's existing reviewed-save transaction still controls retention.
+
+Verification commands (from the repository root unless noted):
+
+- `node --import tsx --test server/tests/ocr-ipc.test.ts` — bounded protocol and
+  deterministic lifecycle tests, without Python or a database.
+- `npm run test:ocr` — native local HTTP and stdio extraction integration.
+- `npm run test:ocr:api --workspace server` — native stdio with a generated,
+  isolated MySQL database and real API authorization/retention checks.
+- From this engine directory, use the configured OCR Python to run
+  `python -m unittest -v test_stdio_worker` — Python protocol/security tests and
+  extraction parity including image-only PDF, PO, supplier ledger and native docs.
+
+The tests do not activate a deployment. Hostinger's managed runtime, resource
+limits and real authenticated uploads still require separate acceptance after an
+authorized deployment. Reverting the selector to `http` requires a restart and
+does not resolve a host's underlying loopback problem.
+
 For a production build use `npm run build` and `npm start`, with
 SERVE_FRONTEND=true to serve frontend and authenticated API at one public origin.
 Keep this engine directory alongside server/ and outside the public web root.

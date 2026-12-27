@@ -18,7 +18,14 @@ export function DocumentStudio({firm,onToast}:{firm:string;onToast:(message:stri
   const [publicationPdf,setPublicationPdf]=useState<{blob:Blob;pages:number}|null>(null),[publicationReviewed,setPublicationReviewed]=useState(false);
   const operationAttempt=useRef<{payload:string;key:string}|null>(null);
   const attemptKey=(payload:unknown)=>{const text=JSON.stringify(payload);if(operationAttempt.current?.payload!==text)operationAttempt.current={payload:text,key:crypto.randomUUID()};return operationAttempt.current.key;};
-  useEffect(()=>{if(editor)return;const preferred=firms.find(f=>f.name===firm);if(preferred)setFirmId(preferred.id);else if(!firmId&&firms[0])setFirmId(firms[0].id);},[firm,workspace.records,editor?.id]);
+  const lastHeaderFirm=useRef<string|null>(null);
+  useEffect(()=>{
+    if(editor)return;
+    if(lastHeaderFirm.current!==firm||!firms.some(f=>f.id===firmId)){
+      const selected=firms.find(f=>f.name===firm)||firms[0];
+      if(selected){setFirmId(selected.id);setDocumentId('');lastHeaderFirm.current=firm;}
+    }
+  },[firm,workspace.records,editor?.id]);
   const view=useRef({firmId,kind});view.current={firmId,kind};
   const context=async()=>{if(!firmId)return;const c=await studioRequest<{policy:FinancialPolicy;assets:Asset[]}>(`authoring-context?${new URLSearchParams({firmId,documentKind:kind})}`,undefined,'GET');if(view.current.firmId===firmId&&view.current.kind===kind){setAssets(c.assets);setPolicy(c.policy);}};
   const load=async()=>{if(!firmId||!workspace.capabilities.superAdmin)return;setLoading(true);setError('');try{const [list,a]=await Promise.all([studioRequest<{templates:TemplateMetadata[];total:number}>(`templates?${new URLSearchParams({firmId,documentKind:kind,page:String(page),pageSize:'25'})}`,undefined,'GET'),studioRequest<{assignments:Assignment[]}>(`assignments?firmId=${firmId}`,undefined,'GET')]);const details=await Promise.all(list.templates.map(t=>studioRequest<TemplateDetail>(`templates/${t.id}`,undefined,'GET')));if(view.current.firmId!==firmId||view.current.kind!==kind)return;setTotal(list.total);setAssignments(a.assignments);setTemplates(details);await context();}catch(e){setError((e as Error).message);}finally{setLoading(false);}};

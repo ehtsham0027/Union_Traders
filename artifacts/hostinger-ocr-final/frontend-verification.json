@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-27T11:11:50.578Z",
+  "root_status": 200,
+  "html_exact_release": true,
+  "main_asset": "/assets/index-D1J6FUQF.js",
+  "js_exact_release": true,
+  "bundled_frontend_105_seconds": true
+}

@@ -26,7 +26,7 @@ export async function captureExplicitBaseline(db:Knex,actor:Actor,id:string,expe
     await verifySavedFinancials(trx,id,record.kind,data);
     const context=await currentPrintContext(trx,actor,data.firmId,record.kind,data,undefined,false),snapshotId=randomUUID();context.mode='saved';
     context.provenance={...context.provenance,documentId:id,transactionId:record.kind==='quotations'?null:data.transactionId,recordSnapshotId:expectedRecordSnapshotId||null,printSnapshotId:snapshotId,originalPrintSnapshotId:null,printRevision:1,historicalAppearanceUnknown:true,captureKind:'legacy-baseline',reason};
-    const result=await persistPrintContext(trx,actor,context);await audit(trx,actor,'studio.explicit_baseline_captured',id,{firmId:data.firmId,reason,snapshotId});return result;
+    const result=await persistPrintContext(trx,actor,context);await audit(trx,actor,'studio.explicit_baseline_captured',id,{module:'document-studio',firmId:data.firmId,reason,snapshotId,before:{head:null},after:{head:await trx('uts_document_print_heads').where({document_id:id}).first(),snapshotId}});return result;
   });
 }
 export async function reapplicationContext(trx:Knex.Transaction,actor:Actor,id:string,versionId:string,expectedRevision:number,reason:string){
@@ -56,6 +56,7 @@ export async function applyExplicitReapplication(db:Knex,actor:Actor,id:string,v
   const verified=await previewReapplication(db,actor,id,versionId,expectedRevision,reason);if(verified.confirmationHash!==confirmationHash)throw new WorkflowError('Preview inputs changed. Preview and confirm again.',409);
   return db.transaction(async trx=>{
     const current=await reapplicationContext(trx,actor,id,versionId,expectedRevision,reason);if(current.confirmationHash!==confirmationHash)throw new WorkflowError('Preview inputs changed. Preview again.',409);
-    const result=await persistPrintContext(trx,actor,current.context);await audit(trx,actor,'studio.template_reapplied',id,{firmId:current.context.provenance.firmId,reason,versionId});return result;
+    const beforeHead=await trx('uts_document_print_heads').where({document_id:id}).first();
+    const result=await persistPrintContext(trx,actor,current.context);await audit(trx,actor,'studio.template_reapplied',id,{module:'document-studio',firmId:current.context.provenance.firmId,reason,versionId,before:{head:beforeHead},after:{head:await trx('uts_document_print_heads').where({document_id:id}).first(),snapshotId:current.context.provenance.printSnapshotId}});return result;
   });
 }

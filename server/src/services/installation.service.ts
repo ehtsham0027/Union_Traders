@@ -21,7 +21,7 @@ export async function migrateInstalledApplication(): Promise<void> {
   // Phase 5A authorization excludes migration of an active installation. Keep
   // pre-existing startup behavior for older migrations; apply v2 only by an
   // independently authorized explicit migration command, never by app startup.
-  for(const migration of pending as {name:string}[])if(!['202612130004_document_studio_v2.cjs','202612140005_document_studio_v3.cjs'].includes(migration.name))await database.migrate.up({...options,name:migration.name});
+  for(const migration of pending as {name:string}[])if(!['202612130004_document_studio_v2.cjs','202612140005_document_studio_v3.cjs','202612260001_payment_settlements.cjs','202612260002_receipt_revision.cjs','202612260003_deduction_order.cjs'].includes(migration.name))await database.migrate.up({...options,name:migration.name});
 }
 
 export async function testDatabaseConnection(credentials: DatabaseCredentials): Promise<void> {

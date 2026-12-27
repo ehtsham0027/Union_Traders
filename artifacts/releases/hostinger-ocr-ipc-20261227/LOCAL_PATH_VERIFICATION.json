@@ -1,0 +1,54 @@
+[
+  {
+    "label": "rollback",
+    "javascript_files": 113,
+    "relative_import_and_worker_paths_checked": 330,
+    "undeclared_runtime_dependencies": 0,
+    "bare_runtime_dependencies": [
+      "@cantoo/pdf-lib",
+      "bidi-js",
+      "cors",
+      "decimal.js",
+      "dotenv",
+      "exceljs",
+      "express",
+      "express-rate-limit",
+      "fontkit",
+      "helmet",
+      "jpeg-js",
+      "jszip",
+      "knex",
+      "mysql2",
+      "nodemailer",
+      "pdfkit",
+      "pngjs",
+      "zod"
+    ]
+  },
+  {
+    "label": "release",
+    "javascript_files": 115,
+    "relative_import_and_worker_paths_checked": 334,
+    "undeclared_runtime_dependencies": 0,
+    "bare_runtime_dependencies": [
+      "@cantoo/pdf-lib",
+      "bidi-js",
+      "cors",
+      "decimal.js",
+      "dotenv",
+      "exceljs",
+      "express",
+      "express-rate-limit",
+      "fontkit",
+      "helmet",
+      "jpeg-js",
+      "jszip",
+      "knex",
+      "mysql2",
+      "nodemailer",
+      "pdfkit",
+      "pngjs",
+      "zod"
+    ]
+  }
+]

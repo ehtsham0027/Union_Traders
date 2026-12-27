@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-27T10:58:03.721Z",
+  "managed_environment_keys": [
+    "DATABASE_URL"
+  ],
+  "keys_unchanged": true,
+  "selector_key_present": false,
+  "opencv_key_present": false,
+  "environment_replacement_performed": false
+}

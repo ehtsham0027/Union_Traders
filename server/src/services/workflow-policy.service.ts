@@ -57,6 +57,13 @@ export async function resolveFirm(db: Knex | Knex.Transaction, details: Data) {
   if (!firm) throw new WorkflowError("Select an existing firm from the directory.");
   return firm;
 }
+export function auditSafe(value: any): any {
+  if (value == null) return value;
+  if (value instanceof Date) return value.toISOString();
+  if (Array.isArray(value)) return value.map(auditSafe);
+  if (typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key,item])=>[key, /password|token|secret|credential|smtp|cookie|encryption|logoDataUrl/i.test(key) ? '[REDACTED]' : auditSafe(item)]));
+  return value;
+}
 export async function audit(db: Knex | Knex.Transaction, actor: Actor | null, action: string, reference: string, metadata: Data = {}) {
-  await db("uts_audit_events").insert({ event_type: action, actor_type: actor ? "user" : "system", actor_reference: actor ? String(actor.id) : null, summary: `${action}: ${reference}`, metadata: JSON.stringify(metadata) });
+  await db("uts_audit_events").insert({ event_type: action, actor_type: actor ? "user" : "system", actor_reference: actor ? String(actor.id) : null, summary: `${action}: ${reference}`, metadata: JSON.stringify(auditSafe(metadata)), module: metadata.module || action.split('.')[0], entity: metadata.entity || action.split('.')[0], entity_id: reference.slice(0,120), action, before_values: metadata.before == null ? null : JSON.stringify(auditSafe(metadata.before)), after_values: metadata.after == null ? null : JSON.stringify(auditSafe(metadata.after)) });
 }

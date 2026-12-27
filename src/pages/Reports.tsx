@@ -5,7 +5,13 @@ import {DataTable,StatusPill} from '../components/DataTable';
 import {SearchableSelect} from '../components/SearchableSelect';
 import {DocumentPreview,type RelatedDocument} from '../components/DocumentPreview';
 import {TransactionDetails} from '../components/TransactionDetails';
+import {FinancialReports} from '../components/FinancialReports';
 export function Reports({firm,onToast}:{firm:string;onToast:(m:string)=>void}){
+ const {canModule}=useWorkspace(true);
+ const [financial,setFinancial]=useState(new URLSearchParams(location.hash.split('?')[1]||'').get('view')==='financial');
+ return <div className="page-stack"><div className="table-toolbar"><button className={`btn ${!financial?'btn-primary':'btn-outline'}`} onClick={()=>setFinancial(false)}>Commercial reports</button>{canModule('customer-finance')&&<button className={`btn ${financial?'btn-primary':'btn-outline'}`} onClick={()=>setFinancial(true)}>Financial reports</button>}</div>{financial&&canModule('customer-finance')?<FinancialReports onToast={onToast}/>:<CommercialReports firm={firm} onToast={onToast}/>}</div>;
+}
+function CommercialReports({firm,onToast}:{firm:string;onToast:(m:string)=>void}){
   const {active,error,formatTotals,formatAmount,metrics}=useWorkspace('summary');
   const types:Record<string,string>={bills:'Transactions',invoices:'Invoices','delivery-challans':'Delivery Challans',quotations:'Quotations','purchase-orders':'Purchase Orders'};
   const [kind,setKind]=useSavedState('report:kind','bills'),[q,setQ]=useSavedState('report:q',''),[from,setFrom]=useSavedState('report:from',''),[to,setTo]=useSavedState('report:to','');

@@ -1,4 +1,5 @@
 import type { Knex } from 'knex';
+import {permitModule,recordModule,permitDeleted} from './module-permissions.service.js';
 import { WorkflowError,permit,type Actor,type Data } from './workflow-policy.service.js';
 import { loadPrintContext,currentPrintContext,applyDocumentValues,lockPrintFirm } from './print-context.service.js';
 import { materializeArtifact } from './pdf-artifact.service.js';
@@ -8,6 +9,7 @@ import type { PrintKind,PrintContext,PrintHistoryResponse,PrintRevisionMetadata 
 export async function authorizedDocument(db:Knex,actor:Actor,id:string,action='read'){
   const fresh=await db('uts_users').where({id:actor.id,active:true}).first();if(!fresh)throw new WorkflowError('Please sign in again.',401);
   const row=await db('uts_business_records').where({id}).first();if(!row||!['bills','invoices','delivery-challans','quotations'].includes(row.kind))throw new WorkflowError('Document not found.',404);
+  await permitModule(db,fresh,recordModule(row.kind));await permitDeleted(db,fresh,row);
   const data=JSON.parse(row.data);await permit(db,fresh,data.firmId,action);return {row,data};
 }
 export async function selectPrintSnapshot(db:Knex,id:string,selection='latest',snapshotId?:string){
@@ -27,6 +29,7 @@ export async function savedDocumentPdf(db:Knex,actor:Actor,id:string,action='pri
   const result=await renderPrintContext(db,context,images);return {state:'ready' as const,bytes:result.bytes,preservation:'compatibility-appearance-unknown' as const,snapshotId:null};
 }
 export async function previewDocumentPdf(db:Knex,actor:Actor,firmId:string,kind:PrintKind,data:Data,documentId?:string){
+  await permitModule(db,actor,kind==='quotations'?'quotations':'transactions');
   const images:Record<string,Uint8Array>={};let inherited:PrintContext|undefined;
   if(documentId){
     const source=await authorizedDocument(db,actor,documentId,'print');if(source.data.firmId!==firmId)throw new WorkflowError('The saved document belongs to a different firm.',403);

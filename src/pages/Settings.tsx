@@ -7,7 +7,7 @@ type PrintTemplate = { showPrice: boolean; showTax: boolean; showTotals: boolean
 type Preferences = { defaultTaxRate:number; accentColor?: string; fontFamily?: string; currency: string; decimalPlaces: number; timezone: string; templates: Record<string, PrintTemplate>; numbering: Sequence[] };
 const labels: Record<string, string> = { bills: "Bill", invoices: "Invoice", "delivery-challans": "Delivery Challan", quotations: "Quotation" };
 export function Settings({ onToast }: { onToast: (message: string) => void }) {
-  const { active, firms } = useWorkspace();
+  const { active, firms,canModule,capabilities } = useWorkspace();
   const [firm, setFirm] = useState("");
   const [tab, setTab] = useState("Numbering");
   const [settings, setSettings] = useState<Preferences | null>(null);
@@ -20,8 +20,8 @@ export function Settings({ onToast }: { onToast: (message: string) => void }) {
   useEffect(() => { const warn = (e: BeforeUnloadEvent) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } }; window.addEventListener("beforeunload", warn); return () => window.removeEventListener("beforeunload", warn); }, [dirty]);
   const change = (next: Preferences) => { setSettings(next); setDirty(true); };
   const save = async () => { if (!settings || !firmId) return; setBusy(true); setError(""); try { await businessRequest(`settings/${firmId}`, settings, "PUT"); setDirty(false); onToast("Settings saved."); } catch (error) { setError(error instanceof Error ? error.message : "Save failed."); } finally { setBusy(false); } };
-  return <div className="page-stack"><div className="page-title-row"><div><p>Configure numbering, print templates, preferences and firm access.</p></div>{tab !== "Users & roles" && tab !== "Firms" && <button className="btn btn-primary" disabled={!settings || busy || !dirty} onClick={save}>{busy ? "Saving..." : "Save changes"}</button>}</div>
-    <div className="settings-layout"><div className="panel settings-nav">{["Numbering", "Document templates", "General", "Firms", "Users & roles"].map(name => <button key={name} className={tab === name ? "active" : ""} onClick={() => setTab(name)}>{name}</button>)}</div><div className="panel settings-content">
+  return <div className="page-stack"><div className="page-title-row"><div><p>Configure numbering, print templates, preferences and firm access.</p></div>{tab !== "Users & roles" && tab !== "Firms" && <button className="btn btn-primary" disabled={!settings || busy || !dirty||!canModule("settings","edit")||!capabilities.superAdmin} onClick={save}>{busy ? "Saving..." : "Save changes"}</button>}</div>
+    <div className="settings-layout"><div className="panel settings-nav">{["Numbering", "Document templates", "General", "Firms", ...(capabilities.superAdmin&&canModule("users")?["Users & roles"]:[])].map(name => <button key={name} className={tab === name ? "active" : ""} onClick={() => setTab(name)}>{name}</button>)}</div><div className="panel settings-content">
     {error && <div className="form-error" role="alert">{error}</div>}
     {tab === "Users & roles" ? <UserManagement onToast={onToast}/> : tab === "Firms" ? <><h2>Firm profiles</h2><p>Manage business identities and contact details in the firm directory.</p><a className="btn btn-outline" href="#/firms">Open Firms</a></> : <>
     <SearchableSelect label="Configure firm" value={firm} options={firms} onChange={value => { if (!dirty || window.confirm("Discard unsaved settings?")) setFirm(value); }}/>

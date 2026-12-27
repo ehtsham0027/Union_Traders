@@ -1,0 +1,62 @@
+{
+  "root": "/home/u963318110/uts-ocr-ipc-linux-8qmeo83r",
+  "mode": "0o700",
+  "own_test_pid_states": {
+    "3582585": "absent",
+    "3583852": "absent",
+    "3584318": "absent",
+    "3584320": "absent",
+    "3584564": "absent",
+    "3584626": "absent",
+    "3584628": "absent",
+    "3584707": "absent",
+    "3584761": "absent",
+    "3584764": "absent",
+    "3584867": "absent",
+    "3584886": "absent",
+    "3585046": "absent",
+    "3585049": "absent",
+    "3598518": "absent",
+    "3598576": "absent",
+    "3598612": "absent",
+    "3598615": "absent",
+    "3598902": "absent",
+    "3598958": "absent",
+    "3598960": "absent",
+    "3599011": "absent",
+    "3599037": "absent",
+    "3599038": "absent",
+    "3599119": "absent",
+    "3599132": "absent",
+    "3599170": "absent",
+    "3599173": "absent"
+  },
+  "scratch": {
+    "scratch": [],
+    "tmp": []
+  },
+  "staged_source_sha256": {
+    "purchase_postprocess.py": "292ba39b2f35db30de27d6ffbf62dc3a0cef3a980124f8766e0f67bcd654a4af",
+    "test_stdio_worker.py": "c397109f387393c099f3823b5a32d4a5e04b3163b34beb02614de12e78f492d4",
+    "stdio_worker.py": "486417d8c4afe74e2417489c8066b9627549fe9c10798fa3f1242ecfd97a2d4a",
+    "guard.py": "b00dded13cfe0c9f9538e370f468eccfc15a8dd20020289835ee7a5fc4f0ae99",
+    "tesseract-observer.py": "96a5376603132d874b83f342ac9bf4a5ca2dd4ea7fffb34104327567a98e9243",
+    "buildtrack_ocr.py": "d1202257f65affc397155e1b764a814dbb41c0c0e59d6836bf934e4884d9774e",
+    "sitecustomize.py": "89b23e83a0ac16bb16e5d3dbe60a77db7852e12c5dc94883bcac8859ada477aa",
+    "linux-harness.mjs": "4b88a163cac8bfe29c55f55689a5acf9b846ea9e6df32eb13bb015fe9c3e1f2f",
+    "direct-diagnostic.py": "05b195fee307e35df26bde76a404877120c588ba9a0832361fc92ddf4dafbbfd",
+    "generate.py": "3441dd60f72ab47cfb4dfdb1fabf513ea8f54d61a0f947b6d50590e5310c724b",
+    "native_financial_docs.py": "e0009f65d62d406b906e4097260c12947c780256ed6dbd317ba5538ebb1ad705",
+    "server/tests/ocr-ipc.test.mjs": "68c47b4e94a9f310ecbaf6d2a9c609bfa8bbc10584e9fe8a60e6d842cea0c58b",
+    "server/tests/fixtures/ocr-ipc-worker.mjs": "71b5f670e98dec9c1f65f21131365e399c86d3b12631b2edbf1e14f32081a497",
+    "server/dist/services/ocr-ipc.service.js": "42acd7e3eb2473b23629215ad30b1caba148edf89384fa959a2eae5446a62e06",
+    "server/dist/services/ocr-ipc-protocol.js": "a4e81d613b4ac50a7cb1f92c0cf5a55e12b04803cffea40d76e75d0ba8c4bd97"
+  },
+  "deployed_source_sha256": {
+    "server/hostinger.cjs": "87448fb460b6216cfdd255c3e8b6a5d327dd9648c6787266ced2bf0ed99d678b",
+    "BuildTrack_OCR_V2_4_FINAL/buildtrack_ocr.py": "d1202257f65affc397155e1b764a814dbb41c0c0e59d6836bf934e4884d9774e",
+    "BuildTrack_OCR_V2_4_FINAL/api.py": "ddd3fa887a95133ab66bc55e6b43380694457e4c6cc21f6e98d3e5c6399ea472",
+    "BuildTrack_OCR_V2_4_FINAL/managed.py": "8f0029c7f307402537be6e0c0e857da55af321568281ed32767f87b2d4bf9434"
+  },
+  "deployed_stdio_worker_present": false
+}

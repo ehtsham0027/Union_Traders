@@ -1,0 +1,17 @@
+[
+    {
+        "path":  "dist/index.html",
+        "status":  "PASS",
+        "sha256":  "6282561710db2015b7b7be6fc6a1e2208ec007b251071408ae0b714247a69e74"
+    },
+    {
+        "path":  "dist/assets/index-B0tL_YXQ.css",
+        "status":  "PASS",
+        "sha256":  "5323485842d438752f025ea90a7ee702268d716cd52a80d526b713995d57b36c"
+    },
+    {
+        "path":  "dist/assets/index-DbWtDB17.js",
+        "status":  "PASS",
+        "sha256":  "4b7a04c4a02a4ec2c2ccf277fda1400c5148d5ca5a1eecef277b32d0cfbc81fe"
+    }
+]

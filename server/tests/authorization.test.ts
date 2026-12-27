@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { randomBytes, createHash } from 'node:crypto';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -52,7 +52,7 @@ test('authorization boundaries across roles, firms, documents and revoked sessio
     assert.ok(firmA?.id && firmB?.id);
     await business('records/customers', adminCookie, 'POST', { name: 'Shared buyer' });
     await business('records/products', adminCookie, 'POST', { name: 'Shared product', prices: { [firmA.id]: 100, [firmB.id]: 500 } });
-    const payload = (firm: any) => ({ customer: 'Shared buyer', firm: firm.name, firmId: firm.id, date: '2026-12-13', items: [{ description: 'Shared product', quantity: '1', price: '100.00', tax: '0.00' }] });
+    const payload = (firm: any) => ({ clientRequestId:randomUUID(), customer: 'Shared buyer', firm: firm.name, firmId: firm.id, date: '2026-12-13', items: [{ description: 'Shared product', quantity: '1', price: '100.00', tax: '0.00' }] });
     const billA = (await business('records/bills', adminCookie, 'POST', payload(firmA))).body.record;
     const billB = (await business('records/bills', adminCookie, 'POST', payload(firmB))).body.record;
     assert.ok(billA?.id && billB?.id);
@@ -73,7 +73,11 @@ test('authorization boundaries across roles, firms, documents and revoked sessio
         body: `%PDF-1.7 authorization fixture ${firmId}`,
       });
       assert.equal(response.status, 200);
-      return response.json();
+      const source=await response.json();
+      const owner=firmId===firmA.id?firmA:firmB;
+      const saved=await business('records/quotations',adminCookie,'POST',{...payload(owner),sourceExtractionId:source.id,po:`AUTH-${firmId}`});
+      assert.equal(saved.status,201,JSON.stringify(saved.body));
+      return source;
     };
     const sourceA = await upload(firmA.id), sourceB = await upload(firmB.id);
 
@@ -119,7 +123,7 @@ test('authorization boundaries across roles, firms, documents and revoked sessio
     await t.test('no readable firm means no shared directory data in workspace', async () => {
       assert.deepEqual((await business('workspace', unassigned.cookie)).body.records, []);
       assert.deepEqual((await business('records', unassigned.cookie)).body.records, []);
-      assert.deepEqual((await business('workspace?summary=true', unassigned.cookie)).body.metrics, []);
+      assert.equal((await business('workspace?summary=true', unassigned.cookie)).status,403);
     });
     await t.test('original PDFs and editor-generated PDFs honor print/export permissions', async () => {
       for (const path of [`purchase-orders/${sourceA.id}/file`, `purchase-orders/${sourceA.id}/file?inline=true`, `documents/pdf?ids=${billA.id}`, `documents/pdf?ids=${billA.id}&inline=true`, `export?kind=bills&firmId=${firmA.id}`]) {

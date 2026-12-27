@@ -1,5 +1,9 @@
 export type DocumentKind = "bills" | "invoices" | "delivery-challans" | "quotations" | "purchase-orders";
 export type PageKey =
+  | "database-backups"
+  | "customer-finance"
+  | "audit"
+  | "advances"
   | "transactions"
   | "dashboard"
   | "customers"

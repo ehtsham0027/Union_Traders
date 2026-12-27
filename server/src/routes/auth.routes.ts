@@ -190,13 +190,17 @@ router.patch("/profile", handle(async (req, res) => {
   const parsed = profileSchema.safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: "Enter a valid name and email address." }); return; }
   const db = await getDatabase();
-  try { await db("uts_users").where({ id: session.user.id }).update({ ...parsed.data, updated_at: db.fn.now() }); }
+  try { await db.transaction(async trx=>{
+    const before=await trx('uts_users').where({id:session.user.id}).forUpdate().first();
+    await trx('uts_users').where({id:session.user.id}).update({...parsed.data,updated_at:trx.fn.now()});
+    await trx('uts_password_resets').where({user_id:session.user.id}).delete();
+    await audit(trx,session.user,'auth.profile_updated',String(session.user.id),{module:'users',entity:'user',before:{name:before.name,email:before.email},after:parsed.data});
+  }); }
   catch (error) {
     if ((error as { code?: string }).code === "ER_DUP_ENTRY") { res.status(409).json({ error: "This email address is already in use." }); return; }
     throw error;
   }
-  await db("uts_password_resets").where({ user_id: session.user.id }).delete();
-  await audit(db, session.user, "auth.profile_updated", String(session.user.id));
+
   res.json({ profile: { id: session.user.id, ...parsed.data, role: session.user.role } });
 }));
 

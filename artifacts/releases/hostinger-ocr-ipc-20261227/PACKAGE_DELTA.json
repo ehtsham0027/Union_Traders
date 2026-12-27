@@ -1,0 +1,28 @@
+{
+  "changed": [
+    "server/dist/config/env.d.ts",
+    "server/dist/config/env.js",
+    "server/dist/config/env.js.map",
+    "server/dist/services/local-ocr.service.d.ts",
+    "server/dist/services/local-ocr.service.js",
+    "server/dist/services/local-ocr.service.js.map",
+    "server/dist/services/ocr.service.js",
+    "server/dist/services/ocr.service.js.map",
+    "server/src/config/env.ts",
+    "server/src/services/local-ocr.service.ts",
+    "server/src/services/ocr.service.ts"
+  ],
+  "added": [
+    "BuildTrack_OCR_V2_4_FINAL/stdio_worker.py",
+    "server/dist/services/ocr-ipc-protocol.d.ts",
+    "server/dist/services/ocr-ipc-protocol.js",
+    "server/dist/services/ocr-ipc-protocol.js.map",
+    "server/dist/services/ocr-ipc.service.d.ts",
+    "server/dist/services/ocr-ipc.service.js",
+    "server/dist/services/ocr-ipc.service.js.map",
+    "server/src/services/ocr-ipc-protocol.ts",
+    "server/src/services/ocr-ipc.service.ts"
+  ],
+  "deleted": [],
+  "unchanged": 494
+}

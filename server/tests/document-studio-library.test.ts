@@ -38,6 +38,8 @@ test('Studio L1/L2/L3 isolated persistence, permissions, concurrency and recover
     const legacy={record:{transactionId:priorData.transactionId}};
     // Also rehearse Phase 3 over a populated Phase 2 library, not just business rows.
     await initial.migrate.up({...migrationOptions,name:'202612130001_document_studio_library.cjs'});
+    // The current audit helper requires its additive columns even for this older Studio fixture.
+    await initial.migrate.up({...migrationOptions,name:'202612250001_customer_finance.cjs'});
     const {DocumentStudioLibrary:PriorLibrary}=await import('../src/services/document-studio-library.service.js');
     const priorLibrary=new PriorLibrary(initial),priorTemplate=await priorLibrary.create(actor,'synthetic-firm-a',syntheticLayout('quotations'));
     await priorLibrary.stageVersion(actor,priorTemplate.id,1,'Prior Phase 2 candidate');

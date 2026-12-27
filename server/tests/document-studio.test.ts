@@ -159,7 +159,7 @@ test('S3: JSON Schema generated directly from authoritative Zod, representative 
   const schema=studio.generateTemplateJsonSchema();assert.deepEqual(schema,z.toJSONSchema(studio.v1TemplateStructureSchema,{target:'draft-2020-12',cycles:'ref',reused:'ref'}));
   for(const kind of studio.kinds){const x=studio.syntheticLayout(kind);assert.equal(matchesSchema(schema,x),true);assert.equal(matchesSchema(schema,{...x,unknown:true}),false);assert.equal(matchesSchema(schema,{...x,schemaVersion:2}),false);}
   const docs=await readFile(new URL('../../docs/smart-document-studio/TEMPLATE-SCHEMA.md',import.meta.url),'utf8');
-  const example=JSON.parse(docs.match(/```json\r?\n([\s\S]*?)\r?\n```/)![1]);assert.equal(matchesSchema(schema,example),true);assert.equal(studio.validateTemplate(example).success,true);
+  const example=[...docs.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)].map(m=>JSON.parse(m[1])).find(x=>x.schemaVersion===1);assert.ok(example,'Documentation contains a complete V1 template example');assert.equal(matchesSchema(schema,example),true);assert.equal(studio.validateTemplate(example).success,true);
   assert.ok(studio.semanticRules.some(s=>s.includes('policy')),'Non-JSON-Schema semantics documented');
 });
 test('S3: frontend/backend contracts are the same exports and browser graph has no Node hashing',()=>{

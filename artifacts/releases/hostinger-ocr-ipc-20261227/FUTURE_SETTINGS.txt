@@ -1,0 +1,24 @@
+Documentation only. These settings have NOT been applied.
+
+Keep the current Express application, Node 22 runtime, npm, root archive layout,
+entry server/hostinger.cjs, no platform build script and no output directory.
+Preserve the existing external private production.env file and its permissions.
+
+Only after deployment authorization and all release gates:
+OCR_LOCAL_TRANSPORT=stdio
+OPENCV_FOR_THREADS_NUM=1
+
+Retain OCR_MODE=local, existing absolute OCR_PYTHON/TESSERACT_CMD paths,
+OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1 and OMP_THREAD_LIMIT=1.
+Do not copy this file over production.env or replace the managed environment set.
+Do not include private keys, credentials, database configuration or uploads in ZIPs.
+
+Rollback selector: remove OCR_LOCAL_TRANSPORT or set it to http, then use an
+authorized application restart. Keep the OpenCV one-thread cap unless an operator
+explicitly decides otherwise. HTTP rollback restores the previous limitation;
+it does not fix Hostinger loopback networking. Manual entry remains available.
+
+The rollback ZIP restores application CODE only. It excludes private data, keys,
+database records and installed Linux dependencies. Preserve those independently.
+Full deployment/acceptance/rollback procedures and remaining gates are documented
+in HOSTINGER_OCR_DEPLOYMENT_PACKAGE_REPORT.md in the project repository.

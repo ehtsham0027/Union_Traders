@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "backup": "D:\\new laptop\\Projects\\Node Js\\Union_Traders\\artifacts\\bill-redesign\\assignments-before-2026-12-25T15-50-49-871Z.json",
+  "templates": [
+    {
+      "firmId": "FIR-000002",
+      "templateId": "7ac87ab6-34c8-451d-87d7-567aa104184b",
+      "revision": 3,
+      "style": "four-star",
+      "versionId": "2408ba19-afc6-4b6c-8478-bafa615b7dbd"
+    },
+    {
+      "firmId": "FIR-000003",
+      "templateId": "8122fcb3-5755-447e-bdd2-c24d014deb07",
+      "revision": 1,
+      "style": "ak-associates",
+      "versionId": "86e2d82f-d8d3-4efd-ade6-2d6144924a14"
+    }
+  ]
+}

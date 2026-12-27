@@ -1,0 +1,36 @@
+import {expect,type Page} from '@playwright/test';
+export async function runFinanceAcceptance(page:Page){
+ await page.goto('http://127.0.0.1:5189/#/customers');
+ const row=page.locator('tbody tr').filter({hasText:'Test Buyer'});
+ await row.getByRole('button',{name:'Edit',exact:true}).click();
+ await expect(page.getByLabel('Opening balance (PKR)',{exact:true})).toBeVisible();
+ await page.getByLabel('Opening balance (PKR)',{exact:true}).fill('50000');
+ await page.getByLabel('Opening balance date',{exact:true}).fill('2019-01-01');
+ await page.getByRole('button',{name:'Save changes',exact:true}).click();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.goto('http://127.0.0.1:5189/#/advances');
+ await page.getByRole('button',{name:'Add advance',exact:true}).click();
+ await page.getByRole('dialog').getByLabel('Customer',{exact:true}).selectOption({label:'Test Buyer'});
+ await page.getByLabel('Date',{exact:true}).fill('2001-01-01');
+ await page.getByLabel('Amount (PKR)',{exact:true}).fill('20000');
+ await page.getByLabel('Remarks',{exact:true}).fill('Browser advance test');
+ await page.getByRole('button',{name:'Save advance',exact:true}).click();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.locator('tbody tr').filter({hasText:'Browser advance test'})).toBeVisible();
+ await page.goto('http://127.0.0.1:5189/#/customer-finance');
+ await page.getByRole('button',{name:'Customer',exact:true}).click();await page.getByRole('option').filter({hasText:'Test Buyer'}).click();
+ await expect(page.locator('.detail-list > div').filter({hasText:'Customer Account Balance'}).locator('strong')).toHaveText('70000.00');
+ await page.goto('http://127.0.0.1:5189/#/advances');
+ const entry=page.locator('tbody tr').filter({hasText:'Browser advance test'});
+ await entry.getByRole('button',{name:'Edit',exact:true}).click();await page.getByLabel('Amount (PKR)',{exact:true}).fill('15000');await page.getByRole('button',{name:'Save advance',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
+ page.once('dialog',d=>d.accept());await entry.getByRole('button',{name:'Move to recycle bin',exact:true}).click();await expect(entry).toHaveCount(0);
+ await page.goto('http://127.0.0.1:5189/#/customer-finance');await page.getByRole('button',{name:'Customer',exact:true}).click();await page.getByRole('option').filter({hasText:'Test Buyer'}).click();await expect(page.locator('.detail-list > div').filter({hasText:'Customer Account Balance'}).locator('strong')).toHaveText('50000.00');
+ await page.goto('http://127.0.0.1:5189/#/transactions?tab=transactions');
+ await expect(page.locator('#workspace-transactions')).not.toContainText(/Outstanding|Settlement|Account Balance|Advances/);
+ await expect(page.locator('#workspace-transactions th').filter({hasText:'Grand Total'})).toBeVisible();await expect(page.locator('#workspace-transactions th').filter({hasText:'Tax'})).toBeVisible();
+ await page.goto('http://127.0.0.1:5189/#/transactions?editor=transaction');await expect(page.locator('.editor-grand-total')).toBeVisible();await expect(page.locator('.document-editor')).not.toContainText(/Outstanding|Account Balance|Advances/);
+ await expect(page.getByRole('button',{name:'Save as Draft',exact:true})).toHaveCount(0);
+ await page.goto('http://127.0.0.1:5189/#/settings');await page.getByRole('button',{name:'Users & roles',exact:true}).click();await page.getByRole('button',{name:'Add user',exact:true}).click();await expect(page.getByRole('group',{name:'Customer Finance (all firms)',exact:true})).toBeVisible();await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+ await page.goto('http://127.0.0.1:5189/#/transactions');
+ console.log('PASS: Phase 1 browser opening, advance CRUD, global balances, module controls and transaction display boundaries.');
+}

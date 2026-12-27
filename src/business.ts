@@ -5,7 +5,7 @@ export type BillItem = { description: string; quantity: number; price: number; t
 export type BusinessRecord = Partial<DocumentRow & MasterRow> & { id: string; kind: string; firmId?: string; customerId?: string | null; firmIds?: string[]; prices?: Record<string, number>; logoDataUrl?: string; address?: string; taxNumber?: string; version?: number; transactionId?: string; sourceExtractionId?: string; poDate?: string | null; remarks?: string; deletedAt?: string; deleted?: boolean; firm?: string; items?: BillItem[]; subtotal?: number; taxTotal?: number; billId?: string; invoiceId?: string; deliveryChallanId?: string };
 
 export async function businessRequest(path: string, body?: unknown, method = "POST") {
-  const response = await fetch(`/api/v1/business/${path}`, { method, credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
+  const response = await fetch(`/api/v1/business/${path}`, { method, credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}), ...(method === "POST" && /^purchase-orders\/[^/]+\/retry$/.test(path) ? { signal: AbortSignal.timeout(105000) } : {}) });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {const error=new Error((typeof result.error === "string" ? result.error : result.error?.message) || "The request could not be completed.");Object.assign(error,{fields:result.fields||result.error?.fields||{}});throw error;}
   if (method !== "GET" && !["editor/calculate","editor/preview"].includes(path)) window.dispatchEvent(new Event("business-records-changed"));
@@ -14,7 +14,7 @@ export async function businessRequest(path: string, body?: unknown, method = "PO
 
 export function useWorkspace(contextOnly: boolean | "summary" = false) {
   const [metrics, setMetrics] = useState<{ kind: string; firmId: string; count: number; amount: string }[]>([]);
-  const [capabilities, setCapabilities] = useState<{ superAdmin: boolean; firms: Record<string, string[]> }>({ superAdmin: false, firms: {} });
+  const [capabilities, setCapabilities] = useState<{ superAdmin: boolean; firms: Record<string, string[]>; modules?: Record<string,string[]> }>({ superAdmin: false, firms: {} });
   const [preferences, setPreferences] = useState<Record<string, { currency: string; decimalPlaces: number; timezone: string }>>({});
   const [records, setRecords] = useState<BusinessRecord[]>([]);
   const [error, setError] = useState("");
@@ -40,8 +40,9 @@ export function useWorkspace(contextOnly: boolean | "summary" = false) {
     return Array.from(grouped, ([currency, total]) => `${currency} ${total.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`).join(" / ") || formatAmount(0, "");
   };
   const dateFor = (firmName: string) => new Intl.DateTimeFormat("en-CA", { timeZone: preferenceFor(firmName)?.timezone || "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const canModule=(module:string,action='view')=>capabilities.superAdmin||!!(capabilities.modules?.[module]?.includes('view')&&capabilities.modules?.[module]?.includes(action));
   const can = (action: string, firmId?: string) => capabilities.superAdmin || !!(firmId && capabilities.firms[firmId]?.includes("read") && capabilities.firms[firmId]?.includes(action));
-  return { records, active, metrics, preferences, capabilities, can, formatAmount, formatTotals, dateFor, error, loading, refresh, firms: active.filter(row => row.kind === "firms").map(row => row.name!), customers: active.filter(row => row.kind === "customers").map(row => row.name!), products: active.filter(row => row.kind === "products") };
+  return { records, active, metrics, preferences, capabilities, can, canModule, formatAmount, formatTotals, dateFor, error, loading, refresh, firms: active.filter(row => row.kind === "firms").map(row => row.name!), customers: active.filter(row => row.kind === "customers").map(row => row.name!), products: active.filter(row => row.kind === "products") };
 }
 
 export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -56,7 +57,7 @@ export function exportCsv(name: string, rows: Record<string, unknown>[], fields:
 export const documentPdfUrl = (ids: string[], inline = true) => `/api/v1/business/documents/pdf?${new URLSearchParams({ ids: ids.join(','), inline: String(inline) })}`;
 export async function uploadPurchaseOrder(file:File,firmId:string){
   if(!file.name.toLowerCase().endsWith('.pdf')||!file.size||file.size>25*1024*1024)throw new Error('Choose a non-empty PDF no larger than 25 MB.');
-  const response=await fetch('/api/v1/business/purchase-orders/extract',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/pdf','X-File-Name':encodeURIComponent(file.name),'X-Firm-Id':firmId},body:file,signal:AbortSignal.timeout(195000)});
+  const response=await fetch('/api/v1/business/purchase-orders/extract',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/pdf','X-File-Name':encodeURIComponent(file.name),'X-Firm-Id':firmId},body:file,signal:AbortSignal.timeout(105000)});
   const result=await response.json().catch(()=>({}));window.dispatchEvent(new Event('business-records-changed'));
   if(!response.ok)throw new Error(result.error?.message||'Extraction failed. Retry from Purchase Orders.');return result;
 }

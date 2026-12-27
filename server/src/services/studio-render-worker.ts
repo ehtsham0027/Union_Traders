@@ -7,6 +7,7 @@ import { renderStudioFlow,RENDER_LIMITS,supported } from './studio-flow-renderer
 import { renderPdf } from './pdf.service.js';
 import {decodeAsset} from './document-studio-storage.service.js';
 import {WorkflowError} from './workflow-policy.service.js';
+import {renderFinancialReport} from './financial-report-pdf.service.js';
 
 try {
   if(workerData.type==='background-inspect'){const metadata=await inspectBackground(Buffer.from(workerData.bytes),workerData.mediaType);parentPort!.postMessage({success:true,bytes:Buffer.from('background'),pages:0,metadata});}else if(workerData.type==='font-inspect'){const metadata=inspectFont(Buffer.from(workerData.bytes));parentPort!.postMessage({success:true,bytes:Buffer.from('font'),pages:0,metadata});}else{
@@ -28,6 +29,7 @@ try {
     for(const document of workerData.documents)if(document.firm.logoDataUrl){const [prefix,data]=document.firm.logoDataUrl.split(',');decodeAsset(Buffer.from(data,'base64'),prefix.includes('png')?'image/png':'image/jpeg');}
     result={bytes:await renderPdf(workerData.documents,workerData.correctedGeometry===true)};
   }
+  else if(workerData.type==='financial-report')result={bytes:await renderFinancialReport(workerData.report)};
   else if(workerData.type==='compose'){
     const combined=await PDFDocument.create();
     for(const data of workerData.members){const source=await PDFDocument.load(data,{throwOnInvalidObject:true});if(source.isEncrypted)throw new Error('Encrypted member.');for(const page of await combined.copyPages(source,source.getPageIndices())){combined.addPage(page);if(combined.getPageCount()>RENDER_LIMITS.pages)throw new Error('Page limit.');}}

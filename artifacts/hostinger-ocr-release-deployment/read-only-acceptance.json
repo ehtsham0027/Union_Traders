@@ -1,0 +1,85 @@
+{
+  "status": "PARTIAL_BROWSER_NOT_PASSED",
+  "utc": "2026-12-27T10:56:42.434Z",
+  "base": "https://firms.mzpospro.com",
+  "checks": [
+    {
+      "check": "health",
+      "status": 200,
+      "installed": true
+    },
+    {
+      "check": "installed state",
+      "status": 200,
+      "installed": true
+    },
+    {
+      "check": "existing administrator setup complete",
+      "status": 200,
+      "setup_required": false
+    },
+    {
+      "check": "unauthenticated access denied",
+      "path": "/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "check": "unauthenticated access denied",
+      "path": "/api/v1/business/records?kind=bills",
+      "status": 401
+    },
+    {
+      "check": "unauthenticated access denied",
+      "path": "/api/v1/business/documents/pdf?ids=read-only-check",
+      "status": 401
+    },
+    {
+      "check": "unauthenticated access denied",
+      "path": "/api/v1/business/reports/financial?type=summary",
+      "status": 401
+    },
+    {
+      "check": "frontend HTML exact release bytes",
+      "status": 200
+    },
+    {
+      "check": "static/PDF asset hash",
+      "path": "/assets/index-uwGvHjhl.js",
+      "status": 200,
+      "exact_release_bytes": true
+    },
+    {
+      "check": "static/PDF asset hash",
+      "path": "/assets/index-DSly7H4u.css",
+      "status": 200,
+      "exact_release_bytes": true
+    },
+    {
+      "check": "static/PDF asset hash",
+      "path": "/assets/pdf.worker.min-CIqJB0yW.mjs",
+      "status": 200,
+      "exact_release_bytes": true
+    },
+    {
+      "check": "static/PDF asset hash",
+      "path": "/pdfjs-standard/FoxitFixed.pfb",
+      "status": 200,
+      "exact_release_bytes": true
+    },
+    {
+      "check": "static/PDF asset hash",
+      "path": "/favicon.svg",
+      "status": 200,
+      "exact_release_bytes": true
+    },
+    {
+      "check": "real Chrome browser acceptance",
+      "status": "NOT_PASSED",
+      "reason": "Browser navigation HTTP 403"
+    }
+  ],
+  "business_mutations": 0,
+  "ocr_requests": 0,
+  "login_submission": false,
+  "user_reported_authenticated_acceptance": "Login and listed screens work (user confirmation in conversation)"
+}

@@ -1,0 +1,23 @@
+{
+  "package": "artifacts/releases/hostinger-login-20261227/Union_Traders_Login_Viewport_Fix_2026-12-27.zip",
+  "sha256": "040a28539e98b9ce2361c86d7c473eec7d8e65bbca58cfe62722210022a1fad5",
+  "bytes": 3625416,
+  "files": 514,
+  "changed": [
+    "src/pages/LoginRedesign.css",
+    "dist/index.html"
+  ],
+  "added": [
+    "dist/assets/DocumentStudio-DSE87l51.js",
+    "dist/assets/index-B0tL_YXQ.css",
+    "dist/assets/index-DbWtDB17.js"
+  ],
+  "removed": [
+    "dist/assets/DocumentStudio-CktGqrJi.js",
+    "dist/assets/index-D1J6FUQF.js",
+    "dist/assets/index-DSly7H4u.css"
+  ],
+  "rollback_package": "artifacts/releases/hostinger-ocr-timeout-20261227/Union_Traders_OCR_90s_release_2026-12-27.zip",
+  "rollback_sha256": "2390d3622ce1bcf858311fddc7f69dca4b8f99f04f17f1777c7deab060de4138",
+  "backend_unchanged": true
+}

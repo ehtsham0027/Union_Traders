@@ -5,6 +5,8 @@ import { resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { env } from "../config/env.js";
+import { OcrIpcWorker } from './ocr-ipc.service.js';
+import { OcrIpcError } from './ocr-ipc-protocol.js';
 
 const engineDirectory = fileURLToPath(new URL("../../../BuildTrack_OCR_V2_4_FINAL/", import.meta.url));
 let worker: ChildProcess | undefined;
@@ -12,13 +14,18 @@ let restart: ReturnType<typeof setTimeout> | undefined;
 let ready = false;
 let stopping = false;
 let shutdown: Promise<void> | undefined;
+let ipc: OcrIpcWorker | undefined;
 
 export function ocrAvailable(): boolean {
-  return env.OCR_MODE === "external" ? !!env.OCR_API_TOKEN : ready;
+  return env.OCR_MODE === "external" ? !!env.OCR_API_TOKEN : env.OCR_LOCAL_TRANSPORT === 'stdio' ? !!ipc?.available : ready;
+}
+
+export function extractLocalOcr(pdf: Buffer, fileName: string): Promise<Record<string, unknown>> {
+  return ipc ? ipc.extract(pdf, fileName) : Promise.reject(new OcrIpcError(503));
 }
 
 export function startLocalOcr(): void {
-  if (env.OCR_MODE !== "local" || worker || restart || stopping) return;
+  if (env.OCR_MODE !== "local" || worker || ipc || restart || stopping) return;
   ready = false;
   // Ignore any legacy external URL/token when local mode is selected.
   env.OCR_API_TOKEN = randomBytes(32).toString("hex");
@@ -27,6 +34,11 @@ export function startLocalOcr(): void {
   const python = env.OCR_PYTHON || (existsSync(bundledPython) ? bundledPython : process.platform === "win32" ? "python" : "python3");
   const windowsTesseract = resolve(process.env.ProgramFiles || "C:/Program Files", "Tesseract-OCR/tesseract.exe");
   const tesseract = env.TESSERACT_CMD || (process.platform === "win32" && existsSync(windowsTesseract) ? windowsTesseract : "tesseract");
+  if (env.OCR_LOCAL_TRANSPORT === 'stdio') {
+    ipc = new OcrIpcWorker({ executable: python, args: ['-u', 'stdio_worker.py'], cwd: engineDirectory,
+      environment: { ...process.env, TESSERACT_CMD: tesseract }, log: message => console.log(message) });
+    ipc.start(); return;
+  }
   const child = spawn(python, ["-u", "managed.py"], {
     cwd: engineDirectory, windowsHide: true,
     env: { ...process.env, OCR_API_TOKEN: env.OCR_API_TOKEN, TESSERACT_CMD: tesseract, PYTHONUNBUFFERED: "1" },
@@ -72,6 +84,7 @@ export function startLocalOcr(): void {
 export function stopLocalOcr(): Promise<void> {
   if (shutdown) return shutdown;
   stopping = true;
+  if (ipc) { shutdown = ipc.stop(); return shutdown; }
   ready = false;
   if (restart) { clearTimeout(restart); restart = undefined; }
   const child = worker;

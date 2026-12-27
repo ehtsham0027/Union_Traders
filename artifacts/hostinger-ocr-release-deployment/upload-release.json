@@ -1,0 +1,14 @@
+{
+  "status": "UPLOADED",
+  "utc": "2026-12-27T10:51:51.952Z",
+  "domain": "firms.mzpospro.com",
+  "account": "u963318110",
+  "label": "release",
+  "archive_path": "uts-ocr-ipc-release-1798368704001-654d8de4a89ed3a7.zip",
+  "bytes": 3637539,
+  "sha256": "e6bf4216c428f1aee3a9ea50df549bc10692f720f1861df7418943e56f5a624f",
+  "tus_create_status": 201,
+  "tus_patch_status": 204,
+  "upload_offset": 3637539,
+  "upload_credentials_saved": false
+}

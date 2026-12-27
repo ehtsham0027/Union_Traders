@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-27T10:51:16.619Z",
+  "packages": [
+    {
+      "label": "release",
+      "path": "artifacts/releases/hostinger-ocr-ipc-20261227/Union_Traders_Hostinger_OCR_IPC_release_2026-12-27.zip",
+      "bytes": 3637539,
+      "files": 514,
+      "sha256": "e6bf4216c428f1aee3a9ea50df549bc10692f720f1861df7418943e56f5a624f",
+      "zip_crc": true,
+      "all_manifest_hashes_match": true
+    },
+    {
+      "label": "rollback",
+      "path": "artifacts/releases/hostinger-ocr-ipc-20261227/Union_Traders_Hostinger_OCR_IPC_rollback_2026-12-27.zip",
+      "bytes": 3618118,
+      "files": 505,
+      "sha256": "c0929f6ee37484866da0595e71a63fe69fe6b307fbc78c3100743c065cfa0a56",
+      "zip_crc": true,
+      "all_manifest_hashes_match": true
+    }
+  ]
+}

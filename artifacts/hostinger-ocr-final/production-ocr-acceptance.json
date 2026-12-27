@@ -1,0 +1,15 @@
+{
+    "http_status":  200,
+    "pass":  true,
+    "evidence_source":  "User executed the supplied one-shot test in an authorized signed-in production browser",
+    "temporary":  true,
+    "state":  "Review Required",
+    "exact_120_01":  true,
+    "elapsed_ms":  1518,
+    "error":  null,
+    "exact_3000_25":  true,
+    "auto_post_allowed":  false,
+    "recorded_utc":  "2026-12-27T11:13:17.4252503Z",
+    "test":  "Union Traders one-shot synthetic scanned OCR",
+    "manual_review_required":  true
+}

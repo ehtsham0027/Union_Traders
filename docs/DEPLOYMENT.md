@@ -126,6 +126,29 @@ If unsupported, select OCR_MODE=external and configure OCR_URL and OCR_API_TOKEN
 for a separately hosted engine. There is no automatic fallback that sends PDFs
 to an external service.
 
+For hosts with working Python children but unavailable loopback TCP, the optional
+`OCR_LOCAL_TRANSPORT=stdio` keeps extraction entirely inside private child pipes.
+The default remains `OCR_LOCAL_TRANSPORT=http`; external mode remains HTTP.
+Include `BuildTrack_OCR_V2_4_FINAL/stdio_worker.py` and the compiled Node IPC
+modules in the release, retaining the engine alongside `server/`. Existing
+`OCR_PYTHON` and `TESSERACT_CMD` settings apply. Do not configure internal
+`OCR_IPC_*` variables manually; Node creates the token, generation and private
+scratch directory for each worker.
+
+Before opting in, run the protocol, native HTTP/stdio, Python and generated-DB
+API tests documented in the engine README. Confirm Linux process-group cleanup
+or Windows Job Object assignment, the hosting process/thread/memory quota and
+upstream request-duration limits. The stdio transport removes sockets, not OCR
+resource costs. Readiness requires an authenticated protocol round trip; mandatory
+human review, firm permissions and source-retention rules remain unchanged.
+
+Only an authorized release should set `OCR_LOCAL_TRANSPORT=stdio` and restart the
+application. Check pending startup migrations first. Validate an authenticated
+image-only PDF upload in the managed runtime, restricted-user denial, timeout
+cleanup and a subsequent retry. Keep production passwords/tokens private. Roll
+back by selecting `http` and restarting through the normal authorized process;
+on hosts with broken loopback, manual entry remains the fallback.
+
 Run `npm run test:ocr` for private worker startup, token rejection, valid PDF
 extraction, invalid PDF handling, mandatory review and shutdown. Also test:
 authenticated `/api/v1/business/ocr/status`. - Valid PDF upload. -

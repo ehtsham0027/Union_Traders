@@ -1,0 +1,2576 @@
+{
+  "archive_sha256": "2390d3622ce1bcf858311fddc7f69dca4b8f99f04f17f1777c7deab060de4138",
+  "source_build": "01a2b721-6bfa-7a45-af9c-d833a6988fc2",
+  "files": [
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/api.py",
+      "bytes": 2612,
+      "sha256": "ddd3fa887a95133ab66bc55e6b43380694457e4c6cc21f6e98d3e5c6399ea472"
+    },
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/buildtrack_ocr.py",
+      "bytes": 63714,
+      "sha256": "d1202257f65affc397155e1b764a814dbb41c0c0e59d6836bf934e4884d9774e"
+    },
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/managed.py",
+      "bytes": 1716,
+      "sha256": "8f0029c7f307402537be6e0c0e857da55af321568281ed32767f87b2d4bf9434"
+    },
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/native_financial_docs.py",
+      "bytes": 20896,
+      "sha256": "e0009f65d62d406b906e4097260c12947c780256ed6dbd317ba5538ebb1ad705"
+    },
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/purchase_postprocess.py",
+      "bytes": 12465,
+      "sha256": "292ba39b2f35db30de27d6ffbf62dc3a0cef3a980124f8766e0f67bcd654a4af"
+    },
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/requirements.txt",
+      "bytes": 298,
+      "sha256": "67f93767505593348485f05568b0893651fa0ffc5217fbc2d536802cca742646"
+    },
+    {
+      "path": "BuildTrack_OCR_V2_4_FINAL/stdio_worker.py",
+      "bytes": 12217,
+      "sha256": "486417d8c4afe74e2417489c8066b9627549fe9c10798fa3f1242ecfd97a2d4a"
+    },
+    {
+      "path": "dist/assets/architectural-hero.jpg",
+      "bytes": 322833,
+      "sha256": "05f25f4fe46d89998fe1404ddc8542116d3bfd1390c376dd94927c59a4c68cfa"
+    },
+    {
+      "path": "dist/assets/brand-mark.svg",
+      "bytes": 292,
+      "sha256": "0c0bcc6bcc3fe56d7d88def2412f4d7945f67c955ecc61772f0034012f4eed84"
+    },
+    {
+      "path": "dist/assets/DocumentStudio-CktGqrJi.js",
+      "bytes": 213697,
+      "sha256": "5f87af0d5af8f7976406901d36b9562c9572e86d9e93dedbed0d728f0d9c4c08"
+    },
+    {
+      "path": "dist/assets/index-D1J6FUQF.js",
+      "bytes": 520353,
+      "sha256": "437d3a286b0876540dab1631c1c4580e4659859e8af8028f0164aa0b9e18f0d7"
+    },
+    {
+      "path": "dist/assets/index-DSly7H4u.css",
+      "bytes": 110066,
+      "sha256": "b1cd7300d85e8e39769abf9c07ebf20b85cd6904fb01d535a55e059de9591272"
+    },
+    {
+      "path": "dist/assets/pdf-AVAxhmeW.js",
+      "bytes": 501336,
+      "sha256": "0422b7ecf2cb466d87cfe7001fb1b7ab3dab34b11847028588cc77bbf76bbb7e"
+    },
+    {
+      "path": "dist/assets/pdf.worker.min-CIqJB0yW.mjs",
+      "bytes": 1271915,
+      "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
+    },
+    {
+      "path": "dist/assets/selected-ui-reference.webp",
+      "bytes": 101852,
+      "sha256": "162a6496058ce70ca45e24954566d39b31f6ee872bb355cc290e000d1bf345c1"
+    },
+    {
+      "path": "dist/favicon.svg",
+      "bytes": 292,
+      "sha256": "0c0bcc6bcc3fe56d7d88def2412f4d7945f67c955ecc61772f0034012f4eed84"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 944,
+      "sha256": "0e74678ec4db23272b3944892a92485c05c4f2f08325b24e2a1a746f8f5baf94"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitDingbats.pfb",
+      "bytes": 29513,
+      "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitFixed.pfb",
+      "bytes": 17597,
+      "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitFixedBold.pfb",
+      "bytes": 18055,
+      "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitFixedBoldItalic.pfb",
+      "bytes": 19151,
+      "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitFixedItalic.pfb",
+      "bytes": 18746,
+      "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitSerif.pfb",
+      "bytes": 19469,
+      "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitSerifBold.pfb",
+      "bytes": 19395,
+      "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitSerifBoldItalic.pfb",
+      "bytes": 20733,
+      "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitSerifItalic.pfb",
+      "bytes": 21227,
+      "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9"
+    },
+    {
+      "path": "dist/pdfjs-standard/FoxitSymbol.pfb",
+      "bytes": 16729,
+      "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539"
+    },
+    {
+      "path": "dist/pdfjs-standard/LiberationSans-Bold.ttf",
+      "bytes": 137052,
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc"
+    },
+    {
+      "path": "dist/pdfjs-standard/LiberationSans-BoldItalic.ttf",
+      "bytes": 135124,
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d"
+    },
+    {
+      "path": "dist/pdfjs-standard/LiberationSans-Italic.ttf",
+      "bytes": 162036,
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512"
+    },
+    {
+      "path": "dist/pdfjs-standard/LiberationSans-Regular.ttf",
+      "bytes": 139512,
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+    },
+    {
+      "path": "dist/pdfjs-standard/LICENSE_FOXIT",
+      "bytes": 1553,
+      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+    },
+    {
+      "path": "dist/pdfjs-standard/LICENSE_LIBERATION",
+      "bytes": 22154,
+      "sha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc"
+    },
+    {
+      "path": "dist/pdfjs-standard/LICENSE_PDFJS",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "dist/pdfjs-standard/UPSTREAM.json",
+      "bytes": 2601,
+      "sha256": "789cb6ed249e69dc0b95493cf83e36a7150ee4c4a4aea4a99280f624c7135ed2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 846,
+      "sha256": "eece6d06fd3bb699fc04817888c8d8486acb397777c12bccc169a26f3c1e623d"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 255181,
+      "sha256": "cb3545a9ad70cb6047ff33f12a8b10a7b64c9205958eccd7d853320a619d9a3c"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1328,
+      "sha256": "bf7e3eed726e2bb4c3bed4d89e3198bd90e67cbf3786dc5a5e17802db06f6795"
+    },
+    {
+      "path": "public/assets/architectural-hero.jpg",
+      "bytes": 322833,
+      "sha256": "05f25f4fe46d89998fe1404ddc8542116d3bfd1390c376dd94927c59a4c68cfa"
+    },
+    {
+      "path": "public/assets/brand-mark.svg",
+      "bytes": 292,
+      "sha256": "0c0bcc6bcc3fe56d7d88def2412f4d7945f67c955ecc61772f0034012f4eed84"
+    },
+    {
+      "path": "public/assets/selected-ui-reference.webp",
+      "bytes": 101852,
+      "sha256": "162a6496058ce70ca45e24954566d39b31f6ee872bb355cc290e000d1bf345c1"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 292,
+      "sha256": "0c0bcc6bcc3fe56d7d88def2412f4d7945f67c955ecc61772f0034012f4eed84"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitDingbats.pfb",
+      "bytes": 29513,
+      "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitFixed.pfb",
+      "bytes": 17597,
+      "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitFixedBold.pfb",
+      "bytes": 18055,
+      "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitFixedBoldItalic.pfb",
+      "bytes": 19151,
+      "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitFixedItalic.pfb",
+      "bytes": 18746,
+      "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitSerif.pfb",
+      "bytes": 19469,
+      "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitSerifBold.pfb",
+      "bytes": 19395,
+      "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitSerifBoldItalic.pfb",
+      "bytes": 20733,
+      "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitSerifItalic.pfb",
+      "bytes": 21227,
+      "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9"
+    },
+    {
+      "path": "public/pdfjs-standard/FoxitSymbol.pfb",
+      "bytes": 16729,
+      "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539"
+    },
+    {
+      "path": "public/pdfjs-standard/LiberationSans-Bold.ttf",
+      "bytes": 137052,
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc"
+    },
+    {
+      "path": "public/pdfjs-standard/LiberationSans-BoldItalic.ttf",
+      "bytes": 135124,
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d"
+    },
+    {
+      "path": "public/pdfjs-standard/LiberationSans-Italic.ttf",
+      "bytes": 162036,
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512"
+    },
+    {
+      "path": "public/pdfjs-standard/LiberationSans-Regular.ttf",
+      "bytes": 139512,
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+    },
+    {
+      "path": "public/pdfjs-standard/LICENSE_FOXIT",
+      "bytes": 1553,
+      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+    },
+    {
+      "path": "public/pdfjs-standard/LICENSE_LIBERATION",
+      "bytes": 22154,
+      "sha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc"
+    },
+    {
+      "path": "public/pdfjs-standard/LICENSE_PDFJS",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "public/pdfjs-standard/UPSTREAM.json",
+      "bytes": 2601,
+      "sha256": "789cb6ed249e69dc0b95493cf83e36a7150ee4c4a4aea4a99280f624c7135ed2"
+    },
+    {
+      "path": "server/app.cjs",
+      "bytes": 233,
+      "sha256": "6e64c460af03608e3bfd473bc0a0fc869c688706ef8e0d765bd71220b047b268"
+    },
+    {
+      "path": "server/dist/app.d.ts",
+      "bytes": 71,
+      "sha256": "5ab0082578d32976c6616ce01e0b4d85859b6f6749be207b2548bb5516623999"
+    },
+    {
+      "path": "server/dist/app.js",
+      "bytes": 2530,
+      "sha256": "8ef21fef28fff3d8af3b0ea98ee21f93efd95f5ec0084aa06e42c1d5553221f0"
+    },
+    {
+      "path": "server/dist/app.js.map",
+      "bytes": 2973,
+      "sha256": "5bedbb84690d081eace48a94a817930fcf9a7aaa003900739631a99005e08bc8"
+    },
+    {
+      "path": "server/dist/cli/database-backup.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "server/dist/cli/database-backup.js",
+      "bytes": 3111,
+      "sha256": "d142b8358afa63a1b0ac5a47e8e08f944268a10f661d43c2daf7cd7bbb0d384a"
+    },
+    {
+      "path": "server/dist/cli/database-backup.js.map",
+      "bytes": 2896,
+      "sha256": "50a7330cf26991cd5698fc9184c1e8bedafca170aeb5ff854116d5c083540f8e"
+    },
+    {
+      "path": "server/dist/cli/operations.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "server/dist/cli/operations.js",
+      "bytes": 3221,
+      "sha256": "552c74425f9e7fb848d56086e706b790a99de4065e728558b05c51f1646b540c"
+    },
+    {
+      "path": "server/dist/cli/operations.js.map",
+      "bytes": 3152,
+      "sha256": "b4fca72b863bd711c7626f796711f8a6bf936d1d966a083dca90caf7d72e0cf8"
+    },
+    {
+      "path": "server/dist/config/env.d.ts",
+      "bytes": 850,
+      "sha256": "2a85b272c97968f5cb9f75a6d68e139e13db6ba019ae55603e7bf6f712d785c4"
+    },
+    {
+      "path": "server/dist/config/env.js",
+      "bytes": 1797,
+      "sha256": "5ff15bd40bbcd0334c6cd54badf25a7c9e3238523670de988d08c04bb73d2ed5"
+    },
+    {
+      "path": "server/dist/config/env.js.map",
+      "bytes": 2547,
+      "sha256": "d08748336054ea12e2f92bdf1d2f1c828e36384e78460b575e860edbcf22f6b2"
+    },
+    {
+      "path": "server/dist/database/knex.d.ts",
+      "bytes": 399,
+      "sha256": "422012b490eb794eb784e0c23e587c0e988f97210776d4d58eda759a1469fc92"
+    },
+    {
+      "path": "server/dist/database/knex.js",
+      "bytes": 1306,
+      "sha256": "65780bc919ad251f3440bf45c1955b8c6d021ddf2889c07a84828a48a283808d"
+    },
+    {
+      "path": "server/dist/database/knex.js.map",
+      "bytes": 1171,
+      "sha256": "6721dc231bd7265279eace1e17b208e0a473cd2e60fce9832838afa46ca5f1b9"
+    },
+    {
+      "path": "server/dist/index.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "server/dist/index.js",
+      "bytes": 855,
+      "sha256": "0fb7c90ece34598cabaed5521dbf4990b37c49f9ec387db11a2fcfb87aa1c027"
+    },
+    {
+      "path": "server/dist/index.js.map",
+      "bytes": 1094,
+      "sha256": "547070626350b34836393f6eeb6fe67b8550cf16525c52a5c1c09da22e93a3fe"
+    },
+    {
+      "path": "server/dist/middleware/api-contract.d.ts",
+      "bytes": 97,
+      "sha256": "5fd2eef684f9dde756b1fe4352f8e2555db6f81e016101bf8b5dd2afc0335399"
+    },
+    {
+      "path": "server/dist/middleware/api-contract.js",
+      "bytes": 1037,
+      "sha256": "4a80389437af99e54cf50efa6aa5c22bd26c172686abc3cd2a56207b1917c9f9"
+    },
+    {
+      "path": "server/dist/middleware/api-contract.js.map",
+      "bytes": 1342,
+      "sha256": "2c58e62d32c676963175ed80b41d90ee7532c70d4dc463150db281295bb4c89b"
+    },
+    {
+      "path": "server/dist/middleware/installation-key.d.ts",
+      "bytes": 167,
+      "sha256": "5f18ff40544597b7ba6ca5f124cab37e56abcbce92129e8e5a1946205e00007f"
+    },
+    {
+      "path": "server/dist/middleware/installation-key.js",
+      "bytes": 845,
+      "sha256": "583b0b107bea00b05ca4b968fd86fe0e8300dda146f9c1eec8c94f16ce8523e8"
+    },
+    {
+      "path": "server/dist/middleware/installation-key.js.map",
+      "bytes": 920,
+      "sha256": "c5dc84d602d24f30996676c433658f38ddae3ca4fe3c4f392a927c141513faf3"
+    },
+    {
+      "path": "server/dist/routes/auth.routes.d.ts",
+      "bytes": 400,
+      "sha256": "86a77132078177db47232fcf3a83895613cc427029df7223d0eb0f6366a720f8"
+    },
+    {
+      "path": "server/dist/routes/auth.routes.js",
+      "bytes": 16330,
+      "sha256": "d297da5a43abbcfc8a80da97b25a78d5e2b30ef2b29c8db5329498fb6fe4c6a8"
+    },
+    {
+      "path": "server/dist/routes/auth.routes.js.map",
+      "bytes": 19742,
+      "sha256": "954b4dac0198290a1df3d9b1ae01bc41efbad2242b0429fb0085a9dd196118c3"
+    },
+    {
+      "path": "server/dist/routes/business.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/business.routes.js",
+      "bytes": 41492,
+      "sha256": "46572565faee609de29624be249f975431f10b9480bfc8b5542d717259745216"
+    },
+    {
+      "path": "server/dist/routes/business.routes.js.map",
+      "bytes": 49378,
+      "sha256": "d34552bf45894b60989210473f1809b3e64041323b3dd58fe859bb2fe875d0f2"
+    },
+    {
+      "path": "server/dist/routes/customer-finance.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/customer-finance.routes.js",
+      "bytes": 3696,
+      "sha256": "0ce6a644a92df2056dd415126e802b74d46dff10bcc78c9fb01993873bfa3505"
+    },
+    {
+      "path": "server/dist/routes/customer-finance.routes.js.map",
+      "bytes": 5644,
+      "sha256": "35fcdac9478391ef8007de3de45c52db234bc1099e13ddd368dcbf3e5d17c10b"
+    },
+    {
+      "path": "server/dist/routes/database-backups.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/database-backups.routes.js",
+      "bytes": 4866,
+      "sha256": "cf4f4b073553800c9d39ed2cacbdf6915a3c6bd5b4af2207596a63ecab8bb35f"
+    },
+    {
+      "path": "server/dist/routes/database-backups.routes.js.map",
+      "bytes": 5830,
+      "sha256": "c46714c8c477d04efa1a66623d2ad97f3a864ab6330ad92e355a7d19fc057c4a"
+    },
+    {
+      "path": "server/dist/routes/document-studio.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/document-studio.routes.js",
+      "bytes": 14650,
+      "sha256": "e8c20e2fdbd45bfa988e9e692c1371cfb969a38f64ce3e9a5744de030d9387cc"
+    },
+    {
+      "path": "server/dist/routes/document-studio.routes.js.map",
+      "bytes": 19789,
+      "sha256": "439384ce5e5f9cd11a3348273da3ba4d72f8163d2c3959f7f7e6453ca75c05df"
+    },
+    {
+      "path": "server/dist/routes/financial-reports.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/financial-reports.routes.js",
+      "bytes": 4301,
+      "sha256": "de2404a93025b35dc1256a10a7a8cc9addf6357b98d92be8fafe5dffe6eb6b5f"
+    },
+    {
+      "path": "server/dist/routes/financial-reports.routes.js.map",
+      "bytes": 5456,
+      "sha256": "d132b98841decdf1de8c6ebe6fdbe9b3f4a5c7790539b1d1b440bf4ddcb39c7e"
+    },
+    {
+      "path": "server/dist/routes/health.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/health.routes.js",
+      "bytes": 589,
+      "sha256": "7501650937028a0fc46514882b85bd0959816682795947550e7d3ceeb66e0f70"
+    },
+    {
+      "path": "server/dist/routes/health.routes.js.map",
+      "bytes": 700,
+      "sha256": "ace9f41e4bf87dddb17d29d50345fac224502444309cff5154fdf0bea7da7d89"
+    },
+    {
+      "path": "server/dist/routes/installation.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/installation.routes.js",
+      "bytes": 5023,
+      "sha256": "2e1720f2c4aed2edad99e250c8354a81ea368d8c8608dae5af15dc10a1e9492b"
+    },
+    {
+      "path": "server/dist/routes/installation.routes.js.map",
+      "bytes": 4362,
+      "sha256": "1932077755e2e05d532537d10fc92126dd28ff884ab7e308dd45cbb0eff7fe1e"
+    },
+    {
+      "path": "server/dist/routes/settings.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/settings.routes.js",
+      "bytes": 13001,
+      "sha256": "333b23f8f1500ed5d56be6b57d8589c618e0aa14bc75bf2bc989679c15754331"
+    },
+    {
+      "path": "server/dist/routes/settings.routes.js.map",
+      "bytes": 17443,
+      "sha256": "632e6bb17526f28ed337807880e159633673f9416ccc03ee3a59c851b261c37d"
+    },
+    {
+      "path": "server/dist/routes/transaction-workspace.routes.d.ts",
+      "bytes": 89,
+      "sha256": "c106970ee4b686b5ebf0964ea4e0d1b2af02bdecd2d5cfeecedeb7bb5b2f404b"
+    },
+    {
+      "path": "server/dist/routes/transaction-workspace.routes.js",
+      "bytes": 13212,
+      "sha256": "1f91180f41eb803fbd6c23a2f568e4eb772065c0ef8d9e30f9bb1d15c477b63d"
+    },
+    {
+      "path": "server/dist/routes/transaction-workspace.routes.js.map",
+      "bytes": 16514,
+      "sha256": "9f0232610ca9dc551a146fcaab2549cd5c734668cbf73d2432618ba4c4e1a3e6"
+    },
+    {
+      "path": "server/dist/services/audit-query.service.d.ts",
+      "bytes": 307,
+      "sha256": "9571effc214ecd2d48269704fe4f03a2bd5f8e46d428e28c9b8a9fbe7a3e9310"
+    },
+    {
+      "path": "server/dist/services/audit-query.service.js",
+      "bytes": 5815,
+      "sha256": "6e12ab2a97ed82cf822cdeb2f3dac28fd464d77b5718011016fdc559d21c701d"
+    },
+    {
+      "path": "server/dist/services/audit-query.service.js.map",
+      "bytes": 5919,
+      "sha256": "538dbdf5783486756a623f1cff3f942931428bbe530fb0a8e93c1b59883312b6"
+    },
+    {
+      "path": "server/dist/services/backup.service.d.ts",
+      "bytes": 704,
+      "sha256": "8278f6d669f2c3b76db2c6aad00386d113c805e452653bcb93c00362e1e4d352"
+    },
+    {
+      "path": "server/dist/services/backup.service.js",
+      "bytes": 21047,
+      "sha256": "ef5946c3a28ee5a3aecc3ffc30b807ab1e71ed065c1e4234924447211ca85ebc"
+    },
+    {
+      "path": "server/dist/services/backup.service.js.map",
+      "bytes": 23394,
+      "sha256": "bdce508adddae115093e7f8610e5ddb021146468b59929455b94a24e03586767"
+    },
+    {
+      "path": "server/dist/services/customer-finance.service.d.ts",
+      "bytes": 2211,
+      "sha256": "521b1cee530aaf67ae763787004bc9ee4caa8ab211a28c3592f5acd64d445173"
+    },
+    {
+      "path": "server/dist/services/customer-finance.service.js",
+      "bytes": 10571,
+      "sha256": "b5098dceb23f4cf0283e1d2d1c2ed2186b9566406adbacd26e7e3b8a7faa6840"
+    },
+    {
+      "path": "server/dist/services/customer-finance.service.js.map",
+      "bytes": 13236,
+      "sha256": "97129c983150f4bada8defa8fe8a231a4a2907cfaab0b3326ca9d2b86b0f0754"
+    },
+    {
+      "path": "server/dist/services/database-backup-format.service.d.ts",
+      "bytes": 1679,
+      "sha256": "8dea32b834d52b57aed27d89db883919189b297e9151767ada3bc11ea3b7e06f"
+    },
+    {
+      "path": "server/dist/services/database-backup-format.service.js",
+      "bytes": 6844,
+      "sha256": "8271612bc29a61018e19b9a09d7407beb400e5a61ec5aae915f9e0242431264d"
+    },
+    {
+      "path": "server/dist/services/database-backup-format.service.js.map",
+      "bytes": 7346,
+      "sha256": "17c85d6e59d2954709290f25aad21b0ab26a744b98301b00c37c374580429bf6"
+    },
+    {
+      "path": "server/dist/services/database-backup-key.service.d.ts",
+      "bytes": 558,
+      "sha256": "014394e40bc4f8061b6200f99aad48372e10caa33d8eddbbc8c11148067b917a"
+    },
+    {
+      "path": "server/dist/services/database-backup-key.service.js",
+      "bytes": 6862,
+      "sha256": "25d1d8b7d0d2b99e57e3f45e85f4bb06aec2403b8fc9690681140b7b3298c0e0"
+    },
+    {
+      "path": "server/dist/services/database-backup-key.service.js.map",
+      "bytes": 5584,
+      "sha256": "f4316ef6d953dd510d631c241c061fbd81b47048437ee9c7c45852d1abd98b83"
+    },
+    {
+      "path": "server/dist/services/database-backup-native.service.d.ts",
+      "bytes": 1182,
+      "sha256": "1d2ea53ee6e99c8dab5e3ca3c7041f3f2ff71158063e7d25e3aaba2eeb6d8563"
+    },
+    {
+      "path": "server/dist/services/database-backup-native.service.js",
+      "bytes": 7320,
+      "sha256": "088fcbbf3b7c691472cf243cba69ef9894e2c919d2a33bb132caf6416feeaf8b"
+    },
+    {
+      "path": "server/dist/services/database-backup-native.service.js.map",
+      "bytes": 7636,
+      "sha256": "8c45b364e89425740eb32243cb1e8f4d3cf96ebce394a0075ed594b178d91f44"
+    },
+    {
+      "path": "server/dist/services/database-backup-task.service.d.ts",
+      "bytes": 126,
+      "sha256": "d61f140b0cc923a4480c22911a86ec0f05f925b9f27fbfded6e621311ff1e086"
+    },
+    {
+      "path": "server/dist/services/database-backup-task.service.js",
+      "bytes": 1682,
+      "sha256": "c4b4c5960a4395e758a16f4498362e23cb88a241d38b58fe7e1dd1ef0d563f8c"
+    },
+    {
+      "path": "server/dist/services/database-backup-task.service.js.map",
+      "bytes": 693,
+      "sha256": "47582ebb03bbc5541cc20a885ea3e849bbd71000ed1cb0b8c077450080d89bc6"
+    },
+    {
+      "path": "server/dist/services/database-backup.service.d.ts",
+      "bytes": 3387,
+      "sha256": "03688b79017b88a6bca64dd3aa878e157585f6bd64d88f87c54aa7d45abfb8c6"
+    },
+    {
+      "path": "server/dist/services/database-backup.service.js",
+      "bytes": 26101,
+      "sha256": "46901c7d0fbbdc993cf0753fa2e126d8b8d057e073694c37cf3ac0430ae99133"
+    },
+    {
+      "path": "server/dist/services/database-backup.service.js.map",
+      "bytes": 25619,
+      "sha256": "df892123cb0a8442976b4bdc7f66ac11adc0e7d6217037ffd404a4ebc8c58f11"
+    },
+    {
+      "path": "server/dist/services/database-config.service.d.ts",
+      "bytes": 492,
+      "sha256": "6e4e0479f4613dd8bee4c2a516fd1c078081a52dcd5e4fae337d97426658d468"
+    },
+    {
+      "path": "server/dist/services/database-config.service.js",
+      "bytes": 3288,
+      "sha256": "54988d891626d55c4fd44d11226a2f3913560828256ef20d3b7c631e5abbb14b"
+    },
+    {
+      "path": "server/dist/services/database-config.service.js.map",
+      "bytes": 3632,
+      "sha256": "5265574a52c1e9f35c4dbd46c139c508f060175fae2e5aa849102c84513df208"
+    },
+    {
+      "path": "server/dist/services/distinct-bill-design.service.d.ts",
+      "bytes": 597,
+      "sha256": "3d6315b7a7fba44a081961c2711e6fc44cc658617e7ab094ed21207ad963e8e1"
+    },
+    {
+      "path": "server/dist/services/distinct-bill-design.service.js",
+      "bytes": 9699,
+      "sha256": "e331b0eb976b4401e7d44631bc7e5ed4f898b27644d1e003661eef20042b612b"
+    },
+    {
+      "path": "server/dist/services/distinct-bill-design.service.js.map",
+      "bytes": 13409,
+      "sha256": "5355e07dc4ac20a98c832806614a27d4f4f92575c2e8f07bf3dfec58ed0044ff"
+    },
+    {
+      "path": "server/dist/services/document-print.service.d.ts",
+      "bytes": 1501,
+      "sha256": "6c4ee3d5bddad5e8f9bac419c86b55875b3259107f78ce71a2dcdf136cb3775e"
+    },
+    {
+      "path": "server/dist/services/document-print.service.js",
+      "bytes": 6835,
+      "sha256": "be57aceaa63c2d56c63bede82b3b496554b78c9331af87ea31028d6027dbe625"
+    },
+    {
+      "path": "server/dist/services/document-print.service.js.map",
+      "bytes": 6859,
+      "sha256": "96fc1323ad5537157d826b2860e4e83dd13252b61d524ee59212495092f1caec"
+    },
+    {
+      "path": "server/dist/services/document-studio-hash.service.d.ts",
+      "bytes": 333,
+      "sha256": "3f9da3582fcaaf9ee459ac9e6db67dffec5b592632a790feb12781a78c212051"
+    },
+    {
+      "path": "server/dist/services/document-studio-hash.service.js",
+      "bytes": 624,
+      "sha256": "867ec93b3c09a486b276fee63f1f46c325ce9a7d0a70cd0c7c7741016ee46dfc"
+    },
+    {
+      "path": "server/dist/services/document-studio-hash.service.js.map",
+      "bytes": 732,
+      "sha256": "fa40c5b2a9d4bd2effdf12a551caae71eb15f512309897b53ad4d8adb2fb0119"
+    },
+    {
+      "path": "server/dist/services/document-studio-library.service.d.ts",
+      "bytes": 13420,
+      "sha256": "00ee0cd6f276929c5e22a78dc984d4d53ec2b23d4acdad8327052ee01bc3c671"
+    },
+    {
+      "path": "server/dist/services/document-studio-library.service.js",
+      "bytes": 44285,
+      "sha256": "5bc7ddb834c21ea9306df33b9b61d5c312f9bf7813437b6277bdb0cbdee79c5a"
+    },
+    {
+      "path": "server/dist/services/document-studio-library.service.js.map",
+      "bytes": 50009,
+      "sha256": "bd43fc46fe915e1b9bbfff2b2b1d4446bf89b3718e041622a3d493aec62ab51e"
+    },
+    {
+      "path": "server/dist/services/document-studio-storage.service.d.ts",
+      "bytes": 750,
+      "sha256": "c3b728f040364007f987796a1ac3958152c5a61fe9599ff881cf11687768b3fc"
+    },
+    {
+      "path": "server/dist/services/document-studio-storage.service.js",
+      "bytes": 5707,
+      "sha256": "caecdd75c544152508a9b017355d809a6bcefedc99fa439b230d6ed420604d99"
+    },
+    {
+      "path": "server/dist/services/document-studio-storage.service.js.map",
+      "bytes": 6127,
+      "sha256": "ced9b76bceb88b9a23f18caeeb804c501062f5b0776a4d3ef9c1228311f55611"
+    },
+    {
+      "path": "server/dist/services/editor-defaults.service.d.ts",
+      "bytes": 364,
+      "sha256": "86cc86003204dffb1d941de9595fecee8233b0cd23553b14686371030a5462f1"
+    },
+    {
+      "path": "server/dist/services/editor-defaults.service.js",
+      "bytes": 1733,
+      "sha256": "efaad09d424aa05a907aa40209abbe45067aaedeed8c9dc9f84a81b1372e8fcd"
+    },
+    {
+      "path": "server/dist/services/editor-defaults.service.js.map",
+      "bytes": 1915,
+      "sha256": "278a4eb0671f27f66eb99a563857f68fdfbf1f17ff756a66d7798eb2e35d0eb1"
+    },
+    {
+      "path": "server/dist/services/editor-metadata.service.d.ts",
+      "bytes": 324,
+      "sha256": "8fa92d9bab926d8433682d0ad36ab789bac8226d82b13680675044e4a597e3be"
+    },
+    {
+      "path": "server/dist/services/editor-metadata.service.js",
+      "bytes": 1797,
+      "sha256": "54133b370f74935a20cb3e3115e997e059ec1670da8b7d89a5be4b783e65b168"
+    },
+    {
+      "path": "server/dist/services/editor-metadata.service.js.map",
+      "bytes": 1748,
+      "sha256": "61ae18957993b02fc89957cbbffed51a49d22b7f66752ca788b9e522c1a772f8"
+    },
+    {
+      "path": "server/dist/services/financial-report-export.service.d.ts",
+      "bytes": 350,
+      "sha256": "8f7c69eb75cfd6b5a7be6e46bf617b2f8b8d3c737e319b1b3432c4c10c925999"
+    },
+    {
+      "path": "server/dist/services/financial-report-export.service.js",
+      "bytes": 4004,
+      "sha256": "37ea366590c74d9b627d5f4054559f3c46dfd9c25542b8ea1099fd93e8c29735"
+    },
+    {
+      "path": "server/dist/services/financial-report-export.service.js.map",
+      "bytes": 5077,
+      "sha256": "3596b6da5d0fec3fc9167e6fc791e48b5d1c19c9ec5e3ba9f64b8c26ed152dae"
+    },
+    {
+      "path": "server/dist/services/financial-report-pdf.service.d.ts",
+      "bytes": 160,
+      "sha256": "35ffcf63adc8565f186a8bcf688c765bc4b865ae888350a538a63a65b6e1f847"
+    },
+    {
+      "path": "server/dist/services/financial-report-pdf.service.js",
+      "bytes": 5319,
+      "sha256": "b5790e087b44fbc2904215dcaac9284044a8788ea3dfb24cd7ee57f885b6bc18"
+    },
+    {
+      "path": "server/dist/services/financial-report-pdf.service.js.map",
+      "bytes": 7068,
+      "sha256": "f185243169d8dff63f12a19df99ad399fd725207d090581e1f6bf4871bf102be"
+    },
+    {
+      "path": "server/dist/services/financial-report.service.d.ts",
+      "bytes": 1634,
+      "sha256": "8f010e598943a66c5a7749ce22b0d410ce3dfe9c20479e0923bd44da5d2e156e"
+    },
+    {
+      "path": "server/dist/services/financial-report.service.js",
+      "bytes": 19714,
+      "sha256": "2f58acfb220661af56de908dab7f488ebdb4675be48c449756034781bd94007f"
+    },
+    {
+      "path": "server/dist/services/financial-report.service.js.map",
+      "bytes": 21778,
+      "sha256": "be28ac4b6f597f72c096f52ac24fb442784bd52f070802e62899516a55a84506"
+    },
+    {
+      "path": "server/dist/services/installation.service.d.ts",
+      "bytes": 365,
+      "sha256": "0e1034f373b10311473cbac35bc0b7ee68e5c6c35bda4885c47977f83189571a"
+    },
+    {
+      "path": "server/dist/services/installation.service.js",
+      "bytes": 3380,
+      "sha256": "f08c5dd830cf2a5ae40bf3dc7d6484a213eafc3676040bdb60f613ad8e067096"
+    },
+    {
+      "path": "server/dist/services/installation.service.js.map",
+      "bytes": 2788,
+      "sha256": "0486156645b0fc01c8734fe431e8b02f0ef62990548b14a17400e86c9c801826"
+    },
+    {
+      "path": "server/dist/services/local-mailbox.service.d.ts",
+      "bytes": 211,
+      "sha256": "3223acf6633f2ffb2a36b335487fb6b08ce53baae719eb18e974d1b135423fec"
+    },
+    {
+      "path": "server/dist/services/local-mailbox.service.js",
+      "bytes": 1681,
+      "sha256": "c9d5b6ffc976b0d3d491c4d338a08e574f6b5cf6b5a35ff16983a8058099cad5"
+    },
+    {
+      "path": "server/dist/services/local-mailbox.service.js.map",
+      "bytes": 2107,
+      "sha256": "dbe182f580eb01a94ad90f34a656acfa152180fe399c554960e102e67a88cf22"
+    },
+    {
+      "path": "server/dist/services/local-ocr.service.d.ts",
+      "bytes": 257,
+      "sha256": "3565713f0feed48df5997b08c62a4761131d846567586253e4c193b24874624a"
+    },
+    {
+      "path": "server/dist/services/local-ocr.service.js",
+      "bytes": 4698,
+      "sha256": "b5d89b4969c16879d42fb6276d3734c0d91e7a6bf83e1c59c80f335bd22c2d97"
+    },
+    {
+      "path": "server/dist/services/local-ocr.service.js.map",
+      "bytes": 5057,
+      "sha256": "f059ec9842a3c4e1ff2ed914b765af72f8af234e6cb4546298f1c40fcfdf86b2"
+    },
+    {
+      "path": "server/dist/services/master-registration.service.d.ts",
+      "bytes": 587,
+      "sha256": "8d590b584854fb774bcd9e6d1a739ada22494b2ee95bd8e2d026590741336342"
+    },
+    {
+      "path": "server/dist/services/master-registration.service.js",
+      "bytes": 5342,
+      "sha256": "84ece2e57bbdcc253b57545ca3c15e830ec9a26372f2d5599bcec2a07524897d"
+    },
+    {
+      "path": "server/dist/services/master-registration.service.js.map",
+      "bytes": 6589,
+      "sha256": "86736817ee6fdd009f53caf4db6671d846ab7112e5ddff18225104f9cb2f695e"
+    },
+    {
+      "path": "server/dist/services/module-permissions.service.d.ts",
+      "bytes": 982,
+      "sha256": "b573dcb8f616266eb4cfdd29e8c9d204082300a1a82bcac08d0538318033312b"
+    },
+    {
+      "path": "server/dist/services/module-permissions.service.js",
+      "bytes": 2689,
+      "sha256": "a2108a21e114524a89fe4fc2dff7cdfd6c2cb80faa429df64b28557421933e65"
+    },
+    {
+      "path": "server/dist/services/module-permissions.service.js.map",
+      "bytes": 3381,
+      "sha256": "366496e3e0cb927c2d60816fb44905d3ad3e9c6d1a832783914f4ab96f0454c5"
+    },
+    {
+      "path": "server/dist/services/numbering.service.d.ts",
+      "bytes": 469,
+      "sha256": "1fa4684bbf68836de12f8cab67ba5786f8788962697808e0a2fe39a028277980"
+    },
+    {
+      "path": "server/dist/services/numbering.service.js",
+      "bytes": 2949,
+      "sha256": "46a0494bc2d455c0b5dddc431892f12e8927f83820a74d91f7571e7c5f73c79b"
+    },
+    {
+      "path": "server/dist/services/numbering.service.js.map",
+      "bytes": 3344,
+      "sha256": "18a8c8039fba00153eb48fbc154cb7672b2b358dd0bfc6da837c04284cbe7802"
+    },
+    {
+      "path": "server/dist/services/ocr-intake.service.d.ts",
+      "bytes": 878,
+      "sha256": "d675da17cbaae766108e06f3437779b503fb51978b3c7581ea92036348638b3f"
+    },
+    {
+      "path": "server/dist/services/ocr-intake.service.js",
+      "bytes": 5750,
+      "sha256": "e8695ac0cfaab8efe155fd104791e66b948cad75ae175f4cd06f21ea5b1a4a60"
+    },
+    {
+      "path": "server/dist/services/ocr-intake.service.js.map",
+      "bytes": 6744,
+      "sha256": "5d2b15367a6c0175f1aa1ade11560479f22f23cd49448ea70af539dd0d0b7682"
+    },
+    {
+      "path": "server/dist/services/ocr-ipc-protocol.d.ts",
+      "bytes": 1067,
+      "sha256": "33492b527398463e4c7f31ad08dabc7d098a811c9d71c62d34e168e66b349f36"
+    },
+    {
+      "path": "server/dist/services/ocr-ipc-protocol.js",
+      "bytes": 3820,
+      "sha256": "a4e81d613b4ac50a7cb1f92c0cf5a55e12b04803cffea40d76e75d0ba8c4bd97"
+    },
+    {
+      "path": "server/dist/services/ocr-ipc-protocol.js.map",
+      "bytes": 4480,
+      "sha256": "ca4d1d82cf8856772a3c2ff9fc80faf18317b2bb2837a14e993fff809bb14398"
+    },
+    {
+      "path": "server/dist/services/ocr-ipc.service.d.ts",
+      "bytes": 844,
+      "sha256": "02f56bfc5f52eb012c02a968884316d581ca632a5f8f392c9b2795dc9da4acb4"
+    },
+    {
+      "path": "server/dist/services/ocr-ipc.service.js",
+      "bytes": 10371,
+      "sha256": "c45854944a1c8f06e2dfdd208eb4ba2c66176371addc60f9f89da3c0055e10d2"
+    },
+    {
+      "path": "server/dist/services/ocr-ipc.service.js.map",
+      "bytes": 11239,
+      "sha256": "eff9479e9c18386b044c33a915d70b771bf2b1772a5bb694e8e347a43930ae89"
+    },
+    {
+      "path": "server/dist/services/ocr-query.service.d.ts",
+      "bytes": 573,
+      "sha256": "8f9b82ec6e0699b5622d9cf0981502c4617ea9de652edcc9b9df5d836e1f60cb"
+    },
+    {
+      "path": "server/dist/services/ocr-query.service.js",
+      "bytes": 4985,
+      "sha256": "db6771744b4d021abd94cb9e479f895779e48adb8364104902da547d8d325c57"
+    },
+    {
+      "path": "server/dist/services/ocr-query.service.js.map",
+      "bytes": 6163,
+      "sha256": "2675d0c2a1264d5a4912eac092335aff032f16a00d86c414adf9f02472461f0b"
+    },
+    {
+      "path": "server/dist/services/ocr.service.d.ts",
+      "bytes": 230,
+      "sha256": "fddbfd0c42258349855532d50056afc42a79d0989bc2e8f9a9c3d11ea1564767"
+    },
+    {
+      "path": "server/dist/services/ocr.service.js",
+      "bytes": 3782,
+      "sha256": "d9a4f0654eddcc91983f71bee2a2283681b30212f88c6991d8717e4b0e506b5d"
+    },
+    {
+      "path": "server/dist/services/ocr.service.js.map",
+      "bytes": 3133,
+      "sha256": "512d8cd9c1e9c5dff36b8664a68a4280cd0782e3d4b1e2ffbbeab0efb1184f68"
+    },
+    {
+      "path": "server/dist/services/password.service.d.ts",
+      "bytes": 166,
+      "sha256": "76e0cfcabb41dd4af2582c4475f021204dfa326ff6983e57c46dd0aafbb29a12"
+    },
+    {
+      "path": "server/dist/services/password.service.js",
+      "bytes": 837,
+      "sha256": "beff5d9ef064071b7885b2b6eb7dcb52d72301aac2c6d57215baea62ec04c0a6"
+    },
+    {
+      "path": "server/dist/services/password.service.js.map",
+      "bytes": 1151,
+      "sha256": "da423516f13d9461b2315d9876c29341f881994a47c5d88a0d26f8886443d6b3"
+    },
+    {
+      "path": "server/dist/services/payment-settlement.service.d.ts",
+      "bytes": 2559,
+      "sha256": "d4d451cd1eea3e69f03abe9bbc9ec13400b62f700648cc5a2303ac793ed7bf15"
+    },
+    {
+      "path": "server/dist/services/payment-settlement.service.js",
+      "bytes": 19224,
+      "sha256": "7177b5f78d1272aea8b3177b7a7bd6cf22c12b6218499c6e362b95d6e29ad0e5"
+    },
+    {
+      "path": "server/dist/services/payment-settlement.service.js.map",
+      "bytes": 24207,
+      "sha256": "10674e64a6100987233ce2def163cdb3e3d2464f49a03e6bc7cb03e0f406fc4f"
+    },
+    {
+      "path": "server/dist/services/pdf-artifact.service.d.ts",
+      "bytes": 1705,
+      "sha256": "09805389299ff3722ab1ef32cf5627bbf75f85e88b6cb9b1423892a6e9237cb6"
+    },
+    {
+      "path": "server/dist/services/pdf-artifact.service.js",
+      "bytes": 6748,
+      "sha256": "b708274be7f17d1d1bb002ecaf28554b43119fa16d432af76f0379657abaaeaa"
+    },
+    {
+      "path": "server/dist/services/pdf-artifact.service.js.map",
+      "bytes": 7050,
+      "sha256": "a2558630d06c8f5c5b53b37dfdbdead9edea8764a59af1a3802af3c1a17c8a62"
+    },
+    {
+      "path": "server/dist/services/pdf.service.d.ts",
+      "bytes": 244,
+      "sha256": "cb7ceaaef54e71e19d255ac6846f89aebb4902729462370ff63bc5794fbc25f2"
+    },
+    {
+      "path": "server/dist/services/pdf.service.js",
+      "bytes": 7088,
+      "sha256": "feb56bb4676a44c1d89e77d63c4d2f25af4391c0d7dcabbed50f14d8d35d43bb"
+    },
+    {
+      "path": "server/dist/services/pdf.service.js.map",
+      "bytes": 10046,
+      "sha256": "89f375f9ed7b92e637748f8c0c2b36c75290e8b7cfddd85f1684b5942512e438"
+    },
+    {
+      "path": "server/dist/services/po-identity.service.d.ts",
+      "bytes": 250,
+      "sha256": "89b6e650dbbfaab130a61ca9def010b2840c56ac1f3da0829e383208fa15b9f9"
+    },
+    {
+      "path": "server/dist/services/po-identity.service.js",
+      "bytes": 840,
+      "sha256": "696d02c34bb4e459fbee5451951249fa36c2277a5f09b91fb9a90d252214398d"
+    },
+    {
+      "path": "server/dist/services/po-identity.service.js.map",
+      "bytes": 881,
+      "sha256": "29d896db2527babd2c991141f0f4663f69a43a591c80e3732b2b160ce192dcaf"
+    },
+    {
+      "path": "server/dist/services/print-context.service.d.ts",
+      "bytes": 8827,
+      "sha256": "4c67d30ca2faeeb0a5d2752c916b737eb9399d291072478257f15145c54d675e"
+    },
+    {
+      "path": "server/dist/services/print-context.service.js",
+      "bytes": 19016,
+      "sha256": "3891f9b050fdf42d4e46ec1350c94e85ab8dc68c4f67cf721189f59b83ce01ce"
+    },
+    {
+      "path": "server/dist/services/print-context.service.js.map",
+      "bytes": 20414,
+      "sha256": "0b9d9ef1cc86bbe1a4a843a25301d6ebb628fb0a73427572fea7fe2370c661b2"
+    },
+    {
+      "path": "server/dist/services/print-dispatcher.service.d.ts",
+      "bytes": 313,
+      "sha256": "58e889d65f0bbc04148662a2b51ccc1a1115a7f14e0049b89c04b253f3ec1f92"
+    },
+    {
+      "path": "server/dist/services/print-dispatcher.service.js",
+      "bytes": 4601,
+      "sha256": "793fe578c9c6f79b9f862978a454b40f962a1665fd9608673eb02df547969125"
+    },
+    {
+      "path": "server/dist/services/print-dispatcher.service.js.map",
+      "bytes": 4667,
+      "sha256": "d904cd8f7936228acb8b4824d271e0e4a0d3eb15cc7f7a0bea32e6d920e1ae66"
+    },
+    {
+      "path": "server/dist/services/print-revision-foundation.service.d.ts",
+      "bytes": 17186,
+      "sha256": "617d32fc7a5058b1c4df3d448737921fbdb23595e02911c7fba073778c7f239d"
+    },
+    {
+      "path": "server/dist/services/print-revision-foundation.service.js",
+      "bytes": 8374,
+      "sha256": "7aa66cb0eb970105a9762f7247d0e55cbdd9a1b12a07ef44fbb5a26f6c7637c4"
+    },
+    {
+      "path": "server/dist/services/print-revision-foundation.service.js.map",
+      "bytes": 8119,
+      "sha256": "68e69491b69671d76510d8b965c9c84b09935032f4ddab1f9847f0294e130786"
+    },
+    {
+      "path": "server/dist/services/purchase-order-authorization.service.d.ts",
+      "bytes": 242,
+      "sha256": "afdda975c5a7ffd776a314168b5e44619076e1e618fdbccddb1d69c02892cbc2"
+    },
+    {
+      "path": "server/dist/services/purchase-order-authorization.service.js",
+      "bytes": 756,
+      "sha256": "ddad37a66da84d54062c55c27729594df3f03d44c57e62c686180089f7569bac"
+    },
+    {
+      "path": "server/dist/services/purchase-order-authorization.service.js.map",
+      "bytes": 907,
+      "sha256": "97b04e343b9a3eac3a9f92e65cb7193a42a086a4342b18976d90c637f7bb075d"
+    },
+    {
+      "path": "server/dist/services/purchase-order-product.service.d.ts",
+      "bytes": 324,
+      "sha256": "5b2c63f7531a325f3c2be8d7de265dca6625e48dc96993d1fd2c69547b398ed6"
+    },
+    {
+      "path": "server/dist/services/purchase-order-product.service.js",
+      "bytes": 1083,
+      "sha256": "36422d1f7824c1ec74f2d9ed871f9dc125e8de16765a73cc9f10126c28bf326b"
+    },
+    {
+      "path": "server/dist/services/purchase-order-product.service.js.map",
+      "bytes": 1251,
+      "sha256": "621be7702c21d44b4332db8d264faa1625ed5f2e4fc58fb2288fb31dfad5633f"
+    },
+    {
+      "path": "server/dist/services/record-id.service.d.ts",
+      "bytes": 126,
+      "sha256": "8be58d88fe070109754fbea26afa8bf1eeff0d99773cb509d431cef706dabf05"
+    },
+    {
+      "path": "server/dist/services/record-id.service.js",
+      "bytes": 1045,
+      "sha256": "3762eabd0ce9887f04bd2178532ebb92763ac7dbb73c67aac28c4e156f465ca2"
+    },
+    {
+      "path": "server/dist/services/record-id.service.js.map",
+      "bytes": 1209,
+      "sha256": "025febca3b106de7ad9698d96c69f5f330bc89bf42dd8f79eb035ef78c18dbd4"
+    },
+    {
+      "path": "server/dist/services/record-query.service.d.ts",
+      "bytes": 2020,
+      "sha256": "d836f44d59008ecee1a53eace92f89d587eb47ad245ae9587ad2194e53eadaff"
+    },
+    {
+      "path": "server/dist/services/record-query.service.js",
+      "bytes": 9404,
+      "sha256": "7e988255f46ffe7bd346143e4604851e0e5fe93af4db16de43c79d7b4a2433da"
+    },
+    {
+      "path": "server/dist/services/record-query.service.js.map",
+      "bytes": 10127,
+      "sha256": "20deb0e81bc934d36ea4829d41909d5d7de34215df0bd25b2fb2c9363c351859"
+    },
+    {
+      "path": "server/dist/services/recovery-mail.service.d.ts",
+      "bytes": 143,
+      "sha256": "7de899352cf325a17993fa1db65080a7d83fd59a3ee4b601364f23731feae3e9"
+    },
+    {
+      "path": "server/dist/services/recovery-mail.service.js",
+      "bytes": 2122,
+      "sha256": "ecf4aafdd8272c46e5bab96a69b404419f2d666f90ad6bb7f6c921dcd79756f5"
+    },
+    {
+      "path": "server/dist/services/recovery-mail.service.js.map",
+      "bytes": 2061,
+      "sha256": "7b47ffbd4566a6c14ee833d6faf0ba5ed53df38c5a1919a723a4039d15058d5f"
+    },
+    {
+      "path": "server/dist/services/reference-invoice-design.service.d.ts",
+      "bytes": 1553,
+      "sha256": "66e34fe36a48b7610ca2cae0fe4748357fbcf324d6c9a6c62a6731584aa0c985"
+    },
+    {
+      "path": "server/dist/services/reference-invoice-design.service.js",
+      "bytes": 11374,
+      "sha256": "b0a2ff1439207c0bd1c50f7837a09b0f095940f310bb105cc512131a5c0325f2"
+    },
+    {
+      "path": "server/dist/services/reference-invoice-design.service.js.map",
+      "bytes": 15826,
+      "sha256": "c6f5ead7cde829ff91632b0943c78547cb581de1fa8e532d79d2814b193a1ec1"
+    },
+    {
+      "path": "server/dist/services/relational-master.service.d.ts",
+      "bytes": 214,
+      "sha256": "b1983a80e326621ddd486b05812af209f9a6fbb39d611bb8d4760db0350c164c"
+    },
+    {
+      "path": "server/dist/services/relational-master.service.js",
+      "bytes": 2287,
+      "sha256": "f560fb00dfbeb651559a8391f670cbf421af1d85c72c442f405145d5afd74b66"
+    },
+    {
+      "path": "server/dist/services/relational-master.service.js.map",
+      "bytes": 2916,
+      "sha256": "18414d8221716257055d0b4d0f68317fa26a2c9d099814099e15570e9c9077ad"
+    },
+    {
+      "path": "server/dist/services/studio-custom-fields.service.d.ts",
+      "bytes": 1021,
+      "sha256": "d72df989be6829587d5aca5188aa71736f00456c752a11ed48e46e2814f60a7f"
+    },
+    {
+      "path": "server/dist/services/studio-custom-fields.service.js",
+      "bytes": 3427,
+      "sha256": "2f33c22f18e11f635961f930120a6550a512a91fe45015201d3513bb8ca0b502"
+    },
+    {
+      "path": "server/dist/services/studio-custom-fields.service.js.map",
+      "bytes": 3719,
+      "sha256": "d559351bb96d801c082b863658703ba38f0eefb334c0c675da05b481b1074931"
+    },
+    {
+      "path": "server/dist/services/studio-flow-renderer.service.d.ts",
+      "bytes": 1044,
+      "sha256": "82e0422380e33eb40c1f0bdc2020d3e9350a9b473c46cd6bbedfeffeea11b471"
+    },
+    {
+      "path": "server/dist/services/studio-flow-renderer.service.js",
+      "bytes": 26931,
+      "sha256": "8f379120c04d8b628c4043bb5e9031122447de1f34c654efe8a555bb4781defc"
+    },
+    {
+      "path": "server/dist/services/studio-flow-renderer.service.js.map",
+      "bytes": 32443,
+      "sha256": "efd688d7b2e300787cbf2b6cb79ecbb93754e7d99089bad095bf8c0835341c71"
+    },
+    {
+      "path": "server/dist/services/studio-font.service.d.ts",
+      "bytes": 578,
+      "sha256": "2888a3ddd3eba5863da7acaf024969d7b14ba14cee02a82b5fec6c9b8156b81a"
+    },
+    {
+      "path": "server/dist/services/studio-font.service.js",
+      "bytes": 2407,
+      "sha256": "694e8a80b5a3e02d4c4bae326a89b9da134c333936954be1e20a7e7ee6fe0c9a"
+    },
+    {
+      "path": "server/dist/services/studio-font.service.js.map",
+      "bytes": 2819,
+      "sha256": "5b2b8031974d7af260d5c17cf0c203129479396957fa3edd883df67ca4ec681f"
+    },
+    {
+      "path": "server/dist/services/studio-plan.service.d.ts",
+      "bytes": 908,
+      "sha256": "d0d5db443956e124964e603ddb1dabfbfef66fde5eb7481bcc6dd3c0816450fe"
+    },
+    {
+      "path": "server/dist/services/studio-plan.service.js",
+      "bytes": 11795,
+      "sha256": "ca930c3f5cf1285429adb7e63cc9cd35a31e2a0875f7f7f219afcc9f6bc2f364"
+    },
+    {
+      "path": "server/dist/services/studio-plan.service.js.map",
+      "bytes": 12969,
+      "sha256": "e91020240422d927e09379fb762c9dcfb68cc5aa4fd2b6bfc16c014d20e18487"
+    },
+    {
+      "path": "server/dist/services/studio-render-runner.service.d.ts",
+      "bytes": 360,
+      "sha256": "213fb61bcee439299cfb402c9f63e7d76698deb9f84fa10ff1cb934129cfa0c2"
+    },
+    {
+      "path": "server/dist/services/studio-render-runner.service.js",
+      "bytes": 3030,
+      "sha256": "cdfd7c13b368f99b35e1f3402393ebf15087d6cc37b2d4d8601c59e3552040d0"
+    },
+    {
+      "path": "server/dist/services/studio-render-runner.service.js.map",
+      "bytes": 3107,
+      "sha256": "b150a06db5da1a71dde6d5ce4a117a62d5ed38af9b269d17db44327416c400e9"
+    },
+    {
+      "path": "server/dist/services/studio-render-worker.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "server/dist/services/studio-render-worker.js",
+      "bytes": 6492,
+      "sha256": "2ff088b97fecae49b553a975f22f1447b3ec04263ce78a192ae342550cf01685"
+    },
+    {
+      "path": "server/dist/services/studio-render-worker.js.map",
+      "bytes": 6160,
+      "sha256": "a6457c318819ec414c62a8b2c452c687caa285325a25ede2c55de407c5bbe77e"
+    },
+    {
+      "path": "server/dist/services/studio-stationery.service.d.ts",
+      "bytes": 859,
+      "sha256": "8b29383adfb059dab89b8d3f6b3b14d0b721c75b64e374526f0708e53639ddbd"
+    },
+    {
+      "path": "server/dist/services/studio-stationery.service.js",
+      "bytes": 12388,
+      "sha256": "e369c6a81f422f018833729cd91c0da1b55c009958676011aae96633aa9edc99"
+    },
+    {
+      "path": "server/dist/services/studio-stationery.service.js.map",
+      "bytes": 14182,
+      "sha256": "03cadea23ac632d4b953e301f02f6e7fc265db59236cdd75519587cd6f4c83f0"
+    },
+    {
+      "path": "server/dist/services/studio-typography.service.d.ts",
+      "bytes": 874,
+      "sha256": "07139fb4229c7f59d317b80ad61a1301ae1c073ed4d27853e10913dd6f95817a"
+    },
+    {
+      "path": "server/dist/services/studio-typography.service.js",
+      "bytes": 4296,
+      "sha256": "4ca9c8bad2ff5ca15cf3c08a87be5326f9d4795bf53615cd2458427362d87d28"
+    },
+    {
+      "path": "server/dist/services/studio-typography.service.js.map",
+      "bytes": 5737,
+      "sha256": "77ad9e15c79139d09b328d524860f62bb27ae3a6cc0bfa2e18e81829686e7a0e"
+    },
+    {
+      "path": "server/dist/services/summary.service.d.ts",
+      "bytes": 239,
+      "sha256": "97e35720e166656df5b03c2223b74f89cd724a2c1700a0d645e2d1c793e255f7"
+    },
+    {
+      "path": "server/dist/services/summary.service.js",
+      "bytes": 1865,
+      "sha256": "2bf0092035b444906c14163cc016d279834fe093c422bdf009eace83901f554f"
+    },
+    {
+      "path": "server/dist/services/summary.service.js.map",
+      "bytes": 2318,
+      "sha256": "00f79beeebd4edf13a1832831133185375b6d9b32cf7c928705f5dc293eb0508"
+    },
+    {
+      "path": "server/dist/services/temporary-purchase-order.service.d.ts",
+      "bytes": 2093,
+      "sha256": "beb3b48683b82a73dfaa9c33c447fd75e4f58138382cb5382f439b8dc4a7010c"
+    },
+    {
+      "path": "server/dist/services/temporary-purchase-order.service.js",
+      "bytes": 8396,
+      "sha256": "4b77f75e356f9ff547a4d7ba42b9fc5b16b1fa78d72d11e3a3781b4e48e95e6e"
+    },
+    {
+      "path": "server/dist/services/temporary-purchase-order.service.js.map",
+      "bytes": 9257,
+      "sha256": "5a30da483b28a9309872b9b176e06ae75684cf23cecb30f0e0241108d7de42ec"
+    },
+    {
+      "path": "server/dist/services/transaction.service.d.ts",
+      "bytes": 692,
+      "sha256": "69bf4b32e51c57278c9ce874338f9fa119bf1f20e5a419c64338feecd7ad530a"
+    },
+    {
+      "path": "server/dist/services/transaction.service.js",
+      "bytes": 18604,
+      "sha256": "7748b67e533789dbf682d5be9910f9486f62b402a8fbaf41e68437e5f6175ef4"
+    },
+    {
+      "path": "server/dist/services/transaction.service.js.map",
+      "bytes": 21056,
+      "sha256": "ecb1a29fe0c297de40e7c4445cca2df7934b1e28a544e42d11314a14ad2c8481"
+    },
+    {
+      "path": "server/dist/services/workflow-policy.service.d.ts",
+      "bytes": 3724,
+      "sha256": "4dadd7dc81c7a156e4c02e8b5f295465660c5d54656da2db84b40f7be7fb5928"
+    },
+    {
+      "path": "server/dist/services/workflow-policy.service.js",
+      "bytes": 5584,
+      "sha256": "a163a40ee40b205af328c24eef2d05c7f5576de313f46cc53ded7f6e96cbde6a"
+    },
+    {
+      "path": "server/dist/services/workflow-policy.service.js.map",
+      "bytes": 7392,
+      "sha256": "9db2eff3b565019cd42a0a9f421fcc48c0d25a8ee703c8ee8bc7ef28a40365da"
+    },
+    {
+      "path": "server/dist/shared/document-studio/api-contract.d.ts",
+      "bytes": 76457,
+      "sha256": "fd0c91a1d2357b6955b0f453a506dcd58b877a99b978dcbe791877d3881596cc"
+    },
+    {
+      "path": "server/dist/shared/document-studio/api-contract.js",
+      "bytes": 4088,
+      "sha256": "66e55bdacf3aeb98a992dc072b4063d3649cd8c8450aa2a17dc46cb59878179f"
+    },
+    {
+      "path": "server/dist/shared/document-studio/api-contract.js.map",
+      "bytes": 5466,
+      "sha256": "203123d1dd1f2ca242a61c270844dd850db68ca2f72fd446d9e3892359e34ae2"
+    },
+    {
+      "path": "server/dist/shared/document-studio/canonical.d.ts",
+      "bytes": 458,
+      "sha256": "935d8e640898fa4c1dc07aa95d92f4c25bf2b5a6490444d17ce813b643137a80"
+    },
+    {
+      "path": "server/dist/shared/document-studio/canonical.js",
+      "bytes": 1932,
+      "sha256": "f9637711c6f27a92bda0c4239d015d57b248aa235e4e09313104d7393334dbf7"
+    },
+    {
+      "path": "server/dist/shared/document-studio/canonical.js.map",
+      "bytes": 1754,
+      "sha256": "f7909621898a49842dc1c675c46d23b3f530da812635ecabd7b2e9968d8dfd0a"
+    },
+    {
+      "path": "server/dist/shared/document-studio/field-registry.d.ts",
+      "bytes": 8198,
+      "sha256": "b282fc7093c4a0dabf31549bf06f30865daef58bf132ad7bf4288672e79e1a85"
+    },
+    {
+      "path": "server/dist/shared/document-studio/field-registry.js",
+      "bytes": 3431,
+      "sha256": "f4cf2364f6a4287dc7607459b7fc5a27ed74f3229d7fd8c50ffae121c152a1d5"
+    },
+    {
+      "path": "server/dist/shared/document-studio/field-registry.js.map",
+      "bytes": 4110,
+      "sha256": "b54ba7f909f6504448f7f66e661781d71b0f0b3e6aea1bb0a7a7acb0bb538af0"
+    },
+    {
+      "path": "server/dist/shared/document-studio/fixed-design.d.ts",
+      "bytes": 7926,
+      "sha256": "03b4c383ace7190d41c9ececf699bfb3ba73e85b20e2e234ff34970fdcbc6850"
+    },
+    {
+      "path": "server/dist/shared/document-studio/fixed-design.js",
+      "bytes": 7783,
+      "sha256": "99e89454451040b89543e0cdc43e38ca57aa824dbb652f8b44187e8a58bffabe"
+    },
+    {
+      "path": "server/dist/shared/document-studio/fixed-design.js.map",
+      "bytes": 11253,
+      "sha256": "a14e23022f03d2379a85f7203f31477ccd24f2287549eb22716dfca6fc574f2c"
+    },
+    {
+      "path": "server/dist/shared/document-studio/fixtures.d.ts",
+      "bytes": 22645,
+      "sha256": "d2853888f5dc5644235f5a8a52e1ba179ae0338d7d210c22ba8a7c35b9adb209"
+    },
+    {
+      "path": "server/dist/shared/document-studio/fixtures.js",
+      "bytes": 5540,
+      "sha256": "7d5540f42a679004b0a555316eb43439ef3608e67dbfe97c34c7e0b0d800015c"
+    },
+    {
+      "path": "server/dist/shared/document-studio/fixtures.js.map",
+      "bytes": 5834,
+      "sha256": "09d3bbfbbe7d5979411b3480871be153ff3ce928aa68be46b349e44ffaeca56f"
+    },
+    {
+      "path": "server/dist/shared/document-studio/index.d.ts",
+      "bytes": 452,
+      "sha256": "aa36e29a976391c130a3ddce07d8272c993e937f8d0d23707982299bc7a2f7f8"
+    },
+    {
+      "path": "server/dist/shared/document-studio/index.js",
+      "bytes": 485,
+      "sha256": "96c357c22d24d75359fbbb18d62b6602917d16ac04925699ca426271cda3951f"
+    },
+    {
+      "path": "server/dist/shared/document-studio/index.js.map",
+      "bytes": 424,
+      "sha256": "8efd4ae1a12ad19aca4d1b243911d7e907cff9e9c1d42925a1532c07105cff30"
+    },
+    {
+      "path": "server/dist/shared/document-studio/json-schema.d.ts",
+      "bytes": 20816,
+      "sha256": "5c2ff4870cde2e0238fa92d8bcd1b7af77a3836a567ac8c6dcfc9dd5de35e41b"
+    },
+    {
+      "path": "server/dist/shared/document-studio/json-schema.js",
+      "bytes": 1686,
+      "sha256": "b480e13970b6c29d48075ea608614fe4bf34b7eb38edeb0452430454069ef30d"
+    },
+    {
+      "path": "server/dist/shared/document-studio/json-schema.js.map",
+      "bytes": 678,
+      "sha256": "40d10470b332328ac26c8a310a6e85cc277d80107fdfef6332d8ddbd4f167cec"
+    },
+    {
+      "path": "server/dist/shared/document-studio/library-contract.d.ts",
+      "bytes": 24985,
+      "sha256": "c611963d91ec573963f72a3763d0d9b3b572a2a30e8b9ba5cfbd97d0f7027631"
+    },
+    {
+      "path": "server/dist/shared/document-studio/library-contract.js",
+      "bytes": 1045,
+      "sha256": "4b6eb8faaa173034a3c0bbbad2ba011b39dabdb742041d876c06168d429a93ad"
+    },
+    {
+      "path": "server/dist/shared/document-studio/library-contract.js.map",
+      "bytes": 1296,
+      "sha256": "c50f5520a4ece8c3fb660789289c31628e00f1bf3849c2638fd6c5284fc09561"
+    },
+    {
+      "path": "server/dist/shared/document-studio/primitives.d.ts",
+      "bytes": 3683,
+      "sha256": "a86a122c14b324fedb488bb536fc4dd6bd7bf814bed608d602b60202da997e68"
+    },
+    {
+      "path": "server/dist/shared/document-studio/primitives.js",
+      "bytes": 6190,
+      "sha256": "8f28102d78690feb829ebd2ca7cc9a47eb5412fdae481b267932dc5dffeab2a9"
+    },
+    {
+      "path": "server/dist/shared/document-studio/primitives.js.map",
+      "bytes": 7006,
+      "sha256": "7485627b81b70c7d2b1131bb687273089be14a7eb04d5656265af49248e2e9b7"
+    },
+    {
+      "path": "server/dist/shared/document-studio/print-contract.d.ts",
+      "bytes": 27270,
+      "sha256": "fefe29e2e4491f9674591e999376105b31cfa6998b5a2ab3410cec9881efeb92"
+    },
+    {
+      "path": "server/dist/shared/document-studio/print-contract.js",
+      "bytes": 13639,
+      "sha256": "558e52e4822f7a740d9bfc6b246229001b86821aa02d50f689d8c76094b78b05"
+    },
+    {
+      "path": "server/dist/shared/document-studio/print-contract.js.map",
+      "bytes": 15490,
+      "sha256": "0f85981a34924f31f25e2b7044babea7d727a32d46ad1a93790408b3847f2c64"
+    },
+    {
+      "path": "server/dist/shared/document-studio/prompts.d.ts",
+      "bytes": 234,
+      "sha256": "b88b3c341964f756755705a9f5645545decb1aa124895595c5b9932ae69a5309"
+    },
+    {
+      "path": "server/dist/shared/document-studio/prompts.js",
+      "bytes": 3840,
+      "sha256": "ae6ee8125fba06502653cffb6c8b2bce2fe82fe6743bda494d71c9c6cecc7891"
+    },
+    {
+      "path": "server/dist/shared/document-studio/prompts.js.map",
+      "bytes": 2860,
+      "sha256": "7e5d591f74970788bc17bd902972777462f6b082c3adf65bb396650767e3c65c"
+    },
+    {
+      "path": "server/dist/shared/document-studio/stationery.d.ts",
+      "bytes": 7697,
+      "sha256": "fed5503cdd296676c057f92f0d610439bf7644c78ca4e2409ad5ca5bb955e985"
+    },
+    {
+      "path": "server/dist/shared/document-studio/stationery.js",
+      "bytes": 2865,
+      "sha256": "9a324235f15017553930eba0daa24c2cb33aa0eba42e30e1159e59d8e73d5e5f"
+    },
+    {
+      "path": "server/dist/shared/document-studio/stationery.js.map",
+      "bytes": 4359,
+      "sha256": "abc3210b2aab0fda2c7db9967f1257aa432f699a50460743cbc753f15ef34d3c"
+    },
+    {
+      "path": "server/dist/shared/document-studio/studio-contract.d.ts",
+      "bytes": 1546,
+      "sha256": "80489c45885e674762fe241eb3d5949478ae9c37ac0f274b1bb85f9b988a0746"
+    },
+    {
+      "path": "server/dist/shared/document-studio/studio-contract.js",
+      "bytes": 1307,
+      "sha256": "9fbc40e8eaa25518479eecf35002324bc3ac2067d338a929d79cd4e2a3666c1c"
+    },
+    {
+      "path": "server/dist/shared/document-studio/studio-contract.js.map",
+      "bytes": 1814,
+      "sha256": "3c85b67c050af8dee6f8188437f9a1f7d9dabed58521bca6dcc14ee3282ba515"
+    },
+    {
+      "path": "server/dist/shared/document-studio/template-schema.d.ts",
+      "bytes": 81317,
+      "sha256": "a8f69d64f104cd7789f99ca22247ef91849cc9c66df96c5cf5f7f50f537dad40"
+    },
+    {
+      "path": "server/dist/shared/document-studio/template-schema.js",
+      "bytes": 17313,
+      "sha256": "c0cba2837b041dbd0323bab0c5ae151e56e27d7b36ffd1ff8a4712990ceec156"
+    },
+    {
+      "path": "server/dist/shared/document-studio/template-schema.js.map",
+      "bytes": 21951,
+      "sha256": "d9676b51e390387e92877fa9bf53495527afbcfe7aff6f9efaab3e4cc52f7083"
+    },
+    {
+      "path": "server/dist/shared/financial-reports.d.ts",
+      "bytes": 1631,
+      "sha256": "61ac813b49028bead6fbfd1c8939889565660a12acd76608b322e604f421fdaf"
+    },
+    {
+      "path": "server/dist/shared/financial-reports.js",
+      "bytes": 294,
+      "sha256": "26833a41abf9a797248f8c238e563a651e9769988cf14720499962e9836e966e"
+    },
+    {
+      "path": "server/dist/shared/financial-reports.js.map",
+      "bytes": 350,
+      "sha256": "f427da26c6d52774d5841ee5f5424e9a7d38884f4ffb5a14a8106464ff111a5f"
+    },
+    {
+      "path": "server/dist/shared/ocr.d.ts",
+      "bytes": 559,
+      "sha256": "84dfc24abc47e84b6e75f3645f3a980f5492b40885f9ab0cea53a611c73dac9b"
+    },
+    {
+      "path": "server/dist/shared/ocr.js",
+      "bytes": 2410,
+      "sha256": "61963d242e89c164fb7088bb41b469910d3c2660e4f9989cbfc70dc315d860c2"
+    },
+    {
+      "path": "server/dist/shared/ocr.js.map",
+      "bytes": 3464,
+      "sha256": "732146ae26582447fbfa1af93e46f9e317724d1905886a6899a94ecaaac835c7"
+    },
+    {
+      "path": "server/dist/shared/payment-allocation.d.ts",
+      "bytes": 543,
+      "sha256": "4d01acc411558a3e83606996477eabb6fa92e19f1ce54f33332e669d1a4de4fa"
+    },
+    {
+      "path": "server/dist/shared/payment-allocation.js",
+      "bytes": 1464,
+      "sha256": "3f17e769f9669d11e471cf40865f83d11af7de8906d93f4a4b51a9c1f258aca2"
+    },
+    {
+      "path": "server/dist/shared/payment-allocation.js.map",
+      "bytes": 2138,
+      "sha256": "e780a2ed72f614409826b382a66c03125b5f30f793a9519c0c2ccb47d469fb58"
+    },
+    {
+      "path": "server/hostinger.cjs",
+      "bytes": 469,
+      "sha256": "87448fb460b6216cfdd255c3e8b6a5d327dd9648c6787266ced2bf0ed99d678b"
+    },
+    {
+      "path": "server/migrations/202612090001_application_schema.cjs",
+      "bytes": 13924,
+      "sha256": "977ff6b93b580be01fc47eb95ab25df0cd7615b0b4d601faa4ab14e9faf18e49"
+    },
+    {
+      "path": "server/migrations/202612090002_editor_sources.cjs",
+      "bytes": 940,
+      "sha256": "fce5cd6aa944325c3a41901b914c12df850b1afa2e4113521e23459a3490c9d1"
+    },
+    {
+      "path": "server/migrations/202612090003_remove_line_attributes.cjs",
+      "bytes": 2063,
+      "sha256": "9621ff90ca5b7da5aee5d7a835b4f07ed1d74724fb48fcfa9bd44bb886d04315"
+    },
+    {
+      "path": "server/migrations/202612090004_remove_due_project.cjs",
+      "bytes": 1387,
+      "sha256": "755e235d26c7d101aecff119cfca2cc9e595c42a13239ad553b3d560d751cb5d"
+    },
+    {
+      "path": "server/migrations/202612100001_remove_adjustments.cjs",
+      "bytes": 2753,
+      "sha256": "06dd10d69636651312dd4f6f724cac1632f7577f48790189f49fb8ae83bbcb12"
+    },
+    {
+      "path": "server/migrations/202612130001_document_studio_library.cjs",
+      "bytes": 4863,
+      "sha256": "da8ce445de6d3abbae3b9702ab890b591695f15831787ad7650c523e3121e929"
+    },
+    {
+      "path": "server/migrations/202612130002_document_print_preservation.cjs",
+      "bytes": 3999,
+      "sha256": "721f3432ced21ef1ef2bced8f1dd5b4f5b6c6da751e7cdc43597a01090fc9af6"
+    },
+    {
+      "path": "server/migrations/202612130003_document_studio_plans.cjs",
+      "bytes": 2314,
+      "sha256": "8a35a3addf25f0f7136c1e7ba3339f0c6c75882fa18270ec2f57739bc7dfb880"
+    },
+    {
+      "path": "server/migrations/202612130004_document_studio_v2.cjs",
+      "bytes": 384,
+      "sha256": "80aa85e5560fb1ba580d91a7b6ff584a820c2ce921f3316d7fbd57411c12ba0b"
+    },
+    {
+      "path": "server/migrations/202612140005_document_studio_v3.cjs",
+      "bytes": 384,
+      "sha256": "5bc95e9310cce1d2dac85df5fc69a3e3d95b988d82e444cd8ae17f3ec07482a8"
+    },
+    {
+      "path": "server/migrations/202612250001_customer_finance.cjs",
+      "bytes": 3375,
+      "sha256": "cedcd377765f5e803ee2dbca95a02c8269f5e1fca76aede45408bf64539aada4"
+    },
+    {
+      "path": "server/migrations/202612250002_finance_integrity.cjs",
+      "bytes": 973,
+      "sha256": "26813788270af00e5ab43569429127a4aebb4e520e76fe8d20e96221fa252936"
+    },
+    {
+      "path": "server/migrations/202612260001_payment_settlements.cjs",
+      "bytes": 3221,
+      "sha256": "5d6d08e85c40a47724f341c6bf2f09b476bd578991afe8cba53303497babc6ae"
+    },
+    {
+      "path": "server/migrations/202612260002_receipt_revision.cjs",
+      "bytes": 874,
+      "sha256": "5d26be8ffff441e5c75e2ea73988c1e60b2b9829031bba4cde15889470a586cf"
+    },
+    {
+      "path": "server/migrations/202612260003_deduction_order.cjs",
+      "bytes": 2792,
+      "sha256": "d1077d935178b668a84a3f527e495bce5e88b8a7de7562cf43942b0a675f651c"
+    },
+    {
+      "path": "server/package.json",
+      "bytes": 1590,
+      "sha256": "c0607ed8bf4981af53d41f9ec361f732387664cc08771ba8be650f28c170a80b"
+    },
+    {
+      "path": "server/scripts/build.mjs",
+      "bytes": 672,
+      "sha256": "edd836143dca1e17a0a3a706885e1669ab4471adb75b0fb1f38a86cd218ad07a"
+    },
+    {
+      "path": "server/scripts/setup-ocr.mjs",
+      "bytes": 2087,
+      "sha256": "a16b3034dbbb295ade202932846930896c8a5c50ad3a6dd7549afa5262f16cd7"
+    },
+    {
+      "path": "server/src/app.ts",
+      "bytes": 2549,
+      "sha256": "c3ca6c75ee8d84529dfdbcad89c8aa1e740f00bfc5caebdd8b8309d499ce2e57"
+    },
+    {
+      "path": "server/src/bidi-js.d.ts",
+      "bytes": 427,
+      "sha256": "634f78954f633ed1be59f1de81500535fb1732311c702aabd3a2eb56f5da922f"
+    },
+    {
+      "path": "server/src/cli/database-backup.ts",
+      "bytes": 2918,
+      "sha256": "789c46149f1c99ac0dbd3a2b6c8886c1381a2e50baf27484ae23633795b440fd"
+    },
+    {
+      "path": "server/src/cli/operations.ts",
+      "bytes": 3006,
+      "sha256": "c96996e1ebb1cc7057f46d6a5aa125a890ac7311f3db75c81d14ce42f604695c"
+    },
+    {
+      "path": "server/src/config/env.ts",
+      "bytes": 1756,
+      "sha256": "707dec21cc9d50cd4bb2c2206440c84324362ef61d8de48d9444605341888b0b"
+    },
+    {
+      "path": "server/src/database/knex.ts",
+      "bytes": 1304,
+      "sha256": "fad9f378fdeee5d806071eb867d535abddd152f87a70a84c4a041dda915b21db"
+    },
+    {
+      "path": "server/src/index.ts",
+      "bytes": 845,
+      "sha256": "6e9873057b9d5fa6b80734d0f877af9f7d5fe5ff0763906d838ab8db86a3ee7d"
+    },
+    {
+      "path": "server/src/middleware/api-contract.ts",
+      "bytes": 1084,
+      "sha256": "508a33d6400fe67a91b8da64a1b9fce969445962a92c2e883e7af73290769123"
+    },
+    {
+      "path": "server/src/middleware/installation-key.ts",
+      "bytes": 871,
+      "sha256": "279944472057e20a3affc3614294ff907089c318696a0950d59e2b1b357779fe"
+    },
+    {
+      "path": "server/src/routes/auth.routes.ts",
+      "bytes": 15931,
+      "sha256": "9cfce382efe16e38b854bc31e7921d3ad757658de4510b7264f5ff56ec2ec6e8"
+    },
+    {
+      "path": "server/src/routes/business.routes.ts",
+      "bytes": 37899,
+      "sha256": "0289aff4922415d4c5dcc021b71deee77ad2ad723f7cf0ae8dc9c643a5dba037"
+    },
+    {
+      "path": "server/src/routes/customer-finance.routes.ts",
+      "bytes": 3522,
+      "sha256": "e2f60fe49d594ce5d106a4f7b174a31989678899b46d242fdb8c449fcf9d2e2c"
+    },
+    {
+      "path": "server/src/routes/database-backups.routes.ts",
+      "bytes": 4801,
+      "sha256": "d8511363800f7bb2a84728148138f8729b89af729b5d5e55b1c23c40dd96349b"
+    },
+    {
+      "path": "server/src/routes/document-studio.routes.ts",
+      "bytes": 13681,
+      "sha256": "a40ef6ea9877d5191c9373c7408f0d53a3c3d68deaf479352e6a5cbf26a34124"
+    },
+    {
+      "path": "server/src/routes/financial-reports.routes.ts",
+      "bytes": 3942,
+      "sha256": "409db073e365f5d19c569aecef2712113e23b1c15f3b8e696745f6e9d4578085"
+    },
+    {
+      "path": "server/src/routes/health.routes.ts",
+      "bytes": 501,
+      "sha256": "de37d85d95cd6204172da61effec40b8362889cf9c2995dcf1513be4a1a9c8ef"
+    },
+    {
+      "path": "server/src/routes/installation.routes.ts",
+      "bytes": 4779,
+      "sha256": "050f35e05b7ddd622463fe2392eaac00397527987e7c6d547e93d763efa2095c"
+    },
+    {
+      "path": "server/src/routes/settings.routes.ts",
+      "bytes": 12492,
+      "sha256": "925e0f9ff762cfbb21c0b012195d06e393f05ebf58f78eabeeb1d720dfc7801d"
+    },
+    {
+      "path": "server/src/routes/transaction-workspace.routes.ts",
+      "bytes": 12050,
+      "sha256": "f1cdbb14847539dc8ac3b44882842e30134a4404c4e8875bf13f1e45a771af08"
+    },
+    {
+      "path": "server/src/services/audit-query.service.ts",
+      "bytes": 4790,
+      "sha256": "93b9d175f7e64470c01512f5a0b930ff8ef1aca401a22d00cd12053ef1a5839e"
+    },
+    {
+      "path": "server/src/services/backup.service.ts",
+      "bytes": 19184,
+      "sha256": "dbb6c214dd1dd099b32de3194facbe1799de5111986e90a9ee5027984ed883d4"
+    },
+    {
+      "path": "server/src/services/customer-finance.service.ts",
+      "bytes": 9929,
+      "sha256": "6b0aff4b77b1296216f88cc65f6a109b7c55cbbf6ac395a329d49ae7cd4f46c1"
+    },
+    {
+      "path": "server/src/services/database-backup-format.service.ts",
+      "bytes": 7133,
+      "sha256": "0ebf1371e25b0c0c36b39a35b89ea48466bd6b57ec9870be3f692a4b57c4d624"
+    },
+    {
+      "path": "server/src/services/database-backup-key.service.ts",
+      "bytes": 6598,
+      "sha256": "98fead087d994c22192eff0a58835b9b679cb85256d5f23b6bb7cfeb47b456a2"
+    },
+    {
+      "path": "server/src/services/database-backup-native.service.ts",
+      "bytes": 7312,
+      "sha256": "aa54109fbe11d472f37eb60f716dc64aa94279ad002d76a205dcf6641cfb9ee5"
+    },
+    {
+      "path": "server/src/services/database-backup-task.service.ts",
+      "bytes": 1656,
+      "sha256": "2340fb4bfce1254b2ec70c0b2e50ccd91be835c764eaf123876c85e9ea0d0feb"
+    },
+    {
+      "path": "server/src/services/database-backup.service.ts",
+      "bytes": 24525,
+      "sha256": "c38aa8f7fe237bfc40ce2255f7b068cb3d4f38fa6d3c5520ccb7b87c450d7d80"
+    },
+    {
+      "path": "server/src/services/database-config.service.ts",
+      "bytes": 3537,
+      "sha256": "727d928e70ea03e49d3081501cdbe111b76f2a3cbbcc419dc31024efe93871eb"
+    },
+    {
+      "path": "server/src/services/distinct-bill-design.service.ts",
+      "bytes": 9972,
+      "sha256": "4a4fcf3af36488879b01617bda59a1a24875b984bdeb4d56afcaee700c0aa977"
+    },
+    {
+      "path": "server/src/services/document-print.service.ts",
+      "bytes": 6487,
+      "sha256": "f3810333704c7a33f53757d61c4760cba315763f18042badceab3e328f151b69"
+    },
+    {
+      "path": "server/src/services/document-studio-hash.service.ts",
+      "bytes": 609,
+      "sha256": "6de1ae5e1b5b09613f8ce4dc341173a0fc79ba383400d62c1429474b52ed464a"
+    },
+    {
+      "path": "server/src/services/document-studio-library.service.ts",
+      "bytes": 39082,
+      "sha256": "9f19083969116b2dedee2e93691d0fc98f44241a6f2ea9f49622a119a084aa98"
+    },
+    {
+      "path": "server/src/services/document-studio-storage.service.ts",
+      "bytes": 4871,
+      "sha256": "8f9a18303aba8b0f50b62f45f45ea936c7df75b9b6c4ddeb5742e958b6f64692"
+    },
+    {
+      "path": "server/src/services/editor-defaults.service.ts",
+      "bytes": 1618,
+      "sha256": "7d53fb6fcf201425094cc6555fc734dbc22ada3e4f8461d0fd57a990fc4f107e"
+    },
+    {
+      "path": "server/src/services/editor-metadata.service.ts",
+      "bytes": 1618,
+      "sha256": "e5a4fee18332feba78fe6806266c1b9012a440ea3265ca77b4de1c65edb6973b"
+    },
+    {
+      "path": "server/src/services/financial-report-export.service.ts",
+      "bytes": 3542,
+      "sha256": "fb9eb74037ed49e24a97e1e30fa3fe812458f1f709db19480de4b3d67fbace16"
+    },
+    {
+      "path": "server/src/services/financial-report-pdf.service.ts",
+      "bytes": 4555,
+      "sha256": "09ed4f80f43e303032adeb6aa07389c4c733b0dd0217044daa2b4526cd7de14c"
+    },
+    {
+      "path": "server/src/services/financial-report.service.ts",
+      "bytes": 17842,
+      "sha256": "7d36162c7978f7c25df770464dbd1fd057b043f5fd4708e64b441f022899a4ba"
+    },
+    {
+      "path": "server/src/services/installation.service.ts",
+      "bytes": 3388,
+      "sha256": "732c892fcb7ea8ccd811ddbe60a01f8e9864dcfaffcec0b6dc5d373866217469"
+    },
+    {
+      "path": "server/src/services/local-mailbox.service.ts",
+      "bytes": 1583,
+      "sha256": "bde0b4da097bc5c621e38d1aac19be8cd0dcadbfdff85fa51b3ecaca381fd0a4"
+    },
+    {
+      "path": "server/src/services/local-ocr.service.ts",
+      "bytes": 4576,
+      "sha256": "1c5a16c54481f401080ede1b715a8dd9d21a3627032f25594c3a0cca5e745ddc"
+    },
+    {
+      "path": "server/src/services/master-registration.service.ts",
+      "bytes": 5084,
+      "sha256": "eea1e2acafa3eea3cecaf95405662a62e4a78d917f5d9c95f042a7b488af0a4e"
+    },
+    {
+      "path": "server/src/services/module-permissions.service.ts",
+      "bytes": 2686,
+      "sha256": "e7c738f742c37c0b5091403526b3b2d93834a48c5fb94b71903f77293358cdea"
+    },
+    {
+      "path": "server/src/services/numbering.service.ts",
+      "bytes": 2880,
+      "sha256": "3f3633a517775b9c0bd8c55444cc05353f8b1fde78c2bf8e82835c852c82c7f5"
+    },
+    {
+      "path": "server/src/services/ocr-intake.service.ts",
+      "bytes": 5111,
+      "sha256": "79fbb2d918c1984bdb6c8f5dfc41bafee3f2e45d47bede3e20f76d4d8cfd2771"
+    },
+    {
+      "path": "server/src/services/ocr-ipc-protocol.ts",
+      "bytes": 3644,
+      "sha256": "03a3b74aba2a3bb4e8d0540acf82569cb0fdf383ee61e868668d18ad37c2f675"
+    },
+    {
+      "path": "server/src/services/ocr-ipc.service.ts",
+      "bytes": 9581,
+      "sha256": "96cbcbaa77875950e48a373e5a06a0c9e0ce31a30ff705e9c63da7ef53078bea"
+    },
+    {
+      "path": "server/src/services/ocr-query.service.ts",
+      "bytes": 4467,
+      "sha256": "36f7604b0d758054c22c9da41026549d6a242b0f2cfce8c9dcdaf7283e84b89c"
+    },
+    {
+      "path": "server/src/services/ocr.service.ts",
+      "bytes": 3587,
+      "sha256": "468b54303b1befe22912680e26f6d5d221caeff49106832c3ff9a1c0ec80471c"
+    },
+    {
+      "path": "server/src/services/password.service.ts",
+      "bytes": 858,
+      "sha256": "81618349fec90b43e1c65c4e87b3468144a5335d2a0c279eb559b3b2410d06f4"
+    },
+    {
+      "path": "server/src/services/payment-settlement.service.ts",
+      "bytes": 17885,
+      "sha256": "d2e654050bf59f2cdd27669e76728108b89b6be0160809f1e49b24c3d331d461"
+    },
+    {
+      "path": "server/src/services/pdf-artifact.service.ts",
+      "bytes": 6156,
+      "sha256": "e479a678355694aefdb12ea4f6b1db9c1a331d1320c3c911d5d159ae92868985"
+    },
+    {
+      "path": "server/src/services/pdf.service.ts",
+      "bytes": 5760,
+      "sha256": "532a28b2a6e5d76c9f7b68920541c22b0a27a036c527acc6772a3338cff5ac69"
+    },
+    {
+      "path": "server/src/services/po-identity.service.ts",
+      "bytes": 781,
+      "sha256": "5d7543122d5896ba040187e245c716b2a5ecce4190ac43ef35f15036aa71079e"
+    },
+    {
+      "path": "server/src/services/print-context.service.ts",
+      "bytes": 17980,
+      "sha256": "7e46963e638787f5f0262a6f6728a599724829b684d40635926fab0e140a44e7"
+    },
+    {
+      "path": "server/src/services/print-dispatcher.service.ts",
+      "bytes": 4101,
+      "sha256": "fcb0975067fe173e456b3c9537ee8c44244a6c2ebc0c0f5edce7d2beebb5ba81"
+    },
+    {
+      "path": "server/src/services/print-revision-foundation.service.ts",
+      "bytes": 7837,
+      "sha256": "c4467eec323c85028416dfbf3104bc1afd22b2e80ac4bf3265d534f4f94d635a"
+    },
+    {
+      "path": "server/src/services/purchase-order-authorization.service.ts",
+      "bytes": 710,
+      "sha256": "124ea29b7d184788ef50e10a3849b1fe0ccf0b3502e9f766f27a9a8a63205598"
+    },
+    {
+      "path": "server/src/services/purchase-order-product.service.ts",
+      "bytes": 1211,
+      "sha256": "e918c52cc3f5300a59f9f5446be9e92384648c81df0079cbaa1b919f7e872de0"
+    },
+    {
+      "path": "server/src/services/record-id.service.ts",
+      "bytes": 1071,
+      "sha256": "2f78f02ad99f48b81f2bcc1c2f9a72ccb7f17ea03882c4e611f122862c324f83"
+    },
+    {
+      "path": "server/src/services/record-query.service.ts",
+      "bytes": 8735,
+      "sha256": "52f7e9c935c88ba466683b4921eb130a206db2d4bc32e08d845fc7422a7bed42"
+    },
+    {
+      "path": "server/src/services/recovery-mail.service.ts",
+      "bytes": 1982,
+      "sha256": "f724dd93343d8da03bbe6f796e56a92f773ef97203d33b815aa8711e8e2ef866"
+    },
+    {
+      "path": "server/src/services/reference-invoice-design.service.ts",
+      "bytes": 11929,
+      "sha256": "176731521a2844f51e04cbb10e15a4f552e9162a2e871c92bb3699beea7e687f"
+    },
+    {
+      "path": "server/src/services/relational-master.service.ts",
+      "bytes": 2067,
+      "sha256": "ac402842b3974b50d1fcce8e6a144f61f3a07656ff0d750c205430271088571f"
+    },
+    {
+      "path": "server/src/services/studio-custom-fields.service.ts",
+      "bytes": 3159,
+      "sha256": "a84974bb131fae89d494596d9ccc20724d55fae3de80e93efd3c3f6bcecd7d78"
+    },
+    {
+      "path": "server/src/services/studio-flow-renderer.service.ts",
+      "bytes": 21183,
+      "sha256": "ac7a3c7a5f22f8f8b104eb590ad55da26816ceba5e7fda2edfa719b3f4ad98ca"
+    },
+    {
+      "path": "server/src/services/studio-font.service.ts",
+      "bytes": 2006,
+      "sha256": "098124f738bf5f73cfdba15baecfb34a2c952887395fda74be402ccf940eab4c"
+    },
+    {
+      "path": "server/src/services/studio-plan.service.ts",
+      "bytes": 10846,
+      "sha256": "5d256a68959ceb2553bc7fba44c7b664e90168598b2d4e832dc788c5fbdbd697"
+    },
+    {
+      "path": "server/src/services/studio-render-runner.service.ts",
+      "bytes": 2971,
+      "sha256": "a337a4bc97910c6c737e6715b6cf1c76e6019a7464f3b3d7c6416f20604c8449"
+    },
+    {
+      "path": "server/src/services/studio-render-worker.ts",
+      "bytes": 5019,
+      "sha256": "bd4af77e153b089e4b8ed5424a4e52b19a45745e925cf3b000db404e23b7441e"
+    },
+    {
+      "path": "server/src/services/studio-stationery.service.ts",
+      "bytes": 10647,
+      "sha256": "4c9d13fb4a63a9647d276abe452ca022381846ce15f8dff98ea220e86061b4e4"
+    },
+    {
+      "path": "server/src/services/studio-typography.service.ts",
+      "bytes": 4051,
+      "sha256": "4c33a606198fdaccba589191dac1b3232c35d7268e4d6210f20b91a175709219"
+    },
+    {
+      "path": "server/src/services/summary.service.ts",
+      "bytes": 1778,
+      "sha256": "055bee16172ea1d1cd7313c76a8f16d3a7812ea35faa889d2aeb0833fb77f85a"
+    },
+    {
+      "path": "server/src/services/temporary-purchase-order.service.ts",
+      "bytes": 8706,
+      "sha256": "ab1940efda4e1cfcd3ac558f791923c7ecdb840695bd2a5270fa1e94fbef6e73"
+    },
+    {
+      "path": "server/src/services/transaction.service.ts",
+      "bytes": 17877,
+      "sha256": "62c3617982a277372897ffe8d710e628eb3d0cb77b39c1f774644ae08040d4b2"
+    },
+    {
+      "path": "server/src/services/workflow-policy.service.ts",
+      "bytes": 5717,
+      "sha256": "5e83a14a07c4a281d768ad5783bd9b7acf328b4087bab38d1556fd17c9c19b5a"
+    },
+    {
+      "path": "server/src/shared/document-studio/api-contract.ts",
+      "bytes": 4936,
+      "sha256": "232acef3c1833669af4e5ddcc95379932c9f1235466e5d2ee3d26e226ecb3d7c"
+    },
+    {
+      "path": "server/src/shared/document-studio/canonical.ts",
+      "bytes": 1840,
+      "sha256": "5abf3638f7e8c47bd0b2ddfae70a95c428a3bba3369508adb40dd9fd8c040307"
+    },
+    {
+      "path": "server/src/shared/document-studio/field-registry.ts",
+      "bytes": 3607,
+      "sha256": "7c194b07e0dca0285be5ed56e2af2cedeac37cb09caa1a006e91cc46319d7401"
+    },
+    {
+      "path": "server/src/shared/document-studio/fixed-design.ts",
+      "bytes": 7429,
+      "sha256": "6131c2fc562c0b27368ee7a9aef74b11895b16a2906241ebd41077b982393d8d"
+    },
+    {
+      "path": "server/src/shared/document-studio/fixtures.ts",
+      "bytes": 5218,
+      "sha256": "8f0b8a0771fee7c203f38b7508996079a1568a4eb8269f8a64ef0a5c60222081"
+    },
+    {
+      "path": "server/src/shared/document-studio/index.ts",
+      "bytes": 467,
+      "sha256": "fed917b8c14b16f7015331bfec7bc651ca438da570d10c89d43b78f9dfe373eb"
+    },
+    {
+      "path": "server/src/shared/document-studio/json-schema.ts",
+      "bytes": 1647,
+      "sha256": "dd40ca238657961829bf2d99e9f6c7d4791d25f809951df4c7a8641569adbdcc"
+    },
+    {
+      "path": "server/src/shared/document-studio/library-contract.ts",
+      "bytes": 1290,
+      "sha256": "05166b2963b7f7c299c70c2a0b347baaa7901ce6361fe738e6e675dffb53987d"
+    },
+    {
+      "path": "server/src/shared/document-studio/primitives.ts",
+      "bytes": 6596,
+      "sha256": "faae466958141b82fbe231ccf70a7b61ab62c71720c88f39b1090d9116beaac7"
+    },
+    {
+      "path": "server/src/shared/document-studio/print-contract.ts",
+      "bytes": 12540,
+      "sha256": "1bd1e2f6b019cd3518f578a50f073f202472ede83ecfdcced50350723a648203"
+    },
+    {
+      "path": "server/src/shared/document-studio/prompts.ts",
+      "bytes": 3662,
+      "sha256": "659e7735a2093a184c8a798e0eda1f6bf24f539f866500f344408a7c5aabe3f0"
+    },
+    {
+      "path": "server/src/shared/document-studio/stationery.ts",
+      "bytes": 2887,
+      "sha256": "ec0d85ab1be54cc97c60d0d85952827d32d05b17f484542e9d513c55de322bf1"
+    },
+    {
+      "path": "server/src/shared/document-studio/studio-contract.ts",
+      "bytes": 1533,
+      "sha256": "dab86ea4919fd1e941a203bc7a9e73449702c92ade9783a360d761ab52f61d84"
+    },
+    {
+      "path": "server/src/shared/document-studio/template-schema.ts",
+      "bytes": 15875,
+      "sha256": "3b84fc5ef0d282e1018d2124660a5915bb7c8d237bbe7b2d71287c407064404f"
+    },
+    {
+      "path": "server/src/shared/financial-reports.ts",
+      "bytes": 1262,
+      "sha256": "a37dc5d7b13b86a8e26b90afafcb9e4ca913c5f7256766aeeb21efe893f9fe06"
+    },
+    {
+      "path": "server/src/shared/ocr.ts",
+      "bytes": 2597,
+      "sha256": "71b08c02bd3a874eb553e51f57b69b71827fdd103d372817371645b0928bb945"
+    },
+    {
+      "path": "server/src/shared/payment-allocation.ts",
+      "bytes": 1406,
+      "sha256": "c26d3ab9d3ff2729517b8d76bd396960f0904eb5a36ed242f3a69ca4eb43209b"
+    },
+    {
+      "path": "server/tsconfig.json",
+      "bytes": 454,
+      "sha256": "6ecee63da03bbfb12f6009710661b05f26357b62534484d6cd5c47f1a770469f"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 9840,
+      "sha256": "5707feedb565d4766ce3ecaa066ed157880efc8d9f25b50a078625b4880baead"
+    },
+    {
+      "path": "src/auth.ts",
+      "bytes": 755,
+      "sha256": "2b8f474ea889407ac24ae514dbdab8f1ad817f8002790f2d3c9696badf179bd9"
+    },
+    {
+      "path": "src/business.ts",
+      "bytes": 10289,
+      "sha256": "80e9b803e14a4cc064b075c064fa76217c7b3236b40482a4d5bb491bc323cfe0"
+    },
+    {
+      "path": "src/components/Brand.tsx",
+      "bytes": 485,
+      "sha256": "b076ee285bdadfeebef2bd9f4338c147ad3ae26e695d0435d04c1663f81c2f33"
+    },
+    {
+      "path": "src/components/CustomerFinance.tsx",
+      "bytes": 2784,
+      "sha256": "b61ca1378f9be8ac24facfe6317365fce3ec165f5b3331f9f7e5175961054bf5"
+    },
+    {
+      "path": "src/components/CustomerPayments.tsx",
+      "bytes": 12025,
+      "sha256": "f1bad5472f45381bef33de6f54f811f9ad595f400428f1ce893de3c5fca28263"
+    },
+    {
+      "path": "src/components/DataTable.tsx",
+      "bytes": 6586,
+      "sha256": "39b6fd98e13180031b321329b5a122cb85a45b7d07716eab08b1ef6c0d69f14f"
+    },
+    {
+      "path": "src/components/DocumentPreview.tsx",
+      "bytes": 5860,
+      "sha256": "2e4b8adef2d768622c9fe0d91672cd4b04304947e605c6163babad23ed726631"
+    },
+    {
+      "path": "src/components/EditorLineItems.tsx",
+      "bytes": 4890,
+      "sha256": "d8fe0d858b257ed27e1b588c493ce059959f930bf70fbef4cfcec49f46dd2b1d"
+    },
+    {
+      "path": "src/components/EditorMasterModal.tsx",
+      "bytes": 2277,
+      "sha256": "fe58fbfc4e44655b7eb641a122d4feb8fccc85629413b0c36a89f103779d4617"
+    },
+    {
+      "path": "src/components/FinancialReports.tsx",
+      "bytes": 8656,
+      "sha256": "3eec2022f03244d658371961b75e88a4cb2996de868c2daf2c02577ff3adaf6c"
+    },
+    {
+      "path": "src/components/Modal.tsx",
+      "bytes": 3840,
+      "sha256": "38e348c720be08d5ee8713672ef41df1d2fae8e0c222c16a1fe3ddc16bd637c5"
+    },
+    {
+      "path": "src/components/ModuleAccess.tsx",
+      "bytes": 365,
+      "sha256": "dcbf83a65a67fc4426138ae47735150a9136e5d71540a9d797368f8fe1ee5b65"
+    },
+    {
+      "path": "src/components/RecordSelect.tsx",
+      "bytes": 4714,
+      "sha256": "f9d229b95d703f098706ec9515d2fcc644a8571b274821841f0f15d7fb7a3e80"
+    },
+    {
+      "path": "src/components/SearchableSelect.tsx",
+      "bytes": 3803,
+      "sha256": "cfa2e83cd7e4ad443d2cfb19ac6d5031240340496701f7373a3b75f38b6eb30e"
+    },
+    {
+      "path": "src/components/Sidebar.tsx",
+      "bytes": 5142,
+      "sha256": "b25f874660a6f564fb50693fb31a8463cbb2c181babac77eae8a6018455665f3"
+    },
+    {
+      "path": "src/components/Toast.tsx",
+      "bytes": 795,
+      "sha256": "0a8604613ae3dd7b01cfb07ea1270c3d8b39857173954cecc6c917108c7e9074"
+    },
+    {
+      "path": "src/components/Topbar.tsx",
+      "bytes": 11388,
+      "sha256": "1357149386065cf0086799d79fd3568724a40e5722504691923976d22c598579"
+    },
+    {
+      "path": "src/components/TransactionDetails.tsx",
+      "bytes": 4946,
+      "sha256": "554b9f3017f35c11de289eb59073f8ddf4851626da58b0a0a4a27c5a9c4d096d"
+    },
+    {
+      "path": "src/data.ts",
+      "bytes": 831,
+      "sha256": "d0b2fd3d4a9c77c1c4e85d865c83afb0030c08df40c9c291d82e464d81c00ec1"
+    },
+    {
+      "path": "src/document-studio.ts",
+      "bytes": 150,
+      "sha256": "5d0852f7c9bc241a73226cce0bd249e614d4bf2423391d63c52c90d9978bddd1"
+    },
+    {
+      "path": "src/editor-model.ts",
+      "bytes": 4690,
+      "sha256": "c6ba510f6d97375de5faeff43d51a82031c7dbe9f866d1f4aae79e81959ca088"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 344,
+      "sha256": "3ff35728ab18ee9b15c7753b9047f1a952f943f1af457568280c11752cfcf988"
+    },
+    {
+      "path": "src/navigation.ts",
+      "bytes": 251,
+      "sha256": "029e07f23e37b3489278e10e907ec2241bcabafa639d742d41f0963fd9ae7d9c"
+    },
+    {
+      "path": "src/ocr.ts",
+      "bytes": 93,
+      "sha256": "74e1b235ae1cd9099ea45249843e55dfa3f5ca28de54fa214850d7e38b9e4fee"
+    },
+    {
+      "path": "src/pages/AccountRecovery.tsx",
+      "bytes": 3076,
+      "sha256": "4255da8318faefa9baa2120fe67712176f2ce9872e8b854aea1088b9a43064ad"
+    },
+    {
+      "path": "src/pages/Advances.tsx",
+      "bytes": 5106,
+      "sha256": "2c46b8fd9824054f8b123de9f294d1bc4d8bc076b615e33e4d2356fada52c3e7"
+    },
+    {
+      "path": "src/pages/AuditHistory.tsx",
+      "bytes": 1504,
+      "sha256": "1b5c37131ee15fb457c49ee6b154e39dfabd3f9e77fbf7bf051700deda85d85a"
+    },
+    {
+      "path": "src/pages/CustomerFinancePage.tsx",
+      "bytes": 1341,
+      "sha256": "5f30edde66ebe512d8194d84f872916dc3bc027aefd2189ca5eac978d237887e"
+    },
+    {
+      "path": "src/pages/Dashboard.tsx",
+      "bytes": 5234,
+      "sha256": "31640d98aa5ceb8931156a29bfca9969d7d2d85741c14a087362c81d95c7b5c7"
+    },
+    {
+      "path": "src/pages/DatabaseBackups.tsx",
+      "bytes": 7853,
+      "sha256": "a2e38e1fb66a445cb10ff8b4a4c0bf4701f06bd90457f9ddd6f80ccd03933a4b"
+    },
+    {
+      "path": "src/pages/DocumentEditor.css",
+      "bytes": 28289,
+      "sha256": "37b75a587ee526ac4c400ab68675bd7f545952f4ae3cb29382c01bd449e75aae"
+    },
+    {
+      "path": "src/pages/DocumentEditor.tsx",
+      "bytes": 33745,
+      "sha256": "d81ddb9dffd5dffbdd99b3782027373024f3a3498f284249b1fbe150604dd6f4"
+    },
+    {
+      "path": "src/pages/Documents.tsx",
+      "bytes": 16934,
+      "sha256": "d64a6d4406f07ba5c891bcd391d53704742a355d7b187903d6032de6488cc31c"
+    },
+    {
+      "path": "src/pages/DocumentStudio.tsx",
+      "bytes": 17159,
+      "sha256": "452f4430073565e97a8b7d34c1a9351f6b943b6219a1f58be8754ac44da098f7"
+    },
+    {
+      "path": "src/pages/LocalInbox.tsx",
+      "bytes": 1999,
+      "sha256": "d0e03d94f30c149712d99af43494b0bb9cbc22cbbf88e5d8fb3d28992d769bd4"
+    },
+    {
+      "path": "src/pages/Login.tsx",
+      "bytes": 10660,
+      "sha256": "caa5e2e34f46bd9a2ade6c2e6b8f10a4d32c8752751250591c15ce851d9d7cbf"
+    },
+    {
+      "path": "src/pages/LoginRedesign.css",
+      "bytes": 13261,
+      "sha256": "6ddce91723d8816ca02ac8ad5d1d4fefb88dea7712b48bc24ade8fa97f7c6001"
+    },
+    {
+      "path": "src/pages/MasterData.tsx",
+      "bytes": 15306,
+      "sha256": "670fb985aa45117593d48a91b5a6ea6b8e3d22796cd8bf7420471a3c6eaa8bba"
+    },
+    {
+      "path": "src/pages/PurchaseOrders.tsx",
+      "bytes": 10361,
+      "sha256": "4ef2f684cdf9403cf00437af1570bef55a3febe67c2ee2aed12c906ff5f8843e"
+    },
+    {
+      "path": "src/pages/RecycleBin.tsx",
+      "bytes": 3305,
+      "sha256": "b31df58a7bb7077a8ca58c39c7f92135115df07d094cc16c4036d359c7ab892e"
+    },
+    {
+      "path": "src/pages/Reports.tsx",
+      "bytes": 5159,
+      "sha256": "4b65f5b9cbf6abad003878742dee5d5014aa40a7c7bd48972516c6fe38ff99bb"
+    },
+    {
+      "path": "src/pages/Settings.tsx",
+      "bytes": 10131,
+      "sha256": "b4705cc80a7cd7d4ae354b76c06344094dd21174ba92e5a05ce5a90858417dbb"
+    },
+    {
+      "path": "src/pages/SetupWizard.tsx",
+      "bytes": 8987,
+      "sha256": "cac4ae1cb39b9de6b03a47c35c899885c3ff932b6d286432be1dade31d35d8a0"
+    },
+    {
+      "path": "src/pages/Transactions.tsx",
+      "bytes": 3787,
+      "sha256": "6df06cfaa1d23b83152c416094bae045531f51d4e5ebd12abbe5334a7d49cdde"
+    },
+    {
+      "path": "src/pages/UserManagement.tsx",
+      "bytes": 5049,
+      "sha256": "8b57cd40cbf149749d50a440ea81c6a8601f273613f196966d4dfd58561bdcd5"
+    },
+    {
+      "path": "src/studio/api.ts",
+      "bytes": 2112,
+      "sha256": "860bc2596835e40f8b2c7ec698782506a7ff9c68bbc1263de9b130f1bac70b08"
+    },
+    {
+      "path": "src/studio/BackgroundStationery.tsx",
+      "bytes": 10335,
+      "sha256": "1b8b2d2f6db45ff7c30cad7856948916db488dc707eac04880ca491f3b35c56d"
+    },
+    {
+      "path": "src/studio/CustomDocumentFields.tsx",
+      "bytes": 3281,
+      "sha256": "f22afabb1073f5f1b4f9514e6584db36f35d8d06cf511a7cd8fb9c6277fba536"
+    },
+    {
+      "path": "src/studio/editor-model.ts",
+      "bytes": 2486,
+      "sha256": "2df588d00b590fb3a83c58ce59d82cc313ac4f3c9d8dfe6adfd8dba86b4467ae"
+    },
+    {
+      "path": "src/studio/FixedTemplateEditor.tsx",
+      "bytes": 31776,
+      "sha256": "dd5e20fa2478e4689bcbada567c7a58bf68ab430b2a69b10ecf6e41308edd80a"
+    },
+    {
+      "path": "src/studio/pdf-browser.ts",
+      "bytes": 449,
+      "sha256": "5289b06ace98f22584170ae81df079fdc95c2d7110093bfb7551706e3bf0f127"
+    },
+    {
+      "path": "src/studio/PdfViewer.tsx",
+      "bytes": 3622,
+      "sha256": "e0cd53ebe08743c4820d69bf0d9a93910c8600e63f5f330b4980f021f657023f"
+    },
+    {
+      "path": "src/studio/PlanWorkflow.tsx",
+      "bytes": 7128,
+      "sha256": "a2b353d0f0966395de7f589d0b18bc6f1e3a297d20fadba8df709214666312a9"
+    },
+    {
+      "path": "src/studio/PrintHistory.tsx",
+      "bytes": 5898,
+      "sha256": "d7e0dbf589a3a78ff1381b02a3ec55d6a9c3defb5d32c467548ff4a4177a1e9c"
+    },
+    {
+      "path": "src/studio/PromptImport.tsx",
+      "bytes": 8208,
+      "sha256": "48529a86d1de3e122fe56b1f6d124e015a3feaf1440db0ad2cd61150dedcccdb"
+    },
+    {
+      "path": "src/studio/studio.css",
+      "bytes": 14793,
+      "sha256": "49d57288fdd4e9fc89c20dafebd0a14855bbef7d0fa64d6ba0f39c44180f2ed9"
+    },
+    {
+      "path": "src/studio/TemplateEditor.tsx",
+      "bytes": 24833,
+      "sha256": "a7e6c417f302d14cfa3248b1680c31be0c670deb5975e457b92e15623d6f67f0"
+    },
+    {
+      "path": "src/styles.css",
+      "bytes": 65537,
+      "sha256": "9a43028146fce79c85f497dc9ea13dcef4aaa755fb2fbe6698d9b35a6846dab4"
+    },
+    {
+      "path": "src/types.ts",
+      "bytes": 832,
+      "sha256": "855b1c4404b264bc5df2a5127cad597a04742472777f6e9b02da29810465f23a"
+    },
+    {
+      "path": "tsconfig.app.json",
+      "bytes": 647,
+      "sha256": "13efd681ffdda832334e609fed4102f10dcea1a057dd53ba2ead40df93b72bec"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 119,
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "tsconfig.node.json",
+      "bytes": 413,
+      "sha256": "6ecd3d8099ad90ab1e70c60cd0a4bda5d5030fa0cb80330bd4743abf90505d11"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 249,
+      "sha256": "794fb50b42735b17c43e98148342e4f5e342c3de03f9deb9bff40f5c0f618cc0"
+    }
+  ]
+}

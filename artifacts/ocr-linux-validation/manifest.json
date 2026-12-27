@@ -1,0 +1,77 @@
+[
+  {
+    "path": "buildtrack_ocr.py",
+    "bytes": 63714,
+    "sha256": "d1202257f65affc397155e1b764a814dbb41c0c0e59d6836bf934e4884d9774e"
+  },
+  {
+    "path": "generate.py",
+    "bytes": 833,
+    "sha256": "3441dd60f72ab47cfb4dfdb1fabf513ea8f54d61a0f947b6d50590e5310c724b"
+  },
+  {
+    "path": "guard.py",
+    "bytes": 4494,
+    "sha256": "261e509da6b43adf81bd40516a061ff50fe1eb3d08732fc382665e828197aa99"
+  },
+  {
+    "path": "linux-harness.mjs",
+    "bytes": 10255,
+    "sha256": "4afc58dbe34971654a4eb0ed9bba548398b2296cae98965bd6b3a619b543aded"
+  },
+  {
+    "path": "native_financial_docs.py",
+    "bytes": 20896,
+    "sha256": "e0009f65d62d406b906e4097260c12947c780256ed6dbd317ba5538ebb1ad705"
+  },
+  {
+    "path": "package.json",
+    "bytes": 32,
+    "sha256": "d218e29ec01186542b0d85bdc6691d12514e4cdd0ba3b9cd81f253250c8d1e34"
+  },
+  {
+    "path": "purchase_postprocess.py",
+    "bytes": 12465,
+    "sha256": "292ba39b2f35db30de27d6ffbf62dc3a0cef3a980124f8766e0f67bcd654a4af"
+  },
+  {
+    "path": "server/dist/services/ocr-ipc-protocol.js",
+    "bytes": 3820,
+    "sha256": "a4e81d613b4ac50a7cb1f92c0cf5a55e12b04803cffea40d76e75d0ba8c4bd97"
+  },
+  {
+    "path": "server/dist/services/ocr-ipc.service.js",
+    "bytes": 10372,
+    "sha256": "42acd7e3eb2473b23629215ad30b1caba148edf89384fa959a2eae5446a62e06"
+  },
+  {
+    "path": "server/tests/fixtures/ocr-ipc-worker.mjs",
+    "bytes": 3403,
+    "sha256": "71b5f670e98dec9c1f65f21131365e399c86d3b12631b2edbf1e14f32081a497"
+  },
+  {
+    "path": "server/tests/ocr-ipc.test.mjs",
+    "bytes": 9074,
+    "sha256": "68c47b4e94a9f310ecbaf6d2a9c609bfa8bbc10584e9fe8a60e6d842cea0c58b"
+  },
+  {
+    "path": "sitecustomize.py",
+    "bytes": 701,
+    "sha256": "89b23e83a0ac16bb16e5d3dbe60a77db7852e12c5dc94883bcac8859ada477aa"
+  },
+  {
+    "path": "stdio_worker.py",
+    "bytes": 12217,
+    "sha256": "486417d8c4afe74e2417489c8066b9627549fe9c10798fa3f1242ecfd97a2d4a"
+  },
+  {
+    "path": "tesseract-observer.py",
+    "bytes": 651,
+    "sha256": "96a5376603132d874b83f342ac9bf4a5ca2dd4ea7fffb34104327567a98e9243"
+  },
+  {
+    "path": "test_stdio_worker.py",
+    "bytes": 15001,
+    "sha256": "c397109f387393c099f3823b5a32d4a5e04b3163b34beb02614de12e78f492d4"
+  }
+]

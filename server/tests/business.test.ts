@@ -58,9 +58,10 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     closeDatabase = database.closeDatabase;
     await (await import("../src/services/installation.service.js")).installApplication(credentials);
     const fresh = await database.getDatabase();
-    for (const table of ["uts_users", "uts_sessions", "uts_business_records", "uts_ocr_extractions", "uts_document_sequences", "uts_app_settings", "uts_audit_events", "uts_transactions", "uts_transaction_lines", "uts_transaction_documents", "uts_record_versions", "uts_document_numbers", "uts_firm_settings", "uts_numbering_settings", "uts_user_firms", "uts_creation_requests"]) {
+    for (const table of ["uts_users", "uts_sessions", "uts_business_records", "uts_ocr_extractions", "uts_document_sequences", "uts_app_settings", "uts_transactions", "uts_transaction_lines", "uts_transaction_documents", "uts_record_versions", "uts_document_numbers", "uts_firm_settings", "uts_numbering_settings", "uts_user_firms", "uts_creation_requests"]) {
       assert.equal(Number((await fresh(table).count({ count: "*" }).first())!.count), 0, `${table} starts empty`);
     }
+    assert.equal((await fresh('uts_audit_events').where({event_type:'finance.migration_initialized'})).length,1);
     assert.equal(await fresh.schema.hasTable('uts_transaction_adjustments'),false);assert.equal(await fresh.schema.hasTable('uts_quotation_adjustments'),false);assert.equal(await fresh.schema.hasColumn('uts_transactions','adjustment_total'),false);
     // Rehearse legacy baseline down/up in its own empty target. Additive Studio
     // foreign keys deliberately protect firms in the installed application.
@@ -96,6 +97,7 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     const cookie = setup.cookie!.split(";")[0];
     const businessBase = base.replace("/auth/", "/business/");
     const business = async (path: string, body?: unknown, method = "POST", authenticated = true) => {
+      if(method==='POST'&&(path==='records/bills'||/^purchase-orders\/[^/]+\/bill$/.test(path)||/^quotations\/[^/]+\/convert$/.test(path)))body={clientRequestId:randomUUID(),...(body as object)};
       const response = await fetch(businessBase + path, { method, headers: { "Content-Type": "application/json", ...(authenticated ? { Cookie: cookie } : {}) }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
       return { status: response.status, body: await response.json() };
     };
@@ -112,7 +114,9 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     const firm = await business("records/firms", { name: "Test Firm" }); assert.equal(firm.status, 201);
     assert.equal(firm.body.record.id, "FIR-000001");
     const extracted = await upload(); assert.equal(extracted.status, 200);
-    assert.equal(extracted.body.id, "OCR-000001");
+    assert.match(extracted.body.id, /^TMP-[a-f0-9]{32}$/);
+    assert.equal(extracted.body.temporary, true);
+    assert.equal((await fresh("uts_ocr_extractions")).length, 0, "OCR alone never persists a purchase order");
     assert.equal(calls, 1);
     assert.equal(JSON.stringify(extracted.body).includes(ocrToken), false);
     const normalized = normalizeOcr(extracted.body.result);
@@ -142,12 +146,12 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
       assert.equal(linked.length, 1, "retrying conversion does not duplicate linked documents");
       assert.equal(linked[0].billId, saved.body.record.id);
       for (const key of ["customer", "firm", "po", "date", "items", "amount", "subtotal", "taxTotal", "sourceExtractionId"]) assert.deepEqual(linked[0][key], saved.body.record[key]);
-      assert.equal(linked[0].status, "Draft");
+      assert.equal(linked[0].status, "Issued");
       assert.match(linked[0].number, kind === "invoices" ? /^INV-\d{6}$/ : /^DC-\d{6}$/);
       assert.equal(saved.body.record[kind === "invoices" ? "invoiceId" : "deliveryChallanId"], linked[0].id);
     }
     const bill = records.find((row: any) => row.kind === "bills");
-    assert.equal((await business(`records/${bill.id}`, { amount: 1 }, "PATCH")).body.record.amount, "5900.00", "server calculates totals from line items");
+    assert.equal((await business(`records/${bill.id}`, { amount: 1,version:bill.version }, "PATCH")).body.record.amount, "5900.00", "server calculates totals from line items");
     assert.equal((await business(`records/${bill.id}`, undefined, "DELETE")).status, 200);
     assert.equal((await business("workspace", undefined, "GET")).body.records.find((row: any) => row.id === bill.id).deleted, true);
     assert.equal((await business(`records/${bill.id}/restore`)).status, 200);
@@ -169,11 +173,11 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     finally { await db.raw("DROP TRIGGER uts_test_fail_challan"); }
     assert.deepEqual(await db("uts_business_records").count({ count: "*" }).first(), beforeFailure);
     assert.deepEqual(await db("uts_document_sequences").orderBy("kind"), sequencesBefore);
-    assert.equal((await db("uts_ocr_extractions").where({ id: pending.body.id }).first()).bill_id, null);
+    assert.equal(await db("uts_ocr_extractions").where({ id: pending.body.id }).first(), undefined);
     assert.equal((await business(`purchase-orders/${pending.body.id}/bill`, { ...details, po: "TEST-PO-RETRY" })).status, 201, "failed conversion can be retried cleanly");
     // Shared transaction behavior is identical through all three representations.
     const invoiceId = saved.body.record.invoiceId;
-    const changed = await business(`records/${invoiceId}`, { ...details, items: [{ description: "Updated service", quantity: "0.1", price: "0.20", tax: "0.00", }] }, "PATCH");
+    const changed = await business(`records/${invoiceId}`, { ...details, version:2, items: [{ description: "Updated service", quantity: "0.1", price: "0.20", tax: "0.00", }] }, "PATCH");
     assert.equal(changed.status, 200);
     assert.equal(changed.body.record.amount, "0.02");
     assert.equal(changed.body.record.taxTotal, "0.00", "explicit zero tax is retained");
@@ -199,17 +203,18 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     assert.equal(preferences.defaultTaxRate,0);preferences.defaultTaxRate=16;
     assert.equal((await business(`settings/${firm.body.record.id}`,{...preferences,defaultTaxRate:101},'PUT')).status,400);
 
-    preferences.currency = "USD";
+    assert.equal((await business(`settings/${firm.body.record.id}`,{...preferences,currency:'USD'},'PUT')).status,400,'Customer accounting is PKR only');
+    preferences.currency = "PKR";
     preferences.numbering = preferences.numbering.map((row: any) => ({ ...row, prefix: row.kind === "bills" ? "CUSTOM-" : row.prefix, next_number: row.kind === "bills" ? 42 : row.next_number }));
     preferences.templates["delivery-challans"] = { showPrice: true, showTax: true, showTotals: true, footer: "Test terms <script>alert(1)</script>" };
     assert.equal((await business(`settings/${firm.body.record.id}`, preferences, "PUT")).status, 200);
-    assert.equal((await business(`settings/${firm.body.record.id}`, undefined, "GET")).body.settings.currency, "USD");
+    assert.equal((await business(`settings/${firm.body.record.id}`, undefined, "GET")).body.settings.currency, "PKR");
     assert.equal((await business(`settings/${firm.body.record.id}`,undefined,'GET')).body.settings.defaultTaxRate,16);
     const nextPreview=(await business(`settings/${firm.body.record.id}`,undefined,'GET')).body.settings.numbering.find((row:any)=>row.kind==='bills');assert.equal(nextPreview.nextNumber,'CUSTOM-000042');
     const configured = await business("records/bills", { ...details, po: "" });
     assert.equal(configured.body.record.number, "CUSTOM-000042");
     const configuredPrint = pdfText(Buffer.from(await (await fetch(businessBase + `documents/pdf?ids=${configured.body.record.deliveryChallanId}&inline=true`, { headers: { Cookie: cookie } })).arrayBuffer()));
-    assert.ok(configuredPrint.includes("Grand total:") && configuredPrint.includes("USD"));
+    assert.ok(configuredPrint.includes("Grand total:") && configuredPrint.includes("PKR"));
     assert.ok(configuredPrint.includes("<script>alert(1)</script>"), "user HTML remains inert PDF text");
     const concurrentDocuments = await Promise.all(Array.from({ length: 4 }, () => business("records/bills", { ...details, po: "" })));
     assert.ok(concurrentDocuments.every(row => row.status === 201));
@@ -284,7 +289,7 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     assert.deepEqual(identityRace.map(result => result.status).sort(), [201, 409]);
     const poDateBefore = saved.body.record.poDate;
     assert.equal(poDateBefore, details.date);
-    const updatedDate = await business(`records/${invoiceId}`, { date: "2026-12-09" }, "PATCH");
+    const updatedDate = await business(`records/${invoiceId}`, { date: "2026-12-09",version:changed.body.record.version }, "PATCH");
     assert.equal(updatedDate.body.record.poDate, poDateBefore, "editing a bill date does not change the PO identity");
     const repeatableManual = { ...details, po: "", clientRequestId: "test-manual-save-request-001" };
     const idempotent = await Promise.all(Array.from({ length: 2 }, () => business("records/bills", repeatableManual)));
@@ -315,7 +320,7 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     const newLayoutText=pdfText(Buffer.from(await (await fetch(businessBase+`documents/pdf?ids=${newLayoutDocument.body.record.deliveryChallanId}&inline=true`,{headers:{Cookie:cookie}})).arrayBuffer()));
     assert.ok(newLayoutText.includes('Supplier authorization')&&newLayoutText.includes('Buyer acknowledgement')&&!newLayoutText.includes('PO reference:'));
     const events = await db('uts_audit_events').select('event_type');
-    assert.ok(events.some(row => row.event_type === 'auth.login_succeeded')); assert.ok(events.some(row => row.event_type === 'ocr.completed'));
+    assert.ok(events.some(row => row.event_type === 'auth.login_succeeded')); assert.ok(events.some(row => row.event_type === 'ocr.retained_on_document_save'));
     // Restore the encrypted full backup into a generated, isolated empty DB.
     const { createBackup, readBackup, restoreBackup } = await import('../src/services/backup.service.js');
     const backup = await createBackup(db); const archive = await readBackup(backup.file);
@@ -348,8 +353,11 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     }
     const quoteSearch=(await business(`records?transaction=true&q=${encodeURIComponent(quote.body.record.number)}`,undefined,'GET')).body.records;
     assert.ok(quoteSearch.some((r:any)=>r.sourceQuotationId===quote.body.record.id));
+    const batchStarted=Date.now();
     const batchPdf=await fetch(businessBase+`documents/pdf?ids=${[saved.body.record.id,currentInvoice.id,saved.body.record.deliveryChallanId].join(',')}`,{headers:{Cookie:cookie}});
-    assert.equal(batchPdf.status,200);assert.match(batchPdf.headers.get('content-type')!,/application\/pdf/);assert.match(batchPdf.headers.get('content-disposition')!,/attachment/);
+    const batchDiagnostics={status:batchPdf.status,elapsedMs:Date.now()-batchStarted,...(batchPdf.status===200?{}:{response:await batchPdf.clone().text(),artifacts:await db('uts_document_pdf_artifacts').select('state','attempt_count','error_code','engine_version')})};
+    console.info('Combined commercial PDF diagnostics',JSON.stringify(batchDiagnostics));
+    assert.equal(batchPdf.status,200,JSON.stringify(batchDiagnostics));assert.match(batchPdf.headers.get('content-type')!,/application\/pdf/);assert.match(batchPdf.headers.get('content-disposition')!,/attachment/);
     const batch=Buffer.from(await batchPdf.arrayBuffer());assert.equal(batch.subarray(0,5).toString(),'%PDF-');assert.ok(batch.length>1000);assert.ok(pdfText(batch).includes('Invoice-only remarks'));
     assert.equal((await readerRequest(`documents/pdf?ids=${saved.body.record.id}`)).status,403);
     const duplicateCustomers=await Promise.all(['  NEW Concurrent Buyer  ','new concurrent buyer'].map(customer=>business('records/bills',{...details,po:'',customer,items:[{description:'New Concurrent Service',quantity:1,price:12,tax:0}]})));
@@ -367,18 +375,24 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     try{assert.equal((await business('records/bills',{...details,po:'',customer:'Rollback Buyer',items:[{description:'Rollback Part',quantity:1,price:1,tax:0}]})).status,500);}finally{await db.raw('DROP TRIGGER uts_test_master_rollback');}
     assert.equal((await db('uts_customers').where({name:'Rollback Buyer'})).length,0);
     assert.equal((await db('uts_catalogue_items').where({name:'Rollback Part'})).length,0);
-    for (const bad of ["unauthorized", "invalid", "shape"]) { mode = bad; assert.equal((await upload()).status, 502); }
-    const failed=(await business('purchase-orders/extractions',undefined,'GET')).body.extractions.find((r:any)=>r.state==='Failed');
-    assert.ok(failed);assert.equal((await fetch(businessBase+`purchase-orders/${failed.id}/file`,{headers:{Cookie:cookie}})).status,200);
+    const failedSources=[];
+    for (const bad of ["unauthorized", "invalid", "shape"]) {
+      mode=bad;
+      const response=await fetch(businessBase+'editor/upload',{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/pdf','X-File-Name':'failed.pdf'},body:`%PDF-1.7 Failed fixture ${bad}`});
+      assert.equal(response.status,200);const source=await response.json();failedSources.push(source);
+      assert.equal((await business(`purchase-orders/${source.id}/retry`)).status,502);
+    }
+    const failed=(await business(`editor/sources/${failedSources[0].id}`,undefined,'GET')).body.source;
+    assert.equal(failed.state,'Failed');assert.equal((await fetch(businessBase+`purchase-orders/${failed.id}/file`,{headers:{Cookie:cookie}})).status,200);
     mode='success';assert.equal((await business(`purchase-orders/${failed.id}/retry`)).status,200);
     const draft={customer:'Corrected Buyer',firm:'Test Firm',po:'REVIEW-DRAFT',date:'2026-12-09',items:[{description:'Review work',quantity:'',price:'1',tax:'0'}]};
     assert.equal((await business(`purchase-orders/${failed.id}/review`,draft,'PATCH')).status,200);
-    const resumed=(await business('purchase-orders/extractions',undefined,'GET')).body.extractions.find((r:any)=>r.id===failed.id);assert.deepEqual(resumed.review,draft);assert.equal(resumed.state,'Review Required');
-    assert.equal(resumed.poNumber,'REVIEW-DRAFT');assert.equal(resumed.date,'2026-12-09');assert.equal(resumed.amount,null);
+    const resumed=(await business(`editor/sources/${failed.id}`,undefined,'GET')).body.source;assert.deepEqual(resumed.review,draft);assert.equal(resumed.state,'Review Required');
+    assert.equal(resumed.temporary,true);
     const poPage=(await business('purchase-orders/extractions?pageSize=1&page=1&status=Failed&sort=fileName&direction=asc',undefined,'GET')).body;
-    assert.equal(poPage.extractions.length,1);assert.ok(poPage.total>=2);assert.equal(poPage.extractions[0].state,'Failed');
+    assert.equal(poPage.extractions.length,0);assert.equal(poPage.total,0,'Failed temporary uploads do not appear in saved purchase orders');
     const sourceReport=(await business('records?kind=purchase-orders&q=REVIEW-DRAFT',undefined,'GET')).body.records;
-    assert.equal(sourceReport.length,1);assert.equal(sourceReport[0].status,'Review Required');
+    assert.equal(sourceReport.length,0,'Unconfirmed reviews do not create reportable PO records');
     assert.equal((await fetch(businessBase.replace('/api/v1/business/','/api/health'))).status,404,'No unversioned compatibility API');
     assert.equal((await business(`purchase-orders/${failed.id}/bill`,{...draft,reviewed:true})).status,400);
     // Dedicated editor previews/calculations must not create masters/documents or consume numbers.

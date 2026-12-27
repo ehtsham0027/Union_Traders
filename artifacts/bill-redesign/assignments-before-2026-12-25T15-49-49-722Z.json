@@ -1,0 +1,32 @@
+[
+  {
+    "owner_firm_id": "FIR-000001",
+    "document_kind": "bills",
+    "mode": "custom",
+    "version_id": "0c09476b-34e8-497f-a412-97f8c9780b53",
+    "revision": 1,
+    "updated_by": 1,
+    "updated_at": "2026-12-16T23:30:35.000Z",
+    "reason": "Use the matching reference design selected by the user for this firm and document type"
+  },
+  {
+    "owner_firm_id": "FIR-000002",
+    "document_kind": "bills",
+    "mode": "custom",
+    "version_id": "8c1c4522-ce7c-49bc-a19c-61f32ce33309",
+    "revision": 1,
+    "updated_by": 1,
+    "updated_at": "2026-12-16T23:30:53.000Z",
+    "reason": "Use the matching reference design selected by the user for this firm and document type"
+  },
+  {
+    "owner_firm_id": "FIR-000003",
+    "document_kind": "bills",
+    "mode": "custom",
+    "version_id": "3b26dfe0-1686-4b79-977f-d1d35ea43f48",
+    "revision": 1,
+    "updated_by": 1,
+    "updated_at": "2026-12-16T23:31:15.000Z",
+    "reason": "Use the matching reference design selected by the user for this firm and document type"
+  }
+]

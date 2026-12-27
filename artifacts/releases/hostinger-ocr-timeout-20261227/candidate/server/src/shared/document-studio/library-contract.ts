@@ -1,0 +1,11 @@
+import { z } from 'zod';
+import { idSchema, labelSchema, textSchema } from './primitives.js';
+import { importRequestSchema } from './api-contract.js';
+export const libraryCreateSchema=importRequestSchema;
+export const libraryCopySchema=z.strictObject({destinationFirmId:idSchema,name:labelSchema.regex(/\S/)});
+export const libraryVersionSchema=z.strictObject({expectedRevision:z.number().int().positive(),reason:textSchema.max(500).regex(/\S/)});
+export const libraryArchiveSchema=z.strictObject({expectedMetadataRevision:z.number().int().positive(),reason:textSchema.max(500).regex(/\S/)});
+export const libraryFromVersionSchema=z.strictObject({expectedRevision:z.number().int().positive(),publishedVersionId:idSchema});
+export type TemplateMetadata={id:string;firmId:string;documentKind:string;name:string;draftRevision?:number;metadataRevision:number;archived:boolean;updatedAt?:string};
+export type VersionMetadata={id:string;ordinal:number;sha256:string;validationState:'pending'|'render-validated';schemaVersion:number;fieldRegistryVersion:number};
+export const libraryCapabilities={library:true,assets:true,publication:true,customAssignmentActivation:true,rendering:true,preservedArtifacts:true,historyUi:true,visualEditor:true,confirmationPlans:true,promptExchange:true} as const;

@@ -1,0 +1,56 @@
+{
+    "checked_utc":  "2026-12-27T11:15:37.5688307Z",
+    "started_at":  "2026-12-27T11:10:21Z",
+    "last_deployed_at":  "2026-12-27T11:10:19Z",
+    "since":  "2026-12-27T11:10:46.0000000+00:00",
+    "entries":  [
+                    {
+                        "timestamp":  "2026-12-27T11:10:54.017Z",
+                        "level":  "LOG",
+                        "classification":  "api_started",
+                        "message_length":  53
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:10:54.166Z",
+                        "level":  "LOG",
+                        "classification":  "stdio_ready",
+                        "message_length":  53
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:11:31.015Z",
+                        "level":  "LOG",
+                        "classification":  "other",
+                        "message_length":  37
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:12:21.699Z",
+                        "level":  "LOG",
+                        "classification":  "api_started",
+                        "message_length":  53
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:12:21.830Z",
+                        "level":  "ERROR",
+                        "classification":  "failure_or_timeout",
+                        "message_length":  50
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:12:21.832Z",
+                        "level":  "ERROR",
+                        "classification":  "failure_or_timeout",
+                        "message_length":  50
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:12:21.873Z",
+                        "level":  "LOG",
+                        "classification":  "stdio_ready",
+                        "message_length":  53
+                    },
+                    {
+                        "timestamp":  "2026-12-27T11:12:50.474Z",
+                        "level":  "ERROR",
+                        "classification":  "forwarded_header_validation_warning",
+                        "message_length":  1383
+                    }
+                ]
+}

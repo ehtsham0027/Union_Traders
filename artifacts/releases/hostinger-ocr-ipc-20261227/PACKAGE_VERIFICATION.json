@@ -1,0 +1,61 @@
+{
+  "packages": [
+    {
+      "label": "rollback",
+      "filename": "Union_Traders_Hostinger_OCR_IPC_rollback_2026-12-27.zip",
+      "sha256": "c0929f6ee37484866da0595e71a63fe69fe6b307fbc78c3100743c065cfa0a56",
+      "zip_bytes": 3618118,
+      "files": 505,
+      "total_bytes": 8315280,
+      "lock_packages": 521,
+      "required_files": true,
+      "frontend_references": true,
+      "secret_patterns": 0,
+      "excluded_paths": 0
+    },
+    {
+      "label": "release",
+      "filename": "Union_Traders_Hostinger_OCR_IPC_release_2026-12-27.zip",
+      "sha256": "e6bf4216c428f1aee3a9ea50df549bc10692f720f1861df7418943e56f5a624f",
+      "zip_bytes": 3637539,
+      "files": 514,
+      "total_bytes": 8377618,
+      "lock_packages": 521,
+      "required_files": true,
+      "frontend_references": true,
+      "secret_patterns": 0,
+      "excluded_paths": 0
+    }
+  ],
+  "delta": {
+    "changed": [
+      "server/dist/config/env.d.ts",
+      "server/dist/config/env.js",
+      "server/dist/config/env.js.map",
+      "server/dist/services/local-ocr.service.d.ts",
+      "server/dist/services/local-ocr.service.js",
+      "server/dist/services/local-ocr.service.js.map",
+      "server/dist/services/ocr.service.js",
+      "server/dist/services/ocr.service.js.map",
+      "server/src/config/env.ts",
+      "server/src/services/local-ocr.service.ts",
+      "server/src/services/ocr.service.ts"
+    ],
+    "added": [
+      "BuildTrack_OCR_V2_4_FINAL/stdio_worker.py",
+      "server/dist/services/ocr-ipc-protocol.d.ts",
+      "server/dist/services/ocr-ipc-protocol.js",
+      "server/dist/services/ocr-ipc-protocol.js.map",
+      "server/dist/services/ocr-ipc.service.d.ts",
+      "server/dist/services/ocr-ipc.service.js",
+      "server/dist/services/ocr-ipc.service.js.map",
+      "server/src/services/ocr-ipc-protocol.ts",
+      "server/src/services/ocr-ipc.service.ts"
+    ],
+    "deleted": [],
+    "unchanged": 494
+  },
+  "complete_roundtrip_hash_verification": true,
+  "dependencies_unchanged": true,
+  "application_files_modified_outside_ocr": 0
+}

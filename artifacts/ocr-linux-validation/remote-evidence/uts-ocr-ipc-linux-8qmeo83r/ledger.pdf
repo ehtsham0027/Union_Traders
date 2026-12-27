@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1435 >>
+stream
+BT /F1 10 Tf 25 790 Td (Supplier: Synthetic Supplier) Tj ET
+25 640 m 25 730 l S
+90 640 m 90 730 l S
+155 640 m 155 730 l S
+300 640 m 300 730 l S
+355 640 m 355 730 l S
+465 640 m 465 730 l S
+510 640 m 510 730 l S
+555 640 m 555 730 l S
+590 640 m 590 730 l S
+25 730 m 590 730 l S
+25 700 m 590 700 l S
+25 670 m 590 670 l S
+25 640 m 590 640 l S
+BT /F1 7 Tf 1 0 0 1 27 712 Tm (Date) Tj ET
+BT /F1 7 Tf 1 0 0 1 92 712 Tm (Type) Tj ET
+BT /F1 7 Tf 1 0 0 1 157 712 Tm (Description) Tj ET
+BT /F1 7 Tf 1 0 0 1 302 712 Tm (Bill #) Tj ET
+BT /F1 7 Tf 1 0 0 1 357 712 Tm (Site) Tj ET
+BT /F1 7 Tf 1 0 0 1 467 712 Tm (Debit) Tj ET
+BT /F1 7 Tf 1 0 0 1 512 712 Tm (Credit) Tj ET
+BT /F1 7 Tf 1 0 0 1 557 712 Tm (Balance) Tj ET
+BT /F1 7 Tf 1 0 0 1 27 682 Tm (27/12/2026) Tj ET
+BT /F1 7 Tf 1 0 0 1 92 682 Tm (PURCHASE) Tj ET
+BT /F1 7 Tf 1 0 0 1 157 682 Tm (Synthetic work) Tj ET
+BT /F1 7 Tf 1 0 0 1 302 682 Tm (-) Tj ET
+BT /F1 7 Tf 1 0 0 1 357 682 Tm (Test) Tj ET
+BT /F1 7 Tf 1 0 0 1 467 682 Tm (100.01) Tj ET
+BT /F1 7 Tf 1 0 0 1 512 682 Tm (-) Tj ET
+BT /F1 7 Tf 1 0 0 1 557 682 Tm (100.01) Tj ET
+BT /F1 7 Tf 1 0 0 1 27 652 Tm (27/12/2026) Tj ET
+BT /F1 7 Tf 1 0 0 1 92 652 Tm (PAYMENT) Tj ET
+BT /F1 7 Tf 1 0 0 1 157 652 Tm (Synthetic cash) Tj ET
+BT /F1 7 Tf 1 0 0 1 302 652 Tm (-) Tj ET
+BT /F1 7 Tf 1 0 0 1 357 652 Tm (Test) Tj ET
+BT /F1 7 Tf 1 0 0 1 467 652 Tm (-) Tj ET
+BT /F1 7 Tf 1 0 0 1 512 652 Tm (25.00) Tj ET
+BT /F1 7 Tf 1 0 0 1 557 652 Tm (75.01) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1798
+%%EOF

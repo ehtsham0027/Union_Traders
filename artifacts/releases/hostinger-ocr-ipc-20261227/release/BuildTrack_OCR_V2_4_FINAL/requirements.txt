@@ -1,0 +1,11 @@
+# Versions used by the tested engine (Python 3.13.5 environment).
+# Tesseract 5.5.0 + eng traineddata are installed separately.
+opencv-python-headless==4.13.0.92
+numpy==2.3.5
+pdfplumber==0.11.9
+pypdfium2==5.8.0
+Pillow==12.3.0
+fastapi==0.128.2
+uvicorn==0.48.0
+python-multipart==0.0.29
+httpx==0.28.1

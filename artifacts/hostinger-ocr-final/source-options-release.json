@@ -1,0 +1,4 @@
+{
+  "archive_path": "uts-ocr-final-release-1798369768885-45283bba2130a6c7.zip",
+  "message": "OCR timeout fix: backend 90s and frontend 105s; stdio activation follows controlled verification"
+}

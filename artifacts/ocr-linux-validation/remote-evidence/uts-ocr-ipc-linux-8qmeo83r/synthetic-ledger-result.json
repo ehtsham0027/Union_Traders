@@ -1,0 +1,109 @@
+{
+  "engine_version": "2.4.0",
+  "file": "synthetic-ledger.pdf",
+  "pages": [
+    {
+      "type": "supplier_ledger",
+      "supplier": "Synthetic Supplier",
+      "generated_on": null,
+      "transactions": [
+        {
+          "date": "27/12/2026",
+          "type": "PURCHASE",
+          "description": "Synthetic work",
+          "bill_number": "-",
+          "site": "Test",
+          "debit": "100.01",
+          "credit": null,
+          "printed_balance": "100.01",
+          "raw_amounts": [
+            "100.01",
+            "-",
+            "100.01"
+          ]
+        },
+        {
+          "date": "27/12/2026",
+          "type": "PAYMENT",
+          "description": "Synthetic cash",
+          "bill_number": "-",
+          "site": "Test",
+          "debit": null,
+          "credit": "25.00",
+          "printed_balance": "75.01",
+          "raw_amounts": [
+            "-",
+            "25.00",
+            "75.01"
+          ]
+        }
+      ],
+      "calculated_totals": {
+        "debit": "100.01",
+        "credit": "25.00",
+        "net_debit_minus_credit": "75.01"
+      },
+      "validation": {
+        "net_matches_a_printed_balance": true
+      },
+      "issues": [],
+      "manual_review_required": true,
+      "method": "native_pdf_table",
+      "raw_text": "Supplier: Synthetic Supplier\nDate Type Description Bill # Site Debit Credit Balance\n27/12/2026 PURCHASE Synthetic work - Test 100.01 - 100.01\n27/12/2026 PAYMENT Synthetic cash - Test - 25.00 75.01",
+      "page": 1
+    }
+  ],
+  "document": {
+    "type": "supplier_ledger",
+    "supplier": "Synthetic Supplier",
+    "generated_on": null,
+    "transactions": [
+      {
+        "date": "27/12/2026",
+        "type": "PURCHASE",
+        "description": "Synthetic work",
+        "bill_number": "-",
+        "site": "Test",
+        "debit": "100.01",
+        "credit": null,
+        "printed_balance": "100.01",
+        "raw_amounts": [
+          "100.01",
+          "-",
+          "100.01"
+        ]
+      },
+      {
+        "date": "27/12/2026",
+        "type": "PAYMENT",
+        "description": "Synthetic cash",
+        "bill_number": "-",
+        "site": "Test",
+        "debit": null,
+        "credit": "25.00",
+        "printed_balance": "75.01",
+        "raw_amounts": [
+          "-",
+          "25.00",
+          "75.01"
+        ]
+      }
+    ],
+    "calculated_totals": {
+      "debit": "100.01",
+      "credit": "25.00",
+      "net_debit_minus_credit": "75.01"
+    },
+    "validation": {
+      "net_matches_a_printed_balance": true
+    },
+    "issues": [],
+    "manual_review_required": true,
+    "method": "native_pdf_table",
+    "raw_text": "Supplier: Synthetic Supplier\nDate Type Description Bill # Site Debit Credit Balance\n27/12/2026 PURCHASE Synthetic work - Test 100.01 - 100.01\n27/12/2026 PAYMENT Synthetic cash - Test - 25.00 75.01",
+    "page": 1
+  },
+  "elapsed_seconds": 0.017,
+  "manual_review_required": true,
+  "auto_post_allowed": false
+}

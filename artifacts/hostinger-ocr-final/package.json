@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "package": "artifacts/releases/hostinger-ocr-timeout-20261227/Union_Traders_OCR_90s_release_2026-12-27.zip",
+  "sha256": "2390d3622ce1bcf858311fddc7f69dca4b8f99f04f17f1777c7deab060de4138",
+  "bytes": 3637632,
+  "files": 514,
+  "changed": [
+    "server/dist/services/ocr-ipc.service.js",
+    "server/dist/services/ocr-ipc.service.js.map",
+    "server/dist/services/ocr.service.js",
+    "server/dist/services/ocr.service.js.map",
+    "server/src/services/ocr-ipc.service.ts",
+    "server/src/services/ocr.service.ts",
+    "src/business.ts",
+    "dist/index.html"
+  ],
+  "added": [
+    "dist/assets/DocumentStudio-CktGqrJi.js",
+    "dist/assets/index-D1J6FUQF.js"
+  ],
+  "removed": [
+    "dist/assets/DocumentStudio-BtwcvP5q.js",
+    "dist/assets/index-uwGvHjhl.js"
+  ],
+  "adapter_unchanged": true,
+  "protocol_unchanged": true,
+  "python_worker_unchanged": true,
+  "rollback_package": "artifacts/releases/hostinger-ocr-ipc-20261227/Union_Traders_Hostinger_OCR_IPC_release_2026-12-27.zip",
+  "rollback_sha256": "e6bf4216c428f1aee3a9ea50df549bc10692f720f1861df7418943e56f5a624f",
+  "focused_tests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "candidate_full_build_exit": 0
+}

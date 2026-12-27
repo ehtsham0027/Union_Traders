@@ -1,0 +1,53 @@
+{
+  "engine_version": "2.4.0",
+  "file": "synthetic-scan.pdf",
+  "pages": [
+    {
+      "type": "unknown",
+      "issues": [
+        "Unsupported or unrecognized layout; manual extraction required"
+      ],
+      "manual_review_required": true,
+      "method": "rendered_page",
+      "source_bbox_pdf": [
+        0,
+        0,
+        576,
+        720
+      ],
+      "image_size": [
+        2400,
+        3000
+      ],
+      "raw_text": "SYNTHETIC OCR TEST\nPURCHASE ORDER\nQuantity: 25\n\nUnit Price: 120.01\nTotal Amount: 3000.25\n",
+      "native_text": "",
+      "native_tables": [],
+      "page": 1
+    }
+  ],
+  "document": {
+    "type": "unknown",
+    "issues": [
+      "Unsupported or unrecognized layout; manual extraction required"
+    ],
+    "manual_review_required": true,
+    "method": "rendered_page",
+    "source_bbox_pdf": [
+      0,
+      0,
+      576,
+      720
+    ],
+    "image_size": [
+      2400,
+      3000
+    ],
+    "raw_text": "SYNTHETIC OCR TEST\nPURCHASE ORDER\nQuantity: 25\n\nUnit Price: 120.01\nTotal Amount: 3000.25\n",
+    "native_text": "",
+    "native_tables": [],
+    "page": 1
+  },
+  "elapsed_seconds": 0.968,
+  "manual_review_required": true,
+  "auto_post_allowed": false
+}

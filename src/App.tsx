@@ -1,3 +1,7 @@
+import {CustomerFinancePage} from './pages/CustomerFinancePage';
+import {AuditHistory} from './pages/AuditHistory';
+import {Advances} from './pages/Advances';
+import {ModuleAccess} from './components/ModuleAccess';
 import { Transactions } from './pages/Transactions';
 import {allowNavigation} from './navigation';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -10,6 +14,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { MasterDataPage } from "./pages/MasterData";
 import { Reports } from "./pages/Reports";
 import { Settings } from "./pages/Settings";
+import { DatabaseBackups } from './pages/DatabaseBackups';
 import { RecycleBin } from "./pages/RecycleBin";
 import { SetupWizard } from "./pages/SetupWizard";
 import { Database, RefreshCw } from "lucide-react";
@@ -18,7 +23,7 @@ import type { UserProfile } from "./auth";
 
 const DocumentStudio=lazy(()=>import('./pages/DocumentStudio').then(m=>({default:m.DocumentStudio})));
 
-const pageTitles: Record<PageKey,string>={dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin','document-studio':'Document Studio'};
+const pageTitles: Record<PageKey,string>={'database-backups':'Database Backup & Recovery','customer-finance':'Customer Finance',audit:'Audit History',advances:'Advances',dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin','document-studio':'Document Studio'};
 
 function pageFromUrl(): PageKey {
   const page = window.location.hash.replace(/^#\/?/, "").split("?")[0];
@@ -41,7 +46,7 @@ export default function App() {
   const [routeHash,setRouteHash]=useState(location.hash);
   const previousRoute=useRef(location.hash),navigationTrail=useRef<string[]>([]);
   const params=new URLSearchParams(routeHash.split('?')[1]);
-  const pageTitle=active==='transactions'&&params.has('editor')?`${params.has('id')?'Edit':'Create'} ${params.get('editor')==='quotation'?'Quotation':'Transaction'}`:active==='transactions'?(params.get('tab')==='quotations'?'Quotations':params.get('tab')==='purchase-orders'?'Purchase Orders':'Transactions'):active==='reports'?'Reports & analytics':pageTitles[active];
+  const pageTitle=active==='transactions'&&params.has('editor')?`${params.has('id')?'Edit':'Create'} ${params.get('editor')==='quotation'?'Quotation':'Transaction'}`:active==='transactions'?(params.get('tab')==='quotations'?'Quotations':'Transactions'):active==='reports'?'Reports & analytics':pageTitles[active];
   const goBack=()=>{const target=active==='transactions'&&params.has('editor')?`#/transactions?tab=${params.get('editor')==='quotation'?'quotations':'transactions'}`:navigationTrail.current[navigationTrail.current.length-1]||'#/dashboard';if(target!==location.hash)location.hash=target;};
   const [firm, setFirm] = useState("");
   const [collapsed, setCollapsed] = useState(false);
@@ -110,13 +115,16 @@ export default function App() {
       <Topbar pageTitle={pageTitle} onBack={goBack} canGoBack={navigationTrail.current.length>0||active!=="dashboard"} profile={profile} onProfileChange={setProfile} firm={firm} onFirmChange={setFirm} onMenu={() => setMobileOpen(true)} onToast={(m) => notify(m,"info")} onLogout={(message) => { setProfile(null); for(const key of Object.keys(sessionStorage))if(key.startsWith("uts:"))sessionStorage.removeItem(key); setLoginNotice(message || ""); setActive("dashboard"); setMobileOpen(false); setToasts([]); }}/>
       <main className="main-content">
           <motion.div key={active} className="page-transition" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .16 }}>
-            {active === "dashboard" && <Dashboard firm={firm} onNavigate={setActive} onToast={notify}/>}
-            {active === "transactions" && <Transactions firm={firm} onToast={notify}/>}
-            {["customers","products","firms"].includes(active) && <MasterDataPage page={active} onToast={notify}/>}
-            {active === "reports" && <Reports firm={firm} onToast={notify}/>}
+            {active === "dashboard" && <ModuleAccess module="dashboard"><Dashboard firm={firm} onNavigate={setActive} onToast={notify}/></ModuleAccess>}
+            {active === "customer-finance"&&<CustomerFinancePage/>}{active==="audit"&&<AuditHistory/>}
+              {active === "advances"&&<Advances onToast={notify}/>}
+              {active === "transactions" && <Transactions firm={firm} onToast={notify}/>}
+            {["customers","products","firms"].includes(active) && <ModuleAccess module={active}><MasterDataPage page={active} onToast={notify}/></ModuleAccess>}
+            {active === "reports" && <ModuleAccess module="reports"><Reports firm={firm} onToast={notify}/></ModuleAccess>}
             {active === 'document-studio' && (profile.role==='super_admin'?<Suspense fallback={<p role="status">Loading Document Studio…</p>}><DocumentStudio firm={firm} onToast={notify}/></Suspense>:<p role="alert">Super Admin access is required.</p>)}
-            {active === "settings" && <Settings onToast={notify}/>}
-            {active === "recycle-bin" && <RecycleBin onToast={notify}/>}
+            {active === "settings" && <ModuleAccess module="settings"><Settings onToast={notify}/></ModuleAccess>}
+            {active === 'database-backups' && (profile.role === 'super_admin' ? <DatabaseBackups onToast={notify}/> : <p role="alert">Super Admin access is required.</p>)}
+            {active === "recycle-bin" && <ModuleAccess module="recycle-bin"><RecycleBin onToast={notify}/></ModuleAccess>}
           </motion.div>
         <footer className="app-footer"><span>© 2026 Union Traders Business Suite</span><span>Designed for clearer business workflows</span></footer>
       </main>

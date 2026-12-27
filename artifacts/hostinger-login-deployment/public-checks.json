@@ -1,0 +1,26 @@
+[
+    {
+        "path":  "/",
+        "status":  200,
+        "content_type":  "text/html; charset=UTF-8",
+        "length":  944,
+        "new_css_reference":  true,
+        "health":  null
+    },
+    {
+        "path":  "/api/v1/health",
+        "status":  200,
+        "content_type":  "application/json; charset=utf-8",
+        "length":  101,
+        "new_css_reference":  false,
+        "health":  "{\"status\":\"ok\",\"service\":\"union-traders-api\",\"timestamp\":\"2026-12-27T11:29:50.070Z\",\"installed\":true}"
+    },
+    {
+        "path":  "/assets/index-B0tL_YXQ.css",
+        "status":  200,
+        "content_type":  "text/css; charset=UTF-8",
+        "length":  110089,
+        "new_css_reference":  false,
+        "health":  null
+    }
+]

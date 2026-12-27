@@ -1,0 +1,26 @@
+{
+    "uuid":  "01a2b731-63b5-75ef-9331-f54a0699e58b",
+    "state":  "completed",
+    "options":  {
+                    "node_version":  22,
+                    "app_type":  "express",
+                    "root_directory":  null,
+                    "output_directory":  null,
+                    "build_script":  null,
+                    "entry_file":  "server/hostinger.cjs",
+                    "package_manager":  "npm",
+                    "runtime":  "node",
+                    "source_type":  "archive",
+                    "source_options":  {
+                                           "archive_path":  "uts-ocr-final-release-1798369768885-45283bba2130a6c7.zip",
+                                           "message":  "OCR timeout fix: backend 90s and frontend 105s; stdio activation follows controlled verification",
+                                           "owner":  null,
+                                           "repository":  null,
+                                           "branch":  null,
+                                           "installation_uuid":  null,
+                                           "commit":  null
+                                       }
+                },
+    "created_at":  "2026-12-27T11:09:57Z",
+    "updated_at":  "2026-12-27T11:10:19Z"
+}

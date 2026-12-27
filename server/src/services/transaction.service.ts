@@ -1,3 +1,6 @@
+import {lockSettlements,reconcileBill,billFinancials} from './payment-settlement.service.js';
+import {billSettlement} from './customer-finance.service.js';
+import {permitModule,recordModule,permitDirectory} from './module-permissions.service.js';
 import type { Knex } from "knex";
 import { createHash } from "node:crypto";
 import { purchaseOrderIdentity } from "./po-identity.service.js";
@@ -6,6 +9,7 @@ import { allocateNumber } from "./numbering.service.js";
 import { registerTransactionMasters } from "./master-registration.service.js";
 import { syncRelationalMaster } from './relational-master.service.js';
 import {validateEditorSource} from './editor-metadata.service.js';
+import {retainTemporaryPurchaseOrder} from './temporary-purchase-order.service.js';
 import { captureDocumentPrint,lockPrintFirm } from './print-context.service.js';
 import {kindSchema} from '../shared/document-studio/primitives.js';
 import { audit, permit, resolveFirm, totals, transactionSchema, WorkflowError, type Actor, type Data } from "./workflow-policy.service.js";
@@ -16,6 +20,7 @@ export async function snapshot(trx: Knex.Transaction, id: string, data: Data, ac
   if(record && ['firms','customers','products','quotations'].includes(record.kind)) await syncRelationalMaster(trx,id,record.kind,data);
   await trx('uts_business_records').where({id}).forUpdate().first();
   const latest=await trx('uts_record_versions').where({record_id:id}).orderBy('version','desc').forUpdate().first();
+  await audit(trx,actor,`record.snapshot_${action}`,id,{module:recordModule(record?.kind||'records'),entity:record?.kind||'record',firmId:data.firmId,before:latest?JSON.parse(latest.snapshot):null,after:data});
   const [recordSnapshotId]=await trx("uts_record_versions").insert({ record_id: id, transaction_id: data.transactionId || null, version: Number(latest?.version||0)+1, snapshot: JSON.stringify(data), actor_id: actor?.id || null, action });
   const kind=kindSchema.safeParse(record?.kind);
   if(kind.success&&actor)await captureDocumentPrint(trx,id,kind.data,data,actor,action,String(recordSnapshotId));
@@ -28,6 +33,8 @@ async function validated(trx: Knex.Transaction, input: Data, actor: Actor, actio
   const parsed = transactionSchema.safeParse(input);
   if (!parsed.success) throw new WorkflowError(parsed.error.issues[0].message, 400, Object.fromEntries(parsed.error.issues.map(issue => [issue.path.join("."), issue.message])));
   const firm = await resolveFirm(trx, parsed.data);
+  const settings=await trx('uts_firm_settings').where({firm_id:firm.id}).first();
+  if(settings&&JSON.parse(settings.data).currency&&JSON.parse(settings.data).currency!=='PKR')throw new WorkflowError('Customer accounting uses PKR. Set this firm currency to PKR before saving a bill.');
   await permit(trx, actor, firm.id, action);
   const customers = await trx("uts_business_records").where({ kind: "customers" }).whereNull("deleted_at");
   const matches = customers.filter(row => parsed.data.customerId ? row.id === parsed.data.customerId : JSON.parse(row.data).name === parsed.data.customer);
@@ -47,8 +54,10 @@ async function validated(trx: Knex.Transaction, input: Data, actor: Actor, actio
   return { ...details, firmId: firm.id, firm: JSON.parse(firm.data).name, ...totals(details.items) };
 }
 export async function createTransaction(trx: Knex.Transaction, input: Data, actor: Actor, source: Data = {}) {
+  await permitModule(trx,actor,'transactions','create');
   const checked=transactionSchema.safeParse(input);
   if(!checked.success)throw new WorkflowError(checked.error.issues[0].message,400,Object.fromEntries(checked.error.issues.map(i=>[i.path.join('.'),i.message])));
+  if(!checked.data.clientRequestId)throw new WorkflowError('A save request ID is required.',400);
   const owner=await resolveFirm(trx,input);await lockPrintFirm(trx,actor,owner.id,'create');
   const details = await validated(trx, input, actor, "create");
   if((source.sourceExtractionId||input.sourceExtractionId)&&!details.po)throw new WorkflowError('Enter the PO reference before converting an attached purchase order.');
@@ -63,20 +72,21 @@ export async function createTransaction(trx: Knex.Transaction, input: Data, acto
       const bill = request.bill_id ? await trx("uts_business_records").where({ id: request.bill_id }).whereNull("deleted_at").forUpdate().first() : null;
       if (!bill) throw new WorkflowError("This request was already completed, and its documents were subsequently removed.", 409);
       const data = JSON.parse(bill.data);
-      const linked = await trx("uts_business_records").whereIn("id", [data.invoiceId, data.deliveryChallanId]).forUpdate();
+      const linked = await trx("uts_business_records").whereIn("id", [data.invoiceId, data.deliveryChallanId]).orderBy('id').forUpdate();
       return { record: { ...data, id: bill.id, kind: bill.kind }, linkedDocuments: linked.map(row => ({ ...JSON.parse(row.data), id: row.id, kind: row.kind })) };
     }
   }
   const extractionId=source.sourceExtractionId||input.sourceExtractionId;
   if(extractionId){await validateEditorSource(trx,{...details,sourceExtractionId:extractionId},actor,true);source={...source,sourceExtractionId:extractionId};}
   await registerTransactionMasters(trx,details,actor);
+  await retainTemporaryPurchaseOrder(trx,{...details,sourceExtractionId:extractionId},actor);
   const po = purchaseOrderIdentity(details);
   details.poDate = po.poDate;
   if (po.identity && await trx("uts_transactions").where({ po_identity: po.identity }).first()) throw new WorkflowError("This PO number and PO date have already been processed.", 409);
   const transactionId = await nextRecordId(trx, "transactions");
   const ids: Record<string, string> = {};
   for (const kind of documentKinds) ids[kind] = await nextRecordId(trx, kind);
-  const data: Data = { ...details, ...source, transactionId, version: 1, status: "Draft", billId: ids.bills, invoiceId: ids.invoices, deliveryChallanId: ids["delivery-challans"] };
+  const data: Data = { ...details, ...source, transactionId, version: 1, status: "Issued", billId: ids.bills, invoiceId: ids.invoices, deliveryChallanId: ids["delivery-challans"] };
   try {
     await trx("uts_transactions").insert({ id: transactionId, firm_id: details.firmId, customer_id: details.customerId || null, source_extraction_id: source.sourceExtractionId || null, source_quotation_id: source.sourceQuotationId || null, po_identity: po.identity, po_number: po.poNumber, po_date: po.poDate, data: JSON.stringify(data), subtotal: details.subtotal, tax_total: details.taxTotal, grand_total: details.amount });
   } catch (error) {
@@ -98,20 +108,23 @@ export async function createTransaction(trx: Knex.Transaction, input: Data, acto
   }
   await trx('uts_transactions').where({id:transactionId}).update({internal_notes:details.internalNotes||''});
   if(extractionId){const extraction=await trx('uts_ocr_extractions').where({id:extractionId}).first();await trx('uts_ocr_extractions').where({id:extractionId}).update({bill_id:ids.bills,firm_id:details.firmId,state:'Converted',po_number:details.po,po_date:details.poDate,customer:details.customer,estimated_total:details.amount});await trx('uts_business_records').where({id:extraction.po_record_id}).update({data:JSON.stringify({firmId:details.firmId,firm:details.firm,customer:details.customer,number:details.po,po:details.po,date:details.poDate,amount:details.amount,items:details.items,billId:ids.bills,sourceExtractionId:extractionId,sourceTransactionId:transactionId,status:'Converted',fileName:extraction.file_name})});}
-  await audit(trx, actor, "transaction.created", transactionId, { firmId: details.firmId });
+  await audit(trx, actor, "transaction.created", transactionId, {module:"transactions",entity:"transaction",firmId:details.firmId,before:null,after:{...data,...billSettlement(details.amount)},financialEffect:{accountDelta:"0.00",outstandingDelta:details.amount}});
   if (requestKey) await trx("uts_creation_requests").where({ id: requestKey }).update({ bill_id: ids.bills, completed: true });
   return { record: records[0], linkedDocuments: records.slice(1) };
 }
 export async function updateTransaction(trx: Knex.Transaction, id: string, input: Data, actor: Actor) {
+  await permitModule(trx,actor,'transactions','edit');
   const link = await trx("uts_transaction_documents").where({ document_id: id }).first();
   if (!link) throw new WorkflowError("Data integrity issue: this document has no canonical transaction.", 409);
   const initial=await trx('uts_transactions').where({id:link.transaction_id}).first();if(!initial)throw new WorkflowError('Transaction not found.',404);
   await lockPrintFirm(trx,actor,initial.firm_id,'edit');
+  await lockSettlements(trx);
   const row = await trx("uts_transactions").where({ id: link.transaction_id }).whereNull("deleted_at").forUpdate().first();
   if (!row) throw new WorkflowError("Transaction not found.", 404);
+  const previousFinancials=await billFinancials(trx,row,true);
   const old = JSON.parse(row.data);
   await permit(trx, actor, row.firm_id, "edit");
-  if (input.version != null && input.version !== row.version) throw new WorkflowError("This transaction changed. Refresh before saving.", 409);
+  if (!Number.isInteger(input.version) || input.version !== row.version) throw new WorkflowError("This transaction changed or its version is missing. Refresh before saving.", 409);
   const details = await validated(trx, { ...old, ...input }, actor, "edit");
   if((input.sourceExtractionId||null)!==(old.sourceExtractionId||null)&&input.sourceExtractionId!==undefined)throw new WorkflowError('The original PO association of a saved transaction cannot be replaced.');
   if (details.firmId !== row.firm_id) throw new WorkflowError("The firm of a saved transaction cannot be changed.");
@@ -122,8 +135,9 @@ export async function updateTransaction(trx: Knex.Transaction, id: string, input
   try {
     await trx("uts_transactions").where({ id: row.id }).update({ data: JSON.stringify(data), customer_id: details.customerId || null, po_identity: po.identity, po_number: po.poNumber, po_date: po.poDate, subtotal: details.subtotal, tax_total: details.taxTotal, grand_total: details.amount, version: data.version, updated_at: trx.fn.now() });
   } catch (error) { if ((error as { code?: string }).code === "ER_DUP_ENTRY") throw new WorkflowError("This PO number and PO date have already been processed.", 409); throw error; }
+  await reconcileBill(trx,actor,row,details.customerId===row.customer_id?details.amount:'0.00',details.customerId===row.customer_id?'bill-reduced':'bill-customer-changed');
   await saveLines(trx, row.id, details.items);
-  const links = await trx("uts_transaction_documents").where({ transaction_id: row.id });
+  const links = await trx("uts_transaction_documents").where({ transaction_id: row.id }).orderBy('document_id');
   let result: Data = {};
   for (const document of links) {
     const record = await trx("uts_business_records").where({ id: document.document_id }).first();
@@ -133,7 +147,7 @@ export async function updateTransaction(trx: Knex.Transaction, id: string, input
     await snapshot(trx, record.id, updated, actor, "updated");
     if (record.id === id) result = { ...updated, id, kind: record.kind };
   }
-  await audit(trx, actor, "transaction.updated", row.id, { firmId: row.firm_id, version: data.version });
+  await audit(trx, actor, "transaction.updated", row.id, {module:"transactions",entity:"transaction",firmId:row.firm_id,before:{...old,...previousFinancials},after:{...data,...await billFinancials(trx,{...row,grand_total:details.amount},true)},financialEffect:{accountDelta:"0.00",previousOutstanding:previousFinancials.outstandingAmount,outstanding:(await billFinancials(trx,{...row,grand_total:details.amount},true)).outstandingAmount}});
   await trx('uts_transactions').where({id:row.id}).update({internal_notes:details.internalNotes||''});
   return result;
 }
@@ -142,8 +156,10 @@ export async function changeDeletion(trx: Knex.Transaction, id: string, actor: A
   if (!row) throw new WorkflowError("Record not found.", 404);
   const data = JSON.parse(row.data);
   const action = restore ? "restore" : "delete";
-  if (data.firmId) await permit(trx, actor, data.firmId, action);
-  else if (actor.role !== "super_admin") throw new WorkflowError("Super Admin access is required for shared directory changes.", 403);
+  await permitModule(trx,actor,recordModule(row.kind),"delete");
+  if (data.firmId) await lockPrintFirm(trx, actor, data.firmId, action);
+  else await permitDirectory(trx,actor,row.kind,row.id,data,action);
+
   const link = await trx("uts_transaction_documents").where({ document_id: id }).first();
   if(!restore && row.kind==='purchase-orders' && data.sourceExtractionId && await trx('uts_transactions').where({source_extraction_id:data.sourceExtractionId}).first()) throw new WorkflowError('This purchase order is referenced by a transaction and must be retained.',409);
   if (!restore && row.kind === "firms") {
@@ -156,11 +172,15 @@ export async function changeDeletion(trx: Knex.Transaction, id: string, actor: A
   const deleted_at = restore ? null : trx.fn.now();
   let ids = [id];
   if (link) {
-    await trx("uts_transactions").where({ id: link.transaction_id }).forUpdate().first();
-    ids = (await trx("uts_transaction_documents").where({ transaction_id: link.transaction_id })).map(item => item.document_id);
+    await lockSettlements(trx);
+    const canonical=await trx("uts_transactions").where({ id: link.transaction_id }).forUpdate().first();
+    const previousFinancials=await billFinancials(trx,canonical,true);
+    if(!restore)await reconcileBill(trx,actor,canonical,'0.00','bill-deleted');
+    await audit(trx,actor,restore?"transaction.restored":"transaction.deleted",canonical.id,{module:"transactions",entity:"transaction",firmId:canonical.firm_id,before:{...JSON.parse(canonical.data),...previousFinancials},after:{...JSON.parse(canonical.data),...await billFinancials(trx,{...canonical,deleted_at:restore?null:true},true)},financialEffect:{accountDelta:"0.00"}});
+    ids = (await trx("uts_transaction_documents").where({ transaction_id: link.transaction_id }).orderBy('document_id')).map(item => item.document_id);
     await trx("uts_transactions").where({ id: link.transaction_id }).update({ deleted_at });
   }
   await trx("uts_business_records").whereIn("id", ids).update({ deleted_at, updated_at: trx.fn.now() });
   for (const recordId of ids) await snapshot(trx, recordId, JSON.parse((await trx("uts_business_records").where({ id: recordId }).first()).data), actor, restore ? "restored" : "deleted");
-  await audit(trx, actor, `record.${restore ? "restored" : "deleted"}`, id, { firmId: data.firmId, affectedIds: ids });
+  await audit(trx, actor, `record.${restore ? "restored" : "deleted"}`, id, {module:recordModule(row.kind),entity:row.kind,firmId:data.firmId,affectedIds:ids,before:{...data,deleted:!!row.deleted_at},after:{...data,deleted:!restore}});
 }
