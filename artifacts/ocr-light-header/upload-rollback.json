@@ -1,0 +1,14 @@
+{
+  "status": "UPLOADED",
+  "utc": "2026-12-28T14:22:41.807Z",
+  "domain": "firms.mzpospro.com",
+  "account": "u963318110",
+  "label": "rollback",
+  "archive_path": "uts-ocr-light-header-rollback-1798467746087-a6fea6f6b6976071.zip",
+  "bytes": 3625585,
+  "sha256": "71f2a75878884040ac010bd727caca7f421d930e9ef4f3694ce1adbe78e2b066",
+  "tus_create_status": 201,
+  "tus_patch_status": 204,
+  "upload_offset": 3625585,
+  "upload_credentials_saved": false
+}

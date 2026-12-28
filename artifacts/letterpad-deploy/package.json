@@ -1,0 +1,46 @@
+{
+  "package": "artifacts/releases/hostinger-letterpad-20261228/Union_Traders_Letterpad_2026-12-28.zip",
+  "sha256": "6a95c9dd3e528ea193128cb3e037c25e23051eb7a1778d0ba5be3a7d868a124f",
+  "bytes": 3640281,
+  "files": 527,
+  "changed": [
+    "server/src/routes/settings.routes.ts",
+    "server/src/services/document-print.service.ts",
+    "server/src/services/studio-render-worker.ts",
+    "src/pages/Settings.tsx",
+    "dist/index.html",
+    "server/dist/routes/settings.routes.js",
+    "server/dist/routes/settings.routes.js.map",
+    "server/dist/services/document-print.service.d.ts",
+    "server/dist/services/document-print.service.js",
+    "server/dist/services/document-print.service.js.map",
+    "server/dist/services/studio-render-worker.js",
+    "server/dist/services/studio-render-worker.js.map"
+  ],
+  "added": [
+    "dist/assets/DocumentStudio-fBbxNwk_.js",
+    "dist/assets/index-BvQqXJZl.js",
+    "server/dist/services/letterpad-pdf.service.d.ts",
+    "server/dist/services/letterpad-pdf.service.js",
+    "server/dist/services/letterpad-pdf.service.js.map",
+    "server/dist/services/letterpad-print.service.d.ts",
+    "server/dist/services/letterpad-print.service.js",
+    "server/dist/services/letterpad-print.service.js.map",
+    "server/dist/shared/letterpad.d.ts",
+    "server/dist/shared/letterpad.js",
+    "server/dist/shared/letterpad.js.map",
+    "server/src/services/letterpad-pdf.service.ts",
+    "server/src/services/letterpad-print.service.ts",
+    "server/src/shared/letterpad.ts",
+    "src/components/PrintPaperControls.tsx"
+  ],
+  "removed": [
+    "dist/assets/DocumentStudio-CrYkP1FJ.js",
+    "dist/assets/index-C6mcRdrt.js"
+  ],
+  "rollback_package": "artifacts/releases/hostinger-ocr-light-header-20261228/Union_Traders_OCR_Light_Header_2026-12-28.zip",
+  "rollback_sha256": "c0176b4818919fff050769c3d9ac9516bc2a1d1bc2e21221f5001a1646d29405",
+  "adapter_unchanged": true,
+  "ocr_unchanged": true,
+  "firm_tax_changes_excluded": true
+}

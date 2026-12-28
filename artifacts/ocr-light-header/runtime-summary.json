@@ -1,0 +1,47 @@
+{
+  "last_deployed_at": "2026-12-28T14:23:28Z",
+  "entries": [
+    {
+      "timestamp": "2026-12-28T14:23:30.227Z",
+      "level": "LOG",
+      "classification": "api_started"
+    },
+    {
+      "timestamp": "2026-12-28T14:23:30.406Z",
+      "level": "ERROR",
+      "classification": "generic_api_error"
+    },
+    {
+      "timestamp": "2026-12-28T14:23:30.409Z",
+      "level": "ERROR",
+      "classification": "generic_api_error"
+    },
+    {
+      "timestamp": "2026-12-28T14:23:30.463Z",
+      "level": "LOG",
+      "classification": "stdio_ready"
+    },
+    {
+      "timestamp": "2026-12-28T14:25:13.158Z",
+      "level": "LOG",
+      "classification": "api_started"
+    },
+    {
+      "timestamp": "2026-12-28T14:25:13.306Z",
+      "level": "LOG",
+      "classification": "stdio_ready"
+    },
+    {
+      "timestamp": "2026-12-28T14:25:29.449Z",
+      "level": "ERROR",
+      "classification": "generic_api_error"
+    },
+    {
+      "timestamp": "2026-12-28T14:25:29.450Z",
+      "level": "ERROR",
+      "classification": "generic_api_error"
+    }
+  ],
+  "stdio_ready": true,
+  "errors": 4
+}

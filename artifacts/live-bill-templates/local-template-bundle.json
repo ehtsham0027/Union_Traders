@@ -1,0 +1,2152 @@
+{
+  "firms": [
+    {
+      "localFirmId": "FIR-000001",
+      "name": "UMER TRADERS & GENERAL ORDER SUPPLIERS",
+      "layout": {
+        "bands": {
+          "footer": {
+            "blocks": [
+              {
+                "binding": "page.number",
+                "format": "integer",
+                "id": "page-number",
+                "style": {
+                  "align": "right",
+                  "fontSize": 7
+                },
+                "type": "field"
+              }
+            ],
+            "repeat": "everyPage"
+          },
+          "header": {
+            "blocks": [],
+            "repeat": "everyPage"
+          }
+        },
+        "body": [
+          {
+            "binding": "firm.name",
+            "format": "text",
+            "id": "firm",
+            "style": {
+              "bold": true,
+              "color": "#173F24",
+              "fontSize": 21
+            },
+            "type": "field"
+          },
+          {
+            "binding": "firm.email",
+            "empty": "hide",
+            "format": "text",
+            "id": "email",
+            "style": {
+              "fontSize": 8
+            },
+            "type": "field"
+          },
+          {
+            "binding": "firm.phone",
+            "empty": "hide",
+            "format": "text",
+            "id": "phone",
+            "style": {
+              "align": "right",
+              "fontSize": 8
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.title",
+            "format": "text",
+            "id": "title",
+            "style": {
+              "bold": true,
+              "color": "#173F24",
+              "fontSize": 36
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.number",
+            "format": "text",
+            "id": "number",
+            "label": "Bill no.",
+            "style": {
+              "bold": true,
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.date",
+            "format": "date",
+            "id": "date",
+            "label": "Issue date",
+            "style": {
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "binding": "customer.name",
+            "format": "text",
+            "id": "customer",
+            "style": {
+              "bold": true,
+              "fontSize": 13
+            },
+            "type": "field"
+          },
+          {
+            "columns": [
+              {
+                "binding": "items[].description",
+                "format": "text",
+                "label": "Description",
+                "width": 4.2
+              },
+              {
+                "binding": "items[].unitPrice",
+                "format": "money",
+                "label": "Unit price",
+                "width": 1.7
+              },
+              {
+                "binding": "items[].quantity",
+                "format": "quantity",
+                "label": "Qty",
+                "width": 0.7
+              },
+              {
+                "binding": "items[].taxAmount",
+                "format": "money",
+                "label": "Tax",
+                "width": 1.6
+              },
+              {
+                "binding": "items[].lineTotal",
+                "format": "money",
+                "label": "Amount",
+                "width": 1.8
+              }
+            ],
+            "id": "items",
+            "repeatHeader": true,
+            "source": "items",
+            "splitTallRows": true,
+            "style": {
+              "fontSize": 9
+            },
+            "type": "itemsTable"
+          },
+          {
+            "id": "subtotal-label",
+            "style": {
+              "bold": true,
+              "color": "#173F24",
+              "fontSize": 10
+            },
+            "text": "Subtotal",
+            "type": "text"
+          },
+          {
+            "id": "total-label",
+            "style": {
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 11
+            },
+            "text": "TOTAL DUE",
+            "type": "text"
+          },
+          {
+            "binding": "totals.subtotal",
+            "format": "money",
+            "id": "subtotal",
+            "style": {
+              "align": "right",
+              "fontSize": 11
+            },
+            "type": "field"
+          },
+          {
+            "binding": "totals.grandTotal",
+            "format": "money",
+            "id": "total",
+            "style": {
+              "align": "right",
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 12
+            },
+            "type": "field"
+          },
+          {
+            "id": "tax-label",
+            "style": {
+              "bold": true,
+              "color": "#173F24",
+              "fontSize": 10
+            },
+            "text": "Tax",
+            "type": "text"
+          },
+          {
+            "binding": "totals.tax",
+            "format": "money",
+            "id": "tax",
+            "style": {
+              "align": "right",
+              "fontSize": 11
+            },
+            "type": "field"
+          },
+          {
+            "id": "payment-heading",
+            "style": {
+              "bold": true,
+              "color": "#173F24",
+              "fontSize": 10
+            },
+            "text": "PAYMENT INFORMATION",
+            "type": "text"
+          },
+          {
+            "id": "terms-heading",
+            "style": {
+              "bold": true,
+              "color": "#173F24",
+              "fontSize": 10
+            },
+            "text": "TERMS",
+            "type": "text"
+          },
+          {
+            "id": "signature",
+            "label": "Authorized signatory",
+            "style": {
+              "align": "center",
+              "color": "#173F24",
+              "fontSize": 8
+            },
+            "type": "signature"
+          }
+        ],
+        "design": {
+          "customElements": [
+            {
+              "continuation": {
+                "height": 20,
+                "width": 245,
+                "x": 32,
+                "y": 738
+              },
+              "direction": "auto",
+              "fieldId": "bankName",
+              "first": {
+                "height": 20,
+                "width": 245,
+                "x": 32,
+                "y": 738
+              },
+              "id": "bankName-value",
+              "on": "last"
+            },
+            {
+              "continuation": {
+                "height": 28,
+                "width": 245,
+                "x": 32,
+                "y": 759
+              },
+              "direction": "auto",
+              "fieldId": "accountName",
+              "first": {
+                "height": 28,
+                "width": 245,
+                "x": 32,
+                "y": 759
+              },
+              "id": "accountName-value",
+              "on": "last"
+            },
+            {
+              "continuation": {
+                "height": 18,
+                "width": 245,
+                "x": 32,
+                "y": 789
+              },
+              "direction": "auto",
+              "fieldId": "accountNumber",
+              "first": {
+                "height": 18,
+                "width": 245,
+                "x": 32,
+                "y": 789
+              },
+              "id": "accountNumber-value",
+              "on": "last"
+            },
+            {
+              "continuation": {
+                "height": 29,
+                "width": 250,
+                "x": 317,
+                "y": 738
+              },
+              "direction": "auto",
+              "fieldId": "paymentTerms",
+              "first": {
+                "height": 29,
+                "width": 250,
+                "x": 317,
+                "y": 738
+              },
+              "id": "paymentTerms-value",
+              "on": "last"
+            },
+            {
+              "direction": "auto",
+              "fieldId": "dueDate",
+              "first": {
+                "height": 23,
+                "width": 215,
+                "x": 352,
+                "y": 212
+              },
+              "id": "dueDate-value",
+              "on": "first"
+            },
+            {
+              "direction": "auto",
+              "fieldId": "projectName",
+              "first": {
+                "height": 23,
+                "width": 249,
+                "x": 317,
+                "y": 285
+              },
+              "id": "projectName-value",
+              "on": "first"
+            },
+            {
+              "direction": "auto",
+              "fieldId": "projectLocation",
+              "first": {
+                "height": 23,
+                "width": 249,
+                "x": 317,
+                "y": 310
+              },
+              "id": "projectLocation-value",
+              "on": "first"
+            }
+          ],
+          "fields": [
+            {
+              "choices": [],
+              "default": null,
+              "id": "bankName",
+              "label": "Bank",
+              "required": false,
+              "scope": "firm",
+              "type": "text"
+            },
+            {
+              "choices": [],
+              "default": null,
+              "id": "accountName",
+              "label": "Account name",
+              "required": false,
+              "scope": "firm",
+              "type": "text"
+            },
+            {
+              "choices": [],
+              "default": null,
+              "id": "accountNumber",
+              "label": "Account no.",
+              "required": false,
+              "scope": "firm",
+              "type": "text"
+            },
+            {
+              "choices": [],
+              "default": null,
+              "id": "paymentTerms",
+              "label": "Terms",
+              "required": false,
+              "scope": "firm",
+              "type": "text"
+            },
+            {
+              "choices": [],
+              "default": null,
+              "id": "dueDate",
+              "label": "Due date",
+              "required": false,
+              "scope": "document",
+              "type": "date"
+            },
+            {
+              "choices": [],
+              "default": null,
+              "id": "projectName",
+              "label": "Project",
+              "required": false,
+              "scope": "document",
+              "type": "text"
+            },
+            {
+              "choices": [],
+              "default": null,
+              "id": "projectLocation",
+              "label": "Location",
+              "required": false,
+              "scope": "document",
+              "type": "text"
+            }
+          ],
+          "itemColumns": [],
+          "placements": [
+            {
+              "blockId": "firm",
+              "continuation": {
+                "height": 55,
+                "width": 477,
+                "x": 94,
+                "y": 26
+              },
+              "direction": "auto",
+              "first": {
+                "height": 55,
+                "width": 477,
+                "x": 94,
+                "y": 26
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "email",
+              "continuation": {
+                "height": 18,
+                "width": 300,
+                "x": 94,
+                "y": 85
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 300,
+                "x": 94,
+                "y": 85
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "phone",
+              "continuation": {
+                "height": 18,
+                "width": 171,
+                "x": 400,
+                "y": 85
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 171,
+                "x": 400,
+                "y": 85
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "title",
+              "direction": "auto",
+              "first": {
+                "height": 65,
+                "width": 285,
+                "x": 24,
+                "y": 143
+              },
+              "on": "first"
+            },
+            {
+              "blockId": "number",
+              "direction": "auto",
+              "first": {
+                "height": 25,
+                "width": 215,
+                "x": 352,
+                "y": 144
+              },
+              "on": "first"
+            },
+            {
+              "blockId": "date",
+              "direction": "auto",
+              "first": {
+                "height": 23,
+                "width": 215,
+                "x": 352,
+                "y": 178
+              },
+              "on": "first"
+            },
+            {
+              "blockId": "customer",
+              "direction": "auto",
+              "first": {
+                "height": 52,
+                "width": 250,
+                "x": 30,
+                "y": 285
+              },
+              "on": "first"
+            },
+            {
+              "blockId": "items",
+              "continuation": {
+                "height": 450,
+                "width": 547,
+                "x": 24,
+                "y": 140
+              },
+              "direction": "auto",
+              "first": {
+                "height": 240,
+                "width": 547,
+                "x": 24,
+                "y": 350
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "subtotal-label",
+              "continuation": {
+                "height": 20,
+                "width": 78,
+                "x": 320,
+                "y": 612
+              },
+              "direction": "auto",
+              "first": {
+                "height": 20,
+                "width": 78,
+                "x": 320,
+                "y": 612
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "total-label",
+              "continuation": {
+                "height": 20,
+                "width": 111,
+                "x": 316,
+                "y": 673
+              },
+              "direction": "auto",
+              "first": {
+                "height": 20,
+                "width": 111,
+                "x": 316,
+                "y": 673
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "subtotal",
+              "continuation": {
+                "height": 22,
+                "width": 165,
+                "x": 402,
+                "y": 611
+              },
+              "direction": "auto",
+              "first": {
+                "height": 22,
+                "width": 165,
+                "x": 402,
+                "y": 611
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "total",
+              "continuation": {
+                "height": 22,
+                "width": 137,
+                "x": 430,
+                "y": 672
+              },
+              "direction": "auto",
+              "first": {
+                "height": 22,
+                "width": 137,
+                "x": 430,
+                "y": 672
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "tax-label",
+              "continuation": {
+                "height": 20,
+                "width": 78,
+                "x": 320,
+                "y": 639
+              },
+              "direction": "auto",
+              "first": {
+                "height": 20,
+                "width": 78,
+                "x": 320,
+                "y": 639
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "tax",
+              "continuation": {
+                "height": 22,
+                "width": 165,
+                "x": 402,
+                "y": 638
+              },
+              "direction": "auto",
+              "first": {
+                "height": 22,
+                "width": 165,
+                "x": 402,
+                "y": 638
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "payment-heading",
+              "continuation": {
+                "height": 20,
+                "width": 245,
+                "x": 32,
+                "y": 717
+              },
+              "direction": "auto",
+              "first": {
+                "height": 20,
+                "width": 245,
+                "x": 32,
+                "y": 717
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "terms-heading",
+              "continuation": {
+                "height": 20,
+                "width": 245,
+                "x": 317,
+                "y": 717
+              },
+              "direction": "auto",
+              "first": {
+                "height": 20,
+                "width": 245,
+                "x": 317,
+                "y": 717
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "signature",
+              "continuation": {
+                "height": 43,
+                "width": 215,
+                "x": 350,
+                "y": 768
+              },
+              "direction": "auto",
+              "first": {
+                "height": 43,
+                "width": 215,
+                "x": 350,
+                "y": 768
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "page-number",
+              "continuation": {
+                "height": 15,
+                "width": 32,
+                "x": 537,
+                "y": 823
+              },
+              "direction": "auto",
+              "first": {
+                "height": 15,
+                "width": 32,
+                "x": 537,
+                "y": 823
+              },
+              "on": "every"
+            }
+          ],
+          "version": 1
+        },
+        "documentKind": "bills",
+        "fieldRegistryVersion": 1,
+        "name": "Heritage Green Bill",
+        "page": {
+          "footerHeight": 20,
+          "headerHeight": 90,
+          "margins": {
+            "bottom": 3,
+            "left": 20,
+            "right": 20,
+            "top": 20
+          },
+          "orientation": "portrait",
+          "size": "A4"
+        },
+        "schema": "union-traders.document-template",
+        "schemaVersion": 3,
+        "stationery": {
+          "continuation": {
+            "alignX": "center",
+            "alignY": "center",
+            "assetId": "03029b60-962a-415f-98cb-86b744cadd75",
+            "box": {
+              "height": 841.89,
+              "width": 595.28,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 1,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            },
+            "fit": "stretch",
+            "layer": "behind",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "sha256": "eb0a6f09cd5f2e52ac544e4f42e384898462d7f7c476253c776744e5c80ae962",
+            "sourcePage": 2,
+            "visible": true
+          },
+          "final": null,
+          "first": {
+            "alignX": "center",
+            "alignY": "center",
+            "assetId": "03029b60-962a-415f-98cb-86b744cadd75",
+            "box": {
+              "height": 841.89,
+              "width": 595.28,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 1,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            },
+            "fit": "stretch",
+            "layer": "behind",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "sha256": "eb0a6f09cd5f2e52ac544e4f42e384898462d7f7c476253c776744e5c80ae962",
+            "sourcePage": 1,
+            "visible": true
+          },
+          "mode": "full",
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "overrides": [],
+          "version": 1
+        },
+        "theme": {
+          "accentColor": "#173F24",
+          "color": "#20252D",
+          "fontFamily": "Times-Roman",
+          "fontSize": 9,
+          "spacing": 8
+        }
+      },
+      "assets": [
+        {
+          "id": "03029b60-962a-415f-98cb-86b744cadd75",
+          "role": "background-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "eb0a6f09cd5f2e52ac544e4f42e384898462d7f7c476253c776744e5c80ae962",
+          "bytes": 2176,
+          "file": "03029b60-962a-415f-98cb-86b744cadd75.pdf"
+        }
+      ],
+      "localVersionId": "0c09476b-34e8-497f-a412-97f8c9780b53",
+      "localVersionSha256": "bb6727ea302e0529ac676556bd633916f51a2be00fdd5d599da97348c91928b1"
+    },
+    {
+      "localFirmId": "FIR-000002",
+      "name": "Four Star And Company",
+      "layout": {
+        "bands": {
+          "footer": {
+            "blocks": [
+              {
+                "binding": "page.number",
+                "format": "integer",
+                "id": "page-number",
+                "label": "Page",
+                "style": {
+                  "align": "right",
+                  "fontSize": 7
+                },
+                "type": "field"
+              }
+            ],
+            "repeat": "everyPage"
+          },
+          "header": {
+            "blocks": [],
+            "repeat": "everyPage"
+          }
+        },
+        "body": [
+          {
+            "binding": "firm.name",
+            "format": "text",
+            "id": "firm",
+            "style": {
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 24
+            },
+            "type": "field"
+          },
+          {
+            "binding": "firm.email",
+            "empty": "hide",
+            "format": "text",
+            "id": "email",
+            "style": {
+              "color": "#FFFFFF",
+              "fontSize": 8
+            },
+            "type": "field"
+          },
+          {
+            "binding": "firm.phone",
+            "empty": "hide",
+            "format": "text",
+            "id": "phone",
+            "style": {
+              "align": "right",
+              "color": "#FFFFFF",
+              "fontSize": 8
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.title",
+            "format": "text",
+            "id": "title",
+            "style": {
+              "bold": true,
+              "color": "#351544",
+              "fontSize": 36
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.number",
+            "format": "text",
+            "id": "number",
+            "label": "No.",
+            "style": {
+              "bold": true,
+              "color": "#351544",
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.date",
+            "format": "date",
+            "id": "date",
+            "style": {
+              "fontSize": 10
+            },
+            "type": "field"
+          },
+          {
+            "binding": "customer.name",
+            "format": "text",
+            "id": "customer",
+            "style": {
+              "bold": true,
+              "color": "#351544",
+              "fontSize": 12
+            },
+            "type": "field"
+          },
+          {
+            "binding": "purchaseOrder.number",
+            "empty": "hide",
+            "format": "text",
+            "id": "po",
+            "style": {
+              "fontSize": 10
+            },
+            "type": "field"
+          },
+          {
+            "id": "subtotal-label",
+            "style": {
+              "bold": true,
+              "color": "#735C7D",
+              "fontSize": 8
+            },
+            "text": "SUBTOTAL",
+            "type": "text"
+          },
+          {
+            "binding": "totals.subtotal",
+            "format": "money",
+            "id": "subtotal",
+            "style": {
+              "bold": true,
+              "fontSize": 12
+            },
+            "type": "field"
+          },
+          {
+            "id": "tax-label",
+            "style": {
+              "bold": true,
+              "color": "#735C7D",
+              "fontSize": 8
+            },
+            "text": "TAX",
+            "type": "text"
+          },
+          {
+            "binding": "totals.tax",
+            "format": "money",
+            "id": "tax",
+            "style": {
+              "fontSize": 11
+            },
+            "type": "field"
+          },
+          {
+            "id": "total-label",
+            "style": {
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 9
+            },
+            "text": "TOTAL DUE",
+            "type": "text"
+          },
+          {
+            "binding": "totals.grandTotal",
+            "format": "money",
+            "id": "grand-total",
+            "style": {
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 13
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.remarks",
+            "empty": "hide",
+            "format": "text",
+            "id": "remarks",
+            "style": {
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "id": "authorized",
+            "label": "Authorized signature / stamp",
+            "style": {
+              "color": "#351544",
+              "fontSize": 8
+            },
+            "type": "signature"
+          },
+          {
+            "id": "footer-note",
+            "style": {
+              "bold": true,
+              "color": "#735C7D",
+              "fontSize": 8
+            },
+            "text": "FOUR STAR  /  BILLING",
+            "type": "text"
+          },
+          {
+            "columns": [
+              {
+                "binding": "items[].description",
+                "format": "text",
+                "label": "ITEM / SERVICE",
+                "width": 3.1
+              },
+              {
+                "binding": "items[].quantity",
+                "format": "quantity",
+                "label": "QTY",
+                "width": 0.8
+              },
+              {
+                "binding": "items[].unitPrice",
+                "format": "money",
+                "label": "RATE",
+                "width": 1.7
+              },
+              {
+                "binding": "items[].taxAmount",
+                "format": "money",
+                "label": "TAX",
+                "width": 1.6
+              },
+              {
+                "binding": "items[].lineTotal",
+                "format": "money",
+                "label": "TOTAL",
+                "width": 1.8
+              }
+            ],
+            "id": "items",
+            "repeatHeader": true,
+            "source": "items",
+            "splitTallRows": true,
+            "style": {
+              "fontSize": 8
+            },
+            "type": "itemsTable"
+          }
+        ],
+        "design": {
+          "customElements": [],
+          "fields": [],
+          "itemColumns": [],
+          "placements": [
+            {
+              "blockId": "firm",
+              "continuation": {
+                "height": 58,
+                "width": 365,
+                "x": 202,
+                "y": 30
+              },
+              "direction": "auto",
+              "first": {
+                "height": 58,
+                "width": 365,
+                "x": 202,
+                "y": 30
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "email",
+              "continuation": {
+                "height": 18,
+                "width": 230,
+                "x": 202,
+                "y": 98
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 230,
+                "x": 202,
+                "y": 98
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "phone",
+              "continuation": {
+                "height": 18,
+                "width": 130,
+                "x": 438,
+                "y": 98
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 130,
+                "x": 438,
+                "y": 98
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "title",
+              "continuation": {
+                "height": 48,
+                "width": 122,
+                "x": 32,
+                "y": 142
+              },
+              "direction": "auto",
+              "first": {
+                "height": 48,
+                "width": 122,
+                "x": 32,
+                "y": 142
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "number",
+              "continuation": {
+                "height": 50,
+                "width": 122,
+                "x": 32,
+                "y": 200
+              },
+              "direction": "auto",
+              "first": {
+                "height": 50,
+                "width": 122,
+                "x": 32,
+                "y": 200
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "date",
+              "continuation": {
+                "height": 24,
+                "width": 122,
+                "x": 32,
+                "y": 256
+              },
+              "direction": "auto",
+              "first": {
+                "height": 24,
+                "width": 122,
+                "x": 32,
+                "y": 256
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "customer",
+              "continuation": {
+                "height": 98,
+                "width": 122,
+                "x": 32,
+                "y": 316
+              },
+              "direction": "auto",
+              "first": {
+                "height": 98,
+                "width": 122,
+                "x": 32,
+                "y": 316
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "po",
+              "continuation": {
+                "height": 53,
+                "width": 122,
+                "x": 32,
+                "y": 451
+              },
+              "direction": "auto",
+              "first": {
+                "height": 53,
+                "width": 122,
+                "x": 32,
+                "y": 451
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "subtotal-label",
+              "continuation": {
+                "height": 18,
+                "width": 122,
+                "x": 32,
+                "y": 566
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 122,
+                "x": 32,
+                "y": 566
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "subtotal",
+              "continuation": {
+                "height": 32,
+                "width": 122,
+                "x": 32,
+                "y": 589
+              },
+              "direction": "auto",
+              "first": {
+                "height": 32,
+                "width": 122,
+                "x": 32,
+                "y": 589
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "tax-label",
+              "continuation": {
+                "height": 18,
+                "width": 122,
+                "x": 32,
+                "y": 630
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 122,
+                "x": 32,
+                "y": 630
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "tax",
+              "continuation": {
+                "height": 28,
+                "width": 122,
+                "x": 32,
+                "y": 651
+              },
+              "direction": "auto",
+              "first": {
+                "height": 28,
+                "width": 122,
+                "x": 32,
+                "y": 651
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "total-label",
+              "continuation": {
+                "height": 18,
+                "width": 114,
+                "x": 32,
+                "y": 696
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 114,
+                "x": 32,
+                "y": 696
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "grand-total",
+              "continuation": {
+                "height": 30,
+                "width": 114,
+                "x": 32,
+                "y": 721
+              },
+              "direction": "auto",
+              "first": {
+                "height": 30,
+                "width": 114,
+                "x": 32,
+                "y": 721
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "remarks",
+              "continuation": {
+                "height": 52,
+                "width": 365,
+                "x": 202,
+                "y": 664
+              },
+              "direction": "auto",
+              "first": {
+                "height": 52,
+                "width": 365,
+                "x": 202,
+                "y": 664
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "authorized",
+              "continuation": {
+                "height": 45,
+                "width": 207,
+                "x": 360,
+                "y": 732
+              },
+              "direction": "auto",
+              "first": {
+                "height": 45,
+                "width": 207,
+                "x": 360,
+                "y": 732
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "footer-note",
+              "continuation": {
+                "height": 18,
+                "width": 300,
+                "x": 202,
+                "y": 798
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 300,
+                "x": 202,
+                "y": 798
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "items",
+              "continuation": {
+                "height": 450,
+                "width": 365,
+                "x": 202,
+                "y": 190
+              },
+              "direction": "auto",
+              "first": {
+                "height": 450,
+                "width": 365,
+                "x": 202,
+                "y": 190
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "page-number",
+              "continuation": {
+                "height": 16,
+                "width": 37,
+                "x": 526,
+                "y": 815
+              },
+              "direction": "auto",
+              "first": {
+                "height": 16,
+                "width": 37,
+                "x": 526,
+                "y": 815
+              },
+              "on": "every"
+            }
+          ],
+          "version": 1
+        },
+        "documentKind": "bills",
+        "fieldRegistryVersion": 1,
+        "name": "Four Star Sidebar Bill",
+        "page": {
+          "footerHeight": 20,
+          "headerHeight": 0,
+          "margins": {
+            "bottom": 8,
+            "left": 20,
+            "right": 20,
+            "top": 20
+          },
+          "orientation": "portrait",
+          "size": "A4"
+        },
+        "schema": "union-traders.document-template",
+        "schemaVersion": 3,
+        "stationery": {
+          "continuation": {
+            "alignX": "center",
+            "alignY": "center",
+            "assetId": "aff32ad3-2ad3-40e3-87a4-1dd68220deaa",
+            "box": {
+              "height": 841.89,
+              "width": 595.28,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 1,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            },
+            "fit": "stretch",
+            "layer": "behind",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "sha256": "04ee9dfb2305b5bb9a47f78e0f6b1e0564e5e4ce7e25c088ed02073a82dd5ace",
+            "sourcePage": 2,
+            "visible": true
+          },
+          "final": null,
+          "first": {
+            "alignX": "center",
+            "alignY": "center",
+            "assetId": "aff32ad3-2ad3-40e3-87a4-1dd68220deaa",
+            "box": {
+              "height": 841.89,
+              "width": 595.28,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 1,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            },
+            "fit": "stretch",
+            "layer": "behind",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "sha256": "04ee9dfb2305b5bb9a47f78e0f6b1e0564e5e4ce7e25c088ed02073a82dd5ace",
+            "sourcePage": 1,
+            "visible": true
+          },
+          "mode": "full",
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "overrides": [],
+          "version": 1
+        },
+        "theme": {
+          "accentColor": "#CBBED4",
+          "color": "#20252D",
+          "fontFamily": "Helvetica",
+          "fontSize": 9,
+          "spacing": 6
+        }
+      },
+      "assets": [
+        {
+          "id": "aff32ad3-2ad3-40e3-87a4-1dd68220deaa",
+          "role": "background-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "04ee9dfb2305b5bb9a47f78e0f6b1e0564e5e4ce7e25c088ed02073a82dd5ace",
+          "bytes": 2377,
+          "file": "aff32ad3-2ad3-40e3-87a4-1dd68220deaa.pdf"
+        }
+      ],
+      "localVersionId": "2408ba19-afc6-4b6c-8478-bafa615b7dbd",
+      "localVersionSha256": "fb00e305da393cb35f777cb99b9360a2f6eb527341979f5c8e4f9151a1b3196c"
+    },
+    {
+      "localFirmId": "FIR-000003",
+      "name": "M/S A.K Associates",
+      "layout": {
+        "bands": {
+          "footer": {
+            "blocks": [
+              {
+                "binding": "page.number",
+                "format": "integer",
+                "id": "page-number",
+                "label": "Page",
+                "style": {
+                  "align": "right",
+                  "fontSize": 7
+                },
+                "type": "field"
+              }
+            ],
+            "repeat": "everyPage"
+          },
+          "header": {
+            "blocks": [],
+            "repeat": "everyPage"
+          }
+        },
+        "body": [
+          {
+            "binding": "firm.name",
+            "format": "text",
+            "id": "firm",
+            "style": {
+              "bold": true,
+              "color": "#164D73",
+              "fontSize": 20
+            },
+            "type": "field"
+          },
+          {
+            "binding": "firm.phone",
+            "empty": "hide",
+            "format": "text",
+            "id": "phone",
+            "style": {
+              "fontSize": 8
+            },
+            "type": "field"
+          },
+          {
+            "binding": "firm.email",
+            "empty": "hide",
+            "format": "text",
+            "id": "email",
+            "style": {
+              "fontSize": 8
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.title",
+            "format": "text",
+            "id": "title",
+            "style": {
+              "align": "right",
+              "bold": true,
+              "color": "#164D73",
+              "fontSize": 32
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.number",
+            "format": "text",
+            "id": "number",
+            "label": "Bill",
+            "style": {
+              "bold": true,
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.date",
+            "format": "date",
+            "id": "date",
+            "label": "Date",
+            "style": {
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "binding": "purchaseOrder.number",
+            "empty": "hide",
+            "format": "text",
+            "id": "po",
+            "label": "PO",
+            "style": {
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "binding": "customer.name",
+            "format": "text",
+            "id": "customer",
+            "style": {
+              "bold": true,
+              "fontSize": 12
+            },
+            "type": "field"
+          },
+          {
+            "id": "subtotal-label",
+            "style": {
+              "bold": true,
+              "color": "#5C6E7D",
+              "fontSize": 8
+            },
+            "text": "SUBTOTAL",
+            "type": "text"
+          },
+          {
+            "binding": "totals.subtotal",
+            "format": "money",
+            "id": "subtotal",
+            "style": {
+              "bold": true,
+              "color": "#164D73",
+              "fontSize": 14
+            },
+            "type": "field"
+          },
+          {
+            "id": "tax-label",
+            "style": {
+              "bold": true,
+              "color": "#5C6E7D",
+              "fontSize": 8
+            },
+            "text": "TAX",
+            "type": "text"
+          },
+          {
+            "binding": "totals.tax",
+            "format": "money",
+            "id": "tax",
+            "style": {
+              "bold": true,
+              "color": "#164D73",
+              "fontSize": 14
+            },
+            "type": "field"
+          },
+          {
+            "id": "total-label",
+            "style": {
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 8
+            },
+            "text": "AMOUNT PAYABLE",
+            "type": "text"
+          },
+          {
+            "binding": "totals.grandTotal",
+            "format": "money",
+            "id": "grand-total",
+            "style": {
+              "bold": true,
+              "color": "#FFFFFF",
+              "fontSize": 14
+            },
+            "type": "field"
+          },
+          {
+            "binding": "document.remarks",
+            "empty": "hide",
+            "format": "text",
+            "id": "remarks",
+            "style": {
+              "fontSize": 9
+            },
+            "type": "field"
+          },
+          {
+            "id": "authorized",
+            "label": "For M/S A.K Associates",
+            "style": {
+              "align": "right",
+              "color": "#164D73",
+              "fontSize": 8
+            },
+            "type": "signature"
+          },
+          {
+            "id": "footer-note",
+            "style": {
+              "bold": true,
+              "color": "#5C6E7D",
+              "fontSize": 7
+            },
+            "text": "A.K ASSOCIATES  /  ACCOUNTS",
+            "type": "text"
+          },
+          {
+            "columns": [
+              {
+                "binding": "items[].description",
+                "format": "text",
+                "label": "PARTICULARS",
+                "width": 4.1
+              },
+              {
+                "binding": "items[].quantity",
+                "format": "quantity",
+                "label": "QTY",
+                "width": 0.7
+              },
+              {
+                "binding": "items[].unitPrice",
+                "format": "money",
+                "label": "UNIT RATE",
+                "width": 1.8
+              },
+              {
+                "binding": "items[].taxAmount",
+                "format": "money",
+                "label": "TAX",
+                "width": 1.5
+              },
+              {
+                "binding": "items[].lineTotal",
+                "format": "money",
+                "label": "LINE TOTAL",
+                "width": 1.9
+              }
+            ],
+            "id": "items",
+            "repeatHeader": true,
+            "source": "items",
+            "splitTallRows": true,
+            "style": {
+              "fontSize": 9
+            },
+            "type": "itemsTable"
+          }
+        ],
+        "design": {
+          "customElements": [],
+          "fields": [],
+          "itemColumns": [],
+          "placements": [
+            {
+              "blockId": "firm",
+              "continuation": {
+                "height": 42,
+                "width": 314,
+                "x": 96,
+                "y": 30
+              },
+              "direction": "auto",
+              "first": {
+                "height": 42,
+                "width": 314,
+                "x": 96,
+                "y": 30
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "phone",
+              "continuation": {
+                "height": 17,
+                "width": 152,
+                "x": 96,
+                "y": 77
+              },
+              "direction": "auto",
+              "first": {
+                "height": 17,
+                "width": 152,
+                "x": 96,
+                "y": 77
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "email",
+              "continuation": {
+                "height": 17,
+                "width": 172,
+                "x": 254,
+                "y": 77
+              },
+              "direction": "auto",
+              "first": {
+                "height": 17,
+                "width": 172,
+                "x": 254,
+                "y": 77
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "title",
+              "continuation": {
+                "height": 50,
+                "width": 125,
+                "x": 438,
+                "y": 32
+              },
+              "direction": "auto",
+              "first": {
+                "height": 50,
+                "width": 125,
+                "x": 438,
+                "y": 32
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "number",
+              "continuation": {
+                "height": 24,
+                "width": 161,
+                "x": 44,
+                "y": 129
+              },
+              "direction": "auto",
+              "first": {
+                "height": 24,
+                "width": 161,
+                "x": 44,
+                "y": 129
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "date",
+              "continuation": {
+                "height": 24,
+                "width": 150,
+                "x": 217,
+                "y": 129
+              },
+              "direction": "auto",
+              "first": {
+                "height": 24,
+                "width": 150,
+                "x": 217,
+                "y": 129
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "po",
+              "continuation": {
+                "height": 24,
+                "width": 172,
+                "x": 379,
+                "y": 129
+              },
+              "direction": "auto",
+              "first": {
+                "height": 24,
+                "width": 172,
+                "x": 379,
+                "y": 129
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "customer",
+              "continuation": {
+                "height": 45,
+                "width": 475,
+                "x": 88,
+                "y": 176
+              },
+              "direction": "auto",
+              "first": {
+                "height": 45,
+                "width": 475,
+                "x": 88,
+                "y": 176
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "subtotal-label",
+              "continuation": {
+                "height": 18,
+                "width": 145,
+                "x": 46,
+                "y": 620
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 145,
+                "x": 46,
+                "y": 620
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "subtotal",
+              "continuation": {
+                "height": 34,
+                "width": 145,
+                "x": 46,
+                "y": 648
+              },
+              "direction": "auto",
+              "first": {
+                "height": 34,
+                "width": 145,
+                "x": 46,
+                "y": 648
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "tax-label",
+              "continuation": {
+                "height": 18,
+                "width": 145,
+                "x": 223,
+                "y": 620
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 145,
+                "x": 223,
+                "y": 620
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "tax",
+              "continuation": {
+                "height": 34,
+                "width": 145,
+                "x": 223,
+                "y": 648
+              },
+              "direction": "auto",
+              "first": {
+                "height": 34,
+                "width": 145,
+                "x": 223,
+                "y": 648
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "total-label",
+              "continuation": {
+                "height": 18,
+                "width": 149,
+                "x": 400,
+                "y": 620
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 149,
+                "x": 400,
+                "y": 620
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "grand-total",
+              "continuation": {
+                "height": 34,
+                "width": 149,
+                "x": 400,
+                "y": 648
+              },
+              "direction": "auto",
+              "first": {
+                "height": 34,
+                "width": 149,
+                "x": 400,
+                "y": 648
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "remarks",
+              "continuation": {
+                "height": 55,
+                "width": 284,
+                "x": 32,
+                "y": 733
+              },
+              "direction": "auto",
+              "first": {
+                "height": 55,
+                "width": 284,
+                "x": 32,
+                "y": 733
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "authorized",
+              "continuation": {
+                "height": 45,
+                "width": 208,
+                "x": 355,
+                "y": 740
+              },
+              "direction": "auto",
+              "first": {
+                "height": 45,
+                "width": 208,
+                "x": 355,
+                "y": 740
+              },
+              "on": "last"
+            },
+            {
+              "blockId": "footer-note",
+              "continuation": {
+                "height": 18,
+                "width": 350,
+                "x": 32,
+                "y": 815
+              },
+              "direction": "auto",
+              "first": {
+                "height": 18,
+                "width": 350,
+                "x": 32,
+                "y": 815
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "items",
+              "continuation": {
+                "height": 348,
+                "width": 531,
+                "x": 32,
+                "y": 232
+              },
+              "direction": "auto",
+              "first": {
+                "height": 348,
+                "width": 531,
+                "x": 32,
+                "y": 232
+              },
+              "on": "every"
+            },
+            {
+              "blockId": "page-number",
+              "continuation": {
+                "height": 16,
+                "width": 37,
+                "x": 526,
+                "y": 815
+              },
+              "direction": "auto",
+              "first": {
+                "height": 16,
+                "width": 37,
+                "x": 526,
+                "y": 815
+              },
+              "on": "every"
+            }
+          ],
+          "version": 1
+        },
+        "documentKind": "bills",
+        "fieldRegistryVersion": 1,
+        "name": "A.K Corporate Ledger Bill",
+        "page": {
+          "footerHeight": 20,
+          "headerHeight": 0,
+          "margins": {
+            "bottom": 8,
+            "left": 20,
+            "right": 20,
+            "top": 20
+          },
+          "orientation": "portrait",
+          "size": "A4"
+        },
+        "schema": "union-traders.document-template",
+        "schemaVersion": 3,
+        "stationery": {
+          "continuation": {
+            "alignX": "center",
+            "alignY": "center",
+            "assetId": "4a349127-83c1-4138-a26d-19c3eb7d7906",
+            "box": {
+              "height": 841.89,
+              "width": 595.28,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 1,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            },
+            "fit": "stretch",
+            "layer": "behind",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "sha256": "1023ee8de9a37efb84a206f0fe8058228e47f726958347761fde847c364c9402",
+            "sourcePage": 2,
+            "visible": true
+          },
+          "final": null,
+          "first": {
+            "alignX": "center",
+            "alignY": "center",
+            "assetId": "4a349127-83c1-4138-a26d-19c3eb7d7906",
+            "box": {
+              "height": 841.89,
+              "width": 595.28,
+              "x": 0,
+              "y": 0
+            },
+            "crop": {
+              "height": 1,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            },
+            "fit": "stretch",
+            "layer": "behind",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "sha256": "1023ee8de9a37efb84a206f0fe8058228e47f726958347761fde847c364c9402",
+            "sourcePage": 1,
+            "visible": true
+          },
+          "mode": "full",
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "overrides": [],
+          "version": 1
+        },
+        "theme": {
+          "accentColor": "#C5D2DB",
+          "color": "#20252D",
+          "fontFamily": "Helvetica",
+          "fontSize": 9,
+          "spacing": 6
+        }
+      },
+      "assets": [
+        {
+          "id": "4a349127-83c1-4138-a26d-19c3eb7d7906",
+          "role": "background-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "1023ee8de9a37efb84a206f0fe8058228e47f726958347761fde847c364c9402",
+          "bytes": 2189,
+          "file": "4a349127-83c1-4138-a26d-19c3eb7d7906.pdf"
+        }
+      ],
+      "localVersionId": "86e2d82f-d8d3-4efd-ade6-2d6144924a14",
+      "localVersionSha256": "57583d02c9bd14425998397b14332cd9f645e2f97429fa657108482ded6fa6ef"
+    }
+  ]
+}

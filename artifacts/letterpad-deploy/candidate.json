@@ -1,0 +1,20 @@
+{
+  "candidate": "artifacts/releases/hostinger-letterpad-20261228/candidate",
+  "baseline": "artifacts/releases/hostinger-ocr-light-header-20261228/Union_Traders_OCR_Light_Header_2026-12-28.zip",
+  "source_allowlist": [
+    "src/pages/Settings.tsx",
+    "src/components/PrintPaperControls.tsx",
+    "server/src/routes/settings.routes.ts",
+    "server/src/services/document-print.service.ts",
+    "server/src/services/studio-render-worker.ts",
+    "server/src/services/letterpad-print.service.ts",
+    "server/src/services/letterpad-pdf.service.ts",
+    "server/src/shared/letterpad.ts"
+  ],
+  "test_files": [
+    "server/tests/letterpad.test.ts",
+    "server/tests/print-preservation.test.ts",
+    "server/tests/pdf-text.ts",
+    "tests/letterpad-acceptance.mts"
+  ]
+}

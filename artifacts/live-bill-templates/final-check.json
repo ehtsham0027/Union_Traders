@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "build": "01a2bd18-60cd-7147-94e4-6b59dd321c8c",
+  "appliedAt": "2026-12-28T14:51:37.120Z",
+  "normalPreviewVerifiedAt": "2026-12-28T14:53:15.962Z",
+  "assignments": [
+    {
+      "firm": "Umer Traders & General Order Suppliers",
+      "template": "Heritage Green Bill",
+      "versionId": "f5bf334d-7815-42bb-84f0-a81152768ecc",
+      "normalAssignmentVerified": true
+    },
+    {
+      "firm": "M/S Four Star and Company",
+      "template": "Four Star Sidebar Bill",
+      "versionId": "db837015-857f-425c-83f8-258ef81be36d",
+      "normalAssignmentVerified": true
+    },
+    {
+      "firm": "M/S A.K. Associates",
+      "template": "A.K Corporate Ledger Bill",
+      "versionId": "e9904fa0-f923-4797-aea7-8218dbba7167",
+      "normalAssignmentVerified": true
+    }
+  ],
+  "changed_tables": [
+    "uts_audit_events",
+    "uts_document_templates",
+    "uts_document_template_assets",
+    "uts_document_template_asset_refs",
+    "uts_document_template_assignments",
+    "uts_document_template_draft_asset_refs",
+    "uts_document_template_requests",
+    "uts_document_template_versions"
+  ],
+  "health": {
+    "status": "ok",
+    "service": "union-traders-api",
+    "timestamp": "2026-12-28T14:53:30.157Z",
+    "installed": true
+  },
+  "private_backup_and_rollback_state": "/home/u963318110/uts-live-bill-templates-IRr8ZLK4/state.json"
+}

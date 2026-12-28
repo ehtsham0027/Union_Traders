@@ -164,3 +164,40 @@ The user removed Type, Unit and Source throughout editors, catalogue, generated
 documents and persisted schema. All items share one line model; tax is explicit.
 OCR correction/conflict safeguards remain transient editor state; PO/quotation
 relationships and original files remain intact.
+
+## Optional customer NTN (2026-12-28)
+
+Customers may have an optional NTN, stored as text in the existing `taxNumber`
+directory field. It can be omitted or cleared, preserves leading zeros, and has
+the existing 120-character limit. It appears in the customer create/edit form and
+directory list. No NTN is required to save a customer. This does not change tax
+calculations or commercial document layouts.
+
+## Physical letter-pad printing (2026-12-28)
+
+Each firm's document-template settings can select plain paper with the full saved
+design (the default), or physical preprinted A4 letter pad with bill details only.
+Letter-pad output omits firm branding, logos, contact headers, backgrounds and
+template header/footer text. Adjustable blank margins apply to every page.
+Financial values and the saved Delivery Challan visibility policy remain intact.
+
+This is a paper-output preference. Normal latest previews, printing and PDF
+downloads follow the choice; original and exact print-history requests always
+return the retained original design. A letter-pad copy is identified separately
+and never replaces stored PDF bytes, snapshots or template assignments. Returning
+to full design restores the original saved layout. Print physical stationery at
+actual size (100%); the application cannot control a printer's paper feed/offset.
+
+## Firm NTN and GST numbers (2026-12-28)
+
+Firm profiles have separate NTN No. and GST No. text fields. NTN retains the
+existing `taxNumber` storage key; GST uses `gstNumber`. Both preserve leading
+zeros, allow blank values for existing/unregistered firms and accept up to 120
+characters. No tax amount, rate or exemption is inferred from either identifier.
+
+New standard print contexts capture the firm's GST when supplied and show labelled
+NTN/GST details in the header. Studio templates can bind `firm.taxNumber` and
+`firm.gstNumber` explicitly. Existing published custom layouts are not rewritten.
+Saved original/revision contexts and PDFs retain their captured registrations;
+editing a firm's numbers does not alter old documents. Physical letter-pad
+copies omit these firm-header identifiers along with other preprinted branding.

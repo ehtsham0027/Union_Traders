@@ -13,7 +13,7 @@ const entries = [
   ['purchaseOrder.date','date',['date'],'document','public'],
   ['firm.name','text',['text'],'document','public'], ['firm.address','text',['text'],'document','public'],
   ['firm.phone','text',['text'],'document','public'], ['firm.email','text',['text'],'document','public'],
-  ['firm.taxNumber','text',['text'],'document','public'], ['firm.logo','image',['image'],'image','public'],
+  ['firm.taxNumber','text',['text'],'document','public'], ['firm.gstNumber','text',['text'],'document','public'], ['firm.logo','image',['image'],'image','public'],
   ['items[].description','text',['text'],'item','public'], ['items[].quantity','decimal',['quantity'],'item','public'],
   ['items[].unitPrice','decimal',['money'],'item','prices'], ['items[].taxRate','decimal',['percent'],'item','tax'],
   ['items[].taxAmount','decimal',['money'],'item','tax'], ['items[].lineTotal','decimal',['money'],'item','totals'],
@@ -30,7 +30,7 @@ export const bindingSchema = z.enum(entries.map(e => e[0]) as [Binding, ...Bindi
 export const fieldRegistry = Object.freeze(entries.map(([key,dataType,allowedFormats,context,visibility]) => Object.freeze({
   key, label:key.replace(/\[\]/g,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\./g,' / '), dataType, formats: Object.freeze([...allowedFormats]), contexts: Object.freeze([context]), visibility,
   documentKinds: Object.freeze([...kinds]), readOnly: true as const,
-  nullable: ['purchaseOrder.number','purchaseOrder.date','firm.address','firm.phone','firm.email','firm.taxNumber','firm.logo','items[].taxRate'].includes(key),
+  nullable: ['purchaseOrder.number','purchaseOrder.date','firm.address','firm.phone','firm.email','firm.taxNumber','firm.gstNumber','firm.logo','items[].taxRate'].includes(key),
 })));
 export function lookupField(binding: Binding) { return fieldRegistry.find(field => field.key === binding)!; }
 export function applicableFields(kind: PrintKind) { return fieldRegistry.filter(field => field.documentKinds.includes(kind)); }

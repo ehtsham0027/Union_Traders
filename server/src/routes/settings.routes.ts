@@ -6,9 +6,12 @@ import { getDatabase } from "../database/knex.js";
 import { admin, audit, permit, WorkflowError } from "../services/workflow-policy.service.js";
 import { documentPrefixes, previewNumber } from "../services/numbering.service.js";
 import { hashPassword } from "../services/password.service.js";
+import { letterpadMarginsSchema } from '../shared/letterpad.js';
 const router = Router();
 const handle = (fn: (req: Request, res: Response) => Promise<void>) => (req: Request, res: Response, next: NextFunction) => { void fn(req, res).catch(error => error instanceof WorkflowError ? res.status(error.status).json({ error: error.message, fields: error.fields }) : next(error)); };
 const template = z.object({
+  printMedium: z.enum(['designed', 'preprinted']).default('designed'),
+  letterpadMargins: letterpadMarginsSchema.optional(),
   layout: z.enum(["standard", "compact", "letterhead"]).default("standard"),
   fontFamily: z.enum(["Helvetica", "Times-Roman", "Courier"]).optional(),
   accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),

@@ -1,0 +1,28 @@
+{
+    "status":  "PASS",
+    "checked_utc":  "2026-12-28T12:13:38.1059456Z",
+    "assets":  [
+                   {
+                       "path":  "dist/index.html",
+                       "status":  "PASS",
+                       "sha256":  "bf554a11a612b53be6eea1dc2d1849688d1fa6e5dbf69e4299b638cbdbdf7246"
+                   },
+                   {
+                       "path":  "dist/assets/index-C6mcRdrt.js",
+                       "status":  "PASS",
+                       "sha256":  "27b70abe4d5983e9698bb6336256a8ac8afdc8d65e9051a5e9d456c7e296231a"
+                   },
+                   {
+                       "path":  "dist/assets/index-B0tL_YXQ.css",
+                       "status":  "PASS",
+                       "sha256":  "5323485842d438752f025ea90a7ee702268d716cd52a80d526b713995d57b36c"
+                   }
+               ],
+    "health":  {
+                   "status":  "ok",
+                   "service":  "union-traders-api",
+                   "timestamp":  "2026-12-28T12:13:43.338Z",
+                   "installed":  true
+               },
+    "ntn_label_in_served_bundle":  true
+}

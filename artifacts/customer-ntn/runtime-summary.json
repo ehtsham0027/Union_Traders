@@ -1,0 +1,35 @@
+{
+    "last_deployed_at":  "2026-12-28T12:12:48Z",
+    "entries":  [
+                    {
+                        "timestamp":  "2026-12-28T12:12:51.264Z",
+                        "level":  "LOG",
+                        "classification":  "api_started"
+                    },
+                    {
+                        "timestamp":  "2026-12-28T12:12:51.428Z",
+                        "level":  "ERROR",
+                        "classification":  "generic_api_error"
+                    },
+                    {
+                        "timestamp":  "2026-12-28T12:12:51.431Z",
+                        "level":  "ERROR",
+                        "classification":  "generic_api_error"
+                    },
+                    {
+                        "timestamp":  "2026-12-28T12:12:52.068Z",
+                        "level":  "LOG",
+                        "classification":  "stdio_ready"
+                    },
+                    {
+                        "timestamp":  "2026-12-28T12:13:39.236Z",
+                        "level":  "LOG",
+                        "classification":  "api_started"
+                    },
+                    {
+                        "timestamp":  "2026-12-28T12:13:39.385Z",
+                        "level":  "LOG",
+                        "classification":  "stdio_ready"
+                    }
+                ]
+}

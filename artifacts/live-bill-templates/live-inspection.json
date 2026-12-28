@@ -1,0 +1,25 @@
+{
+  "build": "01a2bd18-60cd-7147-94e4-6b59dd321c8c",
+  "firms": [
+    {
+      "id": "FIR-000001",
+      "name": "M/S A.K. Associates",
+      "billAssignment": null,
+      "billPaper": "designed"
+    },
+    {
+      "id": "FIR-000002",
+      "name": "Umer Traders & General Order Suppliers",
+      "billAssignment": null,
+      "billPaper": "designed"
+    },
+    {
+      "id": "FIR-000003",
+      "name": "M/S Four Star and Company",
+      "billAssignment": null,
+      "billPaper": "designed"
+    }
+  ],
+  "templates": [],
+  "migrations": 15
+}

@@ -20,7 +20,9 @@ export async function renderPdf(documents: {kind:string; data:Data; firm:Data; s
     const title=({'bills':'Bill','invoices':'Invoice','delivery-challans':'Delivery Challan',quotations:'Quotation'} as Data)[kind];
     if(firm.logoDataUrl) {try{pdf.image(Buffer.from(firm.logoDataUrl.split(',')[1],'base64'),44,pdf.y,{fit:[110,50]});pdf.moveDown(4);}catch{throw new WorkflowError('The firm logo could not be printed. Upload a valid PNG or JPEG logo in Firms.');}}
     pdf.font(bold).fontSize(20).fillColor('#10263f').text(text(firm.name),{align:t.layout==='letterhead'?'center':'left'});
-    pdf.font(normal).fontSize(9).text([firm.address,firm.phone,firm.email,firm.taxNumber].filter(Boolean).join(' | '));
+    // Contexts captured before GST support retain their exact prior header path.
+    pdf.font(normal).fontSize(9).text([firm.address,firm.phone,firm.email,...(firm.gstNumber?[]:[firm.taxNumber])].filter(Boolean).join(' | '));
+    if(firm.gstNumber)pdf.text([firm.taxNumber?'NTN No.: '+text(firm.taxNumber):'', 'GST No.: '+text(firm.gstNumber)].filter(Boolean).join(' | '));
     pdf.moveDown().strokeColor(accent).lineWidth(2).moveTo(44,pdf.y).lineTo(551,pdf.y).stroke();pdf.moveDown();
     if(t.header)pdf.font(normal).fontSize(10).text(text(t.header)).moveDown();
     pdf.font(bold).fontSize(16).text(`${title} ${text(data.number)}`);

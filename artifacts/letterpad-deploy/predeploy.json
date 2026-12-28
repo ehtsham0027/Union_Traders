@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-28T14:40:02.766Z",
+  "target_domain": "firms.mzpospro.com",
+  "target_account": "u963318110",
+  "build": "01a2bd08-8b84-728b-8ffc-86fafb4ca390",
+  "deployed_release_files_verified": 514,
+  "unexpected_code_files": 0,
+  "migrations": [
+    {
+      "name": "202612090001_application_schema.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612090002_editor_sources.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612090003_remove_line_attributes.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612090004_remove_due_project.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612100001_remove_adjustments.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612130001_document_studio_library.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612130002_document_print_preservation.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612130003_document_studio_plans.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612130004_document_studio_v2.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612140005_document_studio_v3.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612250001_customer_finance.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612250002_finance_integrity.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612260001_payment_settlements.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612260002_receipt_revision.cjs",
+      "batch": 1
+    },
+    {
+      "name": "202612260003_deduction_order.cjs",
+      "batch": 1
+    }
+  ],
+  "durable_inventory_sha256": "5f77f45598132a449a95299fcec4cff0b57405b0b43e007f91d811faee4af566",
+  "durable_files": 4,
+  "base_tables": 55,
+  "pending_migrations": 0,
+  "migration_lock": 0,
+  "backup_checksums_and_zip_pass": true,
+  "isolated_restore_evidence": "PASS",
+  "database_matches_verified_backup": false,
+  "historical_backup_comparison_only": true,
+  "schema_hash_unchanged": true,
+  "changed_operational_tables": [
+    "uts_audit_events",
+    "uts_business_records",
+    "uts_catalogue_firms",
+    "uts_catalogue_items",
+    "uts_creation_requests",
+    "uts_customers",
+    "uts_customer_openings",
+    "uts_document_numbers",
+    "uts_document_pdf_artifacts",
+    "uts_document_print_heads",
+    "uts_document_print_snapshots",
+    "uts_document_sequences",
+    "uts_firms",
+    "uts_firm_settings",
+    "uts_master_identities",
+    "uts_numbering_settings",
+    "uts_ocr_extractions",
+    "uts_record_versions",
+    "uts_sessions",
+    "uts_transactions",
+    "uts_transaction_documents",
+    "uts_transaction_lines",
+    "uts_upload_identities"
+  ],
+  "audit_event_type_counts": [
+    {
+      "event_type": "auth.administrator_created",
+      "count": 1
+    },
+    {
+      "event_type": "auth.login_failed",
+      "count": 1
+    },
+    {
+      "event_type": "auth.login_succeeded",
+      "count": 3
+    },
+    {
+      "event_type": "auth.logout",
+      "count": 3
+    },
+    {
+      "event_type": "customer.opening_changed",
+      "count": 1
+    },
+    {
+      "event_type": "documents.pdf",
+      "count": 10
+    },
+    {
+      "event_type": "finance.migration_initialized",
+      "count": 1
+    },
+    {
+      "event_type": "master.registered",
+      "count": 5
+    },
+    {
+      "event_type": "ocr.retained_on_document_save",
+      "count": 1
+    },
+    {
+      "event_type": "record.snapshot_created",
+      "count": 3
+    },
+    {
+      "event_type": "record.snapshot_updated",
+      "count": 1
+    },
+    {
+      "event_type": "record.updated",
+      "count": 1
+    },
+    {
+      "event_type": "settings.updated",
+      "count": 3
+    },
+    {
+      "event_type": "studio.pdf_ready",
+      "count": 3
+    },
+    {
+      "event_type": "studio.print_context_captured",
+      "count": 3
+    },
+    {
+      "event_type": "transaction.created",
+      "count": 1
+    }
+  ],
+  "database_sql_sha256": "2557f45596a5904397f582710d31948de0c84f110abfa7f0b0864440d1d879a7",
+  "table_row_counts": {
+    "uts_advances": 0,
+    "uts_app_settings": 0,
+    "uts_audit_events": 41,
+    "uts_business_records": 9,
+    "uts_catalogue_firms": 1,
+    "uts_catalogue_items": 1,
+    "uts_creation_requests": 1,
+    "uts_customers": 1,
+    "uts_customer_firms": 0,
+    "uts_customer_openings": 1,
+    "uts_document_numbers": 3,
+    "uts_document_pdf_artifacts": 3,
+    "uts_document_print_heads": 3,
+    "uts_document_print_snapshots": 3,
+    "uts_document_print_snapshot_assets": 0,
+    "uts_document_sequences": 8,
+    "uts_document_templates": 0,
+    "uts_document_template_assets": 0,
+    "uts_document_template_asset_refs": 0,
+    "uts_document_template_assignments": 0,
+    "uts_document_template_draft_asset_refs": 0,
+    "uts_document_template_requests": 0,
+    "uts_document_template_versions": 0,
+    "uts_finance_requests": 0,
+    "uts_firms": 3,
+    "uts_firm_settings": 3,
+    "uts_installation_meta": 1,
+    "uts_knex_migrations": 15,
+    "uts_knex_migrations_lock": 1,
+    "uts_master_identities": 6,
+    "uts_numbering_settings": 12,
+    "uts_ocr_attempts": 0,
+    "uts_ocr_extractions": 1,
+    "uts_password_resets": 0,
+    "uts_quotations": 0,
+    "uts_quotation_lines": 0,
+    "uts_quotation_requests": 0,
+    "uts_receipts": 0,
+    "uts_receipt_allocations": 0,
+    "uts_receipt_deductions": 0,
+    "uts_receipt_requests": 0,
+    "uts_receipt_reversals": 0,
+    "uts_record_versions": 4,
+    "uts_sessions": 1,
+    "uts_settlement_lock": 1,
+    "uts_studio_plans": 0,
+    "uts_studio_plan_assets": 0,
+    "uts_studio_plan_items": 0,
+    "uts_transactions": 1,
+    "uts_transaction_documents": 3,
+    "uts_transaction_lines": 1,
+    "uts_upload_identities": 1,
+    "uts_users": 1,
+    "uts_user_firms": 0,
+    "uts_user_modules": 0
+  },
+  "private_environment_changed_only_authorized_selectors": true,
+  "encrypted_config_matches_backup": true,
+  "selector_present": true,
+  "opencv_cap_present": true,
+  "ocr_mode": "local",
+  "effective_transport": "stdio",
+  "adapter_sha256": "87448fb460b6216cfdd255c3e8b6a5d327dd9648c6787266ced2bf0ed99d678b",
+  "private_values_preserved_except_authorized_selectors": true
+}

@@ -394,6 +394,32 @@ def detect_dark_header_grid(gray):
         return None
     # Prefer the broadest high-contrast band; ordinary text lines are much shorter.
     hs, he = max(header_bands, key=lambda q: (q[1] - q[0], float(dark_ratio[q[0]:q[1] + 1].mean())))
+    return _detect_header_body_grid(gray, hs, he, 'dark_header_and_body_rules')
+
+
+def detect_light_header_grid(gray):
+    """Recognize a shaded header even when a single item gives only two bands.
+
+    Require observed body rules and column boundaries; the caller additionally
+    validates the OCR header schema before extracting any financial values.
+    """
+    h, w = gray.shape
+    # Count shaded pixels directly: long horizontal morphology can split a
+    # pale band at its text lines after raster scaling/JPEG compression.
+    bands = runs((gray < 245).sum(axis=1) > .55 * w)
+    for hs, he in bands:
+        if not 20 <= he - hs <= min(w * .12, h * .15):
+            continue
+        if float(np.median(gray[hs:he + 1])) < 145:
+            continue
+        detected = _detect_header_body_grid(gray, hs, he, 'light_header_and_body_rules')
+        if detected:
+            return detected
+    return None
+
+
+def _detect_header_body_grid(gray, hs, he, method):
+    h, w = gray.shape
 
     # Find horizontal rules below the header, excluding the footer totals panel.
     body_after_header = gray[min(h, he + 1):, :]
@@ -445,13 +471,14 @@ def detect_dark_header_grid(gray):
     # Vertical separators are light grey in the body, so test a small range of
     # thresholds/kernel lengths. Reject candidates that do not span the table.
     candidates = []
+    light_header = method == 'light_header_and_body_rules'
     for threshold in (250, 245, 240, 235):
         vb = (body < threshold).astype(np.uint8) * 255
-        for kh in (12, 16, 20, 24, 28, 32):
+        for kh in ((max(12, body.shape[0] // 2),) if light_header else (12, 16, 20, 24, 28, 32)):
             if kh > body.shape[0]:
                 continue
             vertical = cv2.morphologyEx(vb, cv2.MORPH_OPEN, np.ones((kh, 1), np.uint8))
-            for frac in (0.30, 0.35, 0.40, 0.45, 0.50):
+            for frac in ((.75, .85, .90) if light_header else (0.30, 0.35, 0.40, 0.45, 0.50)):
                 mask = (vertical > 0).sum(axis=0) > max(6, body.shape[0] * frac)
                 intervals = runs(mask)
                 # Merge tiny gaps in anti-aliased vertical rules.
@@ -483,7 +510,7 @@ def detect_dark_header_grid(gray):
     if any(b <= a for a, b in zip(ys, ys[1:])):
         return None
     return xs, ys, {
-        'method': 'dark_header_and_body_rules',
+        'method': method,
         'header_band': [int(hs), int(he)],
         'row_bottoms': [int(x) for x in bottoms],
         'vertical_threshold': int(x_threshold),
@@ -533,6 +560,15 @@ def purchase_dark_header(gray, detected):
         header_tasks.append((str(j), cell, 'text', box))
     header_evidence = recognize(header_tasks)
     headers = [(header_evidence.get(str(j), {}).get('value') or '') for j in range(len(xs) - 1)]
+    light_header = detector_info.get('method') == 'light_header_and_body_rules'
+    if light_header:
+        # A majority text spelling may be weaker than a clear alternate (e.g.
+        # "Tex Amount"). Use only an observed, high-confidence header candidate.
+        for j in range(len(headers)):
+            candidates = header_evidence.get(str(j), {}).get('candidates', [])
+            supported = [c for c in candidates if c.get('confidence', -1) >= 85 and _header_key(c.get('value') or '')]
+            if supported:
+                headers[j] = max(supported, key=lambda c: c['confidence'])['value']
     joined_headers = ' '.join(re.sub(r'[^a-z0-9]+', ' ', x.lower()).strip() for x in headers)
     if len(headers) == 10 and 'product' in re.sub(r'[^a-z0-9]+', ' ', headers[0].lower()) and 'quoted delivery' not in joined_headers:
         return None
@@ -546,6 +582,8 @@ def purchase_dark_header(gray, detected):
     # Conservative positional fallback: only the two known schemas, and only
     # after independent OCR has confirmed the key financial header labels.
     if not required.issubset(set(col_map.values())):
+        if light_header:
+            return None
         norm = [re.sub(r'[^a-z0-9]+', ' ', x.lower()) for x in headers]
         if len(headers) == 11:
             positional = ['serial_no','description','item','unit','pack_size','price','quantity','amount','tax','delivery_date','quoted_delivery_date']
@@ -589,7 +627,7 @@ def purchase_dark_header(gray, detected):
         line = area[max(0, a - 2):b + 3]
         ink = (line < 170).sum(0) > 0
         spaces = runs(~ink)
-        gaps = [(u, v) for u, v in spaces if u > line.shape[1] * .2 and v < line.shape[1] * .85]
+        gaps = [(u, v) for u, v in spaces if u > line.shape[1] * (.1 if light_header else .2) and v < line.shape[1] * .85]
         if not gaps:
             continue
         u, v = max(gaps, key=lambda pair: pair[1] - pair[0])
@@ -765,7 +803,7 @@ def purchase_dark_header(gray, detected):
     )
     return {
         'type':'purchase_order', 'rows':rows, 'totals':totals, 'validation':validation,
-        'grid':{'x':xs,'y':ys,'threshold':detector_info,'headers':headers,'column_map':{str(k):v for k,v in col_map.items()}},
+        'grid':{'x':xs,'y':ys,'threshold':detector_info,'headers':headers,'header_evidence':header_evidence,'column_map':{str(k):v for k,v in col_map.items()}},
         'field_evidence':fields, 'manual_review_required':True,
         'layout_schema':'purchase_order_11_column' if 'serial_no' in row_keys else 'purchase_order_10_column'
     }
@@ -773,6 +811,11 @@ def purchase_dark_header(gray, detected):
 
 def purchase(gray):
     detected = detect_dark_header_grid(gray)
+    if detected:
+        doc = purchase_dark_header(gray, detected)
+        if doc is not None:
+            return doc
+    detected = detect_light_header_grid(gray)
     if detected:
         doc = purchase_dark_header(gray, detected)
         if doc is not None:

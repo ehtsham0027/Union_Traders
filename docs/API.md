@@ -135,3 +135,10 @@ Migration `202612090004_remove_due_project.cjs` removes existing typed columns
 and saved metadata; fresh migrations do not create these fields.
 
 Firm settings include `defaultTaxRate` (number, 0?100, up to six decimal places; initial value 0). New editor items prefill this preference; line tax rates remain editable.
+
+Firm directory POST/PATCH payloads accept separate `taxNumber` (NTN No.) and
+`gstNumber` (GST No.) strings, each optional and limited to 120 characters. Empty
+strings clear the respective value; omitting a value on PATCH preserves it.
+Leading zeros are retained. List/detail responses include saved identifiers.
+These fields do not affect financial calculations. New print contexts optionally
+capture `firm.gstNumber`; old contexts without it remain valid and unchanged.

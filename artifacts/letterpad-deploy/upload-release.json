@@ -1,0 +1,14 @@
+{
+  "status": "UPLOADED",
+  "utc": "2026-12-28T14:37:58.827Z",
+  "domain": "firms.mzpospro.com",
+  "account": "u963318110",
+  "label": "release",
+  "archive_path": "uts-letterpad-release-1798468669868-268afc9df23c787c.zip",
+  "bytes": 3640281,
+  "sha256": "6a95c9dd3e528ea193128cb3e037c25e23051eb7a1778d0ba5be3a7d868a124f",
+  "tus_create_status": 201,
+  "tus_patch_status": 204,
+  "upload_offset": 3640281,
+  "upload_credentials_saved": false
+}

@@ -93,7 +93,7 @@ const recordSchema = z.object({
   contact: z.string().max(255).optional(), phone: z.string().max(80).optional(), email: z.string().max(254).optional(),
   firmIds: z.array(z.string().max(36)).max(100).optional(), prices: z.record(z.string().max(36), money).optional(),
   logoDataUrl: z.string().max(90000).regex(/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$|^$/).optional(),
-  address: z.string().max(2000).optional(), taxNumber: z.string().max(120).optional(),
+  address: z.string().max(2000).optional(), taxNumber: z.string().max(120).optional(), gstNumber: z.string().max(120).optional(),
   price: money.optional(),
   po: z.string().max(255).optional(), date: z.string().max(40).optional(), amount: money.optional(),
   items: z.array(transactionLineSchema).max(1000).optional(), status: z.enum(["Draft", "Issued", "Pending review", "Converted", "Active", "Needs review"]).optional(),

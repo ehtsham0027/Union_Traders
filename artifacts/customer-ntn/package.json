@@ -1,0 +1,21 @@
+{
+  "package": "artifacts/releases/hostinger-customer-ntn-20261228/Union_Traders_Customer_NTN_2026-12-28.zip",
+  "sha256": "71f2a75878884040ac010bd727caca7f421d930e9ef4f3694ce1adbe78e2b066",
+  "bytes": 3625585,
+  "files": 514,
+  "changed": [
+    "src/pages/MasterData.tsx",
+    "dist/index.html"
+  ],
+  "added": [
+    "dist/assets/DocumentStudio-CrYkP1FJ.js",
+    "dist/assets/index-C6mcRdrt.js"
+  ],
+  "removed": [
+    "dist/assets/DocumentStudio-DSE87l51.js",
+    "dist/assets/index-DbWtDB17.js"
+  ],
+  "rollback_package": "artifacts/releases/hostinger-login-20261227/Union_Traders_Login_Viewport_Fix_2026-12-27.zip",
+  "rollback_sha256": "040a28539e98b9ce2361c86d7c473eec7d8e65bbca58cfe62722210022a1fad5",
+  "backend_unchanged": true
+}

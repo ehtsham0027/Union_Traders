@@ -28,6 +28,7 @@ for the current deployment rather than treating an older assessment as live stat
 ## Design and specialist documentation
 
 - [UI/UX](UI-UX.md), [editor](EDITOR-REDESIGN.md) and [transactions](TRANSACTION-REDESIGN.md)
+- [Physical letter-pad printing](reports/LETTERPAD_PRINTING_IMPLEMENTATION.md)
 - [Phase 1 blueprint](phase-1-blueprint/)
 - [Document Studio](smart-document-studio/)
 - [OCR engine documentation](../BuildTrack_OCR_V2_4_FINAL/README.md)

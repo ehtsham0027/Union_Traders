@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "build": "01a2bd18-60cd-7147-94e4-6b59dd321c8c",
+  "node": "22.24.0",
+  "synthetic": true,
+  "pdf_bytes": 1964,
+  "pages": 1,
+  "portrait_a4": true,
+  "context_unchanged": true,
+  "production_database_accessed": false,
+  "private_environment_loaded": false
+}

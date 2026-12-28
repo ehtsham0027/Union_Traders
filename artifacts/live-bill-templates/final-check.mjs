@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+const root=fs.readFileSync('artifacts/live-bill-templates/remote-directory.txt','utf8').trim();
+assert.ok(/^\/home\/u963318110\/uts-live-bill-templates-[A-Za-z0-9]+$/.test(root));
+const script=`import fs from 'node:fs';const root=${JSON.stringify(root)};const s=JSON.parse(fs.readFileSync(root+'/state.json'));console.log(JSON.stringify(s));`;
+const state=JSON.parse(execFileSync('ssh',['-o','BatchMode=yes','-p','65002','u963318110@157.173.208.249','/opt/alt/alt-nodejs22/root/usr/bin/node --input-type=module'],{input:script,encoding:'utf8',timeout:25000,maxBuffer:1024*1024}));
+assert.equal(state.templates.length,3);assert.ok(state.templates.every(t=>t.normalAssignmentVerified));assert.ok(state.appliedAt&&!state.rolledBackAt);
+const changed=Object.keys(state.beforeTables).filter(name=>state.beforeTables[name].sha256!==state.lastVerification.afterTables[name].sha256);
+fs.writeFileSync('artifacts/live-bill-templates/final-state.json',JSON.stringify(state,null,2)+'\n');
+const response=await fetch('https://firms.mzpospro.com/api/v1/health',{signal:AbortSignal.timeout(15000)});assert.equal(response.status,200);const health=await response.json();assert.equal(health.status,'ok');
+const result={status:'PASS',build:state.build,appliedAt:state.appliedAt,normalPreviewVerifiedAt:state.normalPreviewVerifiedAt,assignments:state.templates.map(t=>({firm:t.firm,template:t.templateName,versionId:t.versionId,normalAssignmentVerified:t.normalAssignmentVerified})),changed_tables:changed,health,private_backup_and_rollback_state:root+'/state.json'};
+fs.writeFileSync('artifacts/live-bill-templates/final-check.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

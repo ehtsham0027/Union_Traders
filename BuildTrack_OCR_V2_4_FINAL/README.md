@@ -247,6 +247,7 @@ The Laravel application should store the original PDF, OCR JSON and reviewed/cor
 
 ## Important limitations
 
+- Light shaded-header Purchase Orders with the existing ten-column PO schema now support a single item as well as multiple rows. Header labels and observed table rules are checked before extracting financial cells; unknown schemas still require manual extraction. Run `python -m unittest -v test_light_header_po test_stdio_worker` for synthetic scan, financial-evidence and authenticated worker regressions.
 - The supplied Quoted Price and Comparative Statement files are digitally generated PDFs with selectable text/table content. Their parsers use the native PDF table/text layer. Image-only scans or materially different table layouts are not covered by this release and must be added to the regression set before production use.
 - Purchase Order samples use raster/image table extraction and Tesseract OCR. Low-confidence names, dates or item descriptions can still need correction.
 - Handwriting, Urdu/Arabic content, severe blur, rotated pages, unusual third-party invoice layouts and documents outside the supplied e-Procurement templates are not guaranteed.

@@ -1,0 +1,14 @@
+{
+  "package": "artifacts/releases/hostinger-ocr-light-header-20261228/Union_Traders_OCR_Light_Header_2026-12-28.zip",
+  "sha256": "c0176b4818919fff050769c3d9ac9516bc2a1d1bc2e21221f5001a1646d29405",
+  "bytes": 3626082,
+  "files": 514,
+  "changed": [
+    "BuildTrack_OCR_V2_4_FINAL/buildtrack_ocr.py"
+  ],
+  "added": [],
+  "removed": [],
+  "rollback_package": "artifacts/releases/hostinger-customer-ntn-20261228/Union_Traders_Customer_NTN_2026-12-28.zip",
+  "rollback_sha256": "71f2a75878884040ac010bd727caca7f421d930e9ef4f3694ce1adbe78e2b066",
+  "adapter_unchanged": true
+}

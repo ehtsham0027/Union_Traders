@@ -1,0 +1,14 @@
+{
+  "status": "UPLOADED",
+  "utc": "2026-12-28T14:38:07.403Z",
+  "domain": "firms.mzpospro.com",
+  "account": "u963318110",
+  "label": "rollback",
+  "archive_path": "uts-letterpad-rollback-1798468678938-f1c371678375de6d.zip",
+  "bytes": 3626082,
+  "sha256": "c0176b4818919fff050769c3d9ac9516bc2a1d1bc2e21221f5001a1646d29405",
+  "tus_create_status": 201,
+  "tus_patch_status": 204,
+  "upload_offset": 3626082,
+  "upload_credentials_saved": false
+}

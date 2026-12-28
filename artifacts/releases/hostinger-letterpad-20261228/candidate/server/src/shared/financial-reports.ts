@@ -1,0 +1,10 @@
+export const financialReportTypes=['account','settlement','statement','outstanding','summary'] as const;
+export type FinancialReportType=typeof financialReportTypes[number];
+export const financialReportSectionKeys=['bills','account','receipts','receiptStates','advances','categories','allocations','customers'] as const;
+export type FinancialReportSectionKey=typeof financialReportSectionKeys[number];
+export type FinancialReportPagination=Partial<Record<FinancialReportSectionKey,{page:number;pageSize:number}>>;
+export type ReportCell=string|number|null;
+export type ReportRow={id:string;[key:string]:ReportCell};
+export type ReportColumn={key:string;label:string;money?:boolean};
+export type ReportSection={key:string;title:string;note:string;columns:ReportColumn[];rows:ReportRow[];total:number;page:number;pageSize:number;totals:Record<string,string>};
+export type FinancialReport={type:FinancialReportType;title:string;generatedAt:string;currency:'PKR';scope:string;filters:{customerId:string;firmId:string;from:string;to:string};firm:{id:string;name:string}|null;customer:{id:string;name:string;address?:string;phone?:string;email?:string}|null;summary:Record<string,string>;summaryLabel:string;notes:string[];sections:ReportSection[];canExport:boolean};

@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {mkdtemp,rm,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import mysql from 'mysql2/promise';
+import {preview} from 'vite';
+import {chromium,expect} from '@playwright/test';
+const directory=await mkdtemp(join(tmpdir(),'uts-ntn-test-'));
+const databaseName='uts_ntn_test_'+randomBytes(6).toString('hex');console.log('Isolated test database: '+databaseName);
+Object.assign(process.env,{NODE_ENV:'test',FRONTEND_ORIGIN:'http://127.0.0.1:5198',PRIVATE_DATA_DIR:directory,PUBLIC_WEB_ROOT:'',APP_ENCRYPTION_KEY:randomBytes(32).toString('hex'),INSTALLATION_SECRET:randomBytes(32).toString('hex'),OCR_MODE:'external',OCR_URL:'http://127.0.0.1:1',OCR_API_TOKEN:randomBytes(32).toString('hex')});
+const credentials={host:process.env.AUTH_TEST_MYSQL_HOST||'localhost',port:Number(process.env.AUTH_TEST_MYSQL_PORT||3306),user:process.env.AUTH_TEST_MYSQL_USER||'root',password:process.env.AUTH_TEST_MYSQL_PASSWORD||'',database:databaseName};
+const admin=await mysql.createConnection({...credentials,database:undefined});
+let api:any,vite:any,browser:any,closeDatabase:any;
+try{
+ await admin.query('CREATE DATABASE `'+databaseName+'` CHARACTER SET utf8mb4');
+ const database=await import('../server/src/database/knex.ts');closeDatabase=database.closeDatabase;
+ await (await import('../server/src/services/installation.service.ts')).installApplication(credentials);
+ const {app}=await import('../server/src/app.ts');api=app.listen(0,'127.0.0.1');await new Promise<void>(r=>api.once('listening',r));
+ const origin='http://127.0.0.1:'+api.address().port;
+ const setup=await fetch(origin+'/api/v1/auth/setup',{method:'POST',headers:{'Content-Type':'application/json','X-Installation-Key':process.env.INSTALLATION_SECRET!},body:JSON.stringify({name:'Synthetic NTN Admin',email:'ntn@example.test',password:'Synthetic-test-123'})});assert.equal(setup.status,201);
+ const cookie=setup.headers.get('set-cookie')!.split(';')[0];
+ const request=async(path:string,body?:unknown,method='POST')=>{const response=await fetch(origin+'/api/v1/business/'+path,{method,headers:{Cookie:cookie,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});return {status:response.status,body:await response.json()};};
+ const empty=await request('records/customers',{name:'Synthetic no NTN'});assert.equal(empty.status,201);assert.equal(empty.body.record.taxNumber,undefined);
+ const full=await request('records/customers',{name:'Synthetic NTN buyer',taxNumber:'0012345-6'});assert.equal(full.status,201);const id=full.body.record.id;assert.equal(full.body.record.taxNumber,'0012345-6');
+ assert.equal((await request('records/customers',{name:'Invalid NTN length',taxNumber:'x'.repeat(121)})).status,400);
+ let edited=await request('records/'+id,{version:1,taxNumber:'0098765-4'},'PATCH');assert.equal(edited.status,200);assert.equal(edited.body.record.taxNumber,'0098765-4');
+ const listed=await request('records?kind=customers',undefined,'GET');assert.equal(listed.body.records.find((r:any)=>r.id===id).taxNumber,'0098765-4');
+ const unchanged=await request('records/'+id,{version:edited.body.record.version,phone:'Synthetic phone'},'PATCH');assert.equal(unchanged.body.record.taxNumber,'0098765-4');
+ const cleared=await request('records/'+id,{version:unchanged.body.record.version,taxNumber:''},'PATCH');assert.equal(cleared.status,200);assert.equal(cleared.body.record.taxNumber,'');
+ console.log('PASS API: optional omission, exact leading zeros, length bound, update, list, unrelated edit and clearing');
+ vite=await preview({preview:{host:'127.0.0.1',port:5198,strictPort:true,proxy:{'/api':{target:origin,changeOrigin:false}}}});
+ browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL||'chrome'});const context=await browser.newContext({viewport:{width:1440,height:900}});
+ const [name,...value]=cookie.split('=');await context.addCookies([{name,value:value.join('='),domain:'127.0.0.1',path:'/api',httpOnly:true,sameSite:'Strict'}]);
+ const page=await context.newPage();page.on('dialog',d=>d.accept());await page.goto(vite.resolvedUrls.local[0]+'#/customers');
+ const row=page.getByRole('row').filter({hasText:'Synthetic NTN buyer'});await row.getByRole('button',{name:'Edit',exact:true}).click();
+ const input=page.getByLabel('NTN (optional)',{exact:true});await expect(input).toHaveValue('');assert.equal(await input.getAttribute('required'),null);await input.fill('0000123-4');await page.getByRole('button',{name:'Save changes',exact:true}).click();await expect(page.getByRole('dialog')).not.toBeVisible();await expect(row).toContainText('0000123-4');
+ await page.reload();await row.getByRole('button',{name:'Edit',exact:true}).click();await expect(input).toHaveValue('0000123-4');await input.fill('');await page.getByRole('button',{name:'Save changes',exact:true}).click();await expect(page.getByRole('dialog')).not.toBeVisible();await expect(row).not.toContainText('0000123-4');
+ await page.getByRole('button',{name:'Add Customer',exact:true}).click();await expect(input).toHaveValue('');await page.getByRole('dialog').locator('input').first().fill('Synthetic UI no NTN');await page.getByRole('button',{name:'Save record',exact:true}).click();await expect(page.getByRole('dialog')).not.toBeVisible();await expect(page.getByRole('row').filter({hasText:'Synthetic UI no NTN'})).toBeVisible();
+ await mkdir('artifacts/customer-ntn',{recursive:true});await page.screenshot({path:'artifacts/customer-ntn/customers.png'});
+ assert.equal((await request('records?kind=customers',undefined,'GET')).body.records.find((r:any)=>r.id===id).taxNumber,'');
+ console.log('PASS browser: optional field, edit/save/reload, list display, clearing and create without NTN');
+}finally{
+ if(browser)await browser.close();if(vite)await new Promise<void>(r=>vite.httpServer.close(()=>r()));if(api)await new Promise<void>(r=>api.close(()=>r()));if(closeDatabase)await closeDatabase();
+ await admin.query('DROP DATABASE IF EXISTS `'+databaseName+'`');await admin.end();await rm(directory,{recursive:true,force:true});
+}

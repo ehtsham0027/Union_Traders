@@ -1,0 +1,1 @@
+{"status":"PASS","node":"22.24.0","transport":"authenticated stdio","rows":1,"subtotal":"5001.00","tax":"900.18","total":"5901.18","validation":{"row_1_quantity_times_price":true,"subtotal":true,"tax_total":true,"grand_total":true},"manual_review_required":true,"auto_post_allowed":false,"scratch_clean":true,"elapsed_ms":1382}
