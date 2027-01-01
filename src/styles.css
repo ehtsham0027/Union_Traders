@@ -181,6 +181,81 @@ a { color: inherit; }
 /* Page primitives */
 .page-stack { display: flex; flex-direction: column; gap: 20px; }
 .page-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.advances-customer-filter { width: min(100%, 440px); }
+.advance-account-balance { display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
+.advance-account-balance .balance-positive { color: #237653; }
+.advance-account-balance .balance-negative { color: #b42318; }
+.advance-account-balance .balance-zero { color: #64748b; }
+.advance-account-balance small { color: #84909e; font-size: 11px; font-weight: 400; }
+.customer-ledger-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.customer-ledger-header h2 { margin: 0; min-width: 0; font-size: 22px; line-height: 1.35; }
+.customer-ledger-actions, .ledger-export-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.customer-ledger-actions { flex-shrink: 0; }
+.customer-ledger-actions .btn { text-decoration: none; }
+.customer-ledger-balance { width: min(100%, 280px); padding: 18px 20px; align-self: flex-start; }
+.customer-ledger-balance > span { display: block; margin-bottom: 8px; color: #84909e; font-size: 12px; }
+.customer-ledger-balance .advance-account-balance strong { font-size: 26px; line-height: 1.25; }
+.ledger-detail-tabs { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 16px; }
+.ledger-detail-tabs > * { min-width: 0; max-width: 100%; }
+.ledger-summary-row { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr); align-items: start; gap: 16px; min-width: 0; }
+.ledger-balance-cards { display: flex; gap: 16px; min-width: 0; max-width: 100%; }
+.ledger-balance-cards .customer-ledger-balance { flex: 1; width: auto; min-width: 0; padding: 18px 16px; }
+.ledger-unsettled-balance > strong { color: #17486c; font-size: 26px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ledger-balance-cards .advance-account-balance strong { overflow-wrap: anywhere; }
+.ledger-summary-row .ledger-report-toolbar { min-width: 0; }
+.ledger-tabs.workspace-tabs { margin: 0; }
+.ledger-report-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 12px; padding: 12px; }
+.ledger-date-filters { display: flex; flex: 1; flex-wrap: nowrap; gap: 10px; min-width: 0; }
+.ledger-date-filters .field { flex: 1; min-width: 0; }
+.ledger-export-actions { display: grid; grid-template-columns: 28px max-content; flex-shrink: 0; gap: 6px; }
+.ledger-export-actions .icon-button { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+.ledger-export-actions .btn { grid-column: 2; min-height: 32px; padding-block: 6px; justify-content: center; }
+.ledger-export-actions .btn { padding-inline: 10px; gap: 6px; }
+.ledger-export-actions .icon-button { width: 28px; height: 32px; }
+.ledger-section-header { padding: 4px 0 14px; }
+.ledger-section-header h3, .ledger-overview h3 { margin: 0 0 6px; font-size: 15px; }
+.ledger-section-header p { margin: 0; color: #84909e; font-size: 11px; line-height: 1.5; }
+.ledger-section-totals { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px; }
+.ledger-section-totals > div { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.ledger-section-totals span { color: #84909e; }
+.customer-ledger .data-table th { color: #34445a; background: #eef2f7; font-size: 11px; }
+.customer-ledger .data-table td { color: #34445a; font-size: 12px; }
+.customer-ledger .data-table .ledger-money { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.customer-ledger .ledger-increase { color: #237653; }
+.customer-ledger .ledger-decrease { color: #b42318; }
+.customer-ledger .row-action { width: 32px; height: 32px; color: #17486c; border-color: #c9d7e5; background: #f3f7fc; }
+.customer-ledger .row-action-danger { color: #b42318; border-color: #edc6c3; background: #fff4f3; }
+.customer-ledger .row-action svg { width: 17px; height: 17px; stroke-width: 2; }
+.customer-ledger .row-action:focus-visible { outline: 2px solid #17486c; outline-offset: 2px; }
+.customer-ledger .table-page-meta, .customer-ledger .table-pagination, .customer-ledger .ledger-section-totals span { color: #536379; }
+.ledger-overview { padding: 18px; }
+.ledger-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.ledger-metrics > div { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; }
+.ledger-metrics span { color: #84909e; font-size: 12px; }
+.ledger-metrics strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.ledger-overview details { font-size: 12px; color: #64748b; }
+.ledger-overview summary { cursor: pointer; }
+@media (max-width: 900px) {
+  .customer-ledger-header { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .customer-ledger-actions { flex-shrink: 1; }
+}
+@media (max-width: 800px) {
+  .ledger-summary-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+  .customer-ledger-header h2 { font-size: 19px; }
+  .ledger-balance-cards { flex-basis: 100%; gap: 12px; }
+  .ledger-balance-cards .customer-ledger-balance { padding: 16px 12px; }
+  .ledger-balance-cards .customer-ledger-balance strong { font-size: 22px; }
+  .customer-ledger-actions { width: 100%; }
+  .customer-ledger-actions .btn { justify-content: center; flex: 1; padding-left: 10px; padding-right: 10px; }
+  .ledger-report-toolbar { padding: 12px; gap: 8px; }
+  .ledger-date-filters { flex-direction: column; gap: 8px; }
+  .ledger-date-filters .field { max-width: none; }
+  .ledger-export-actions { gap: 8px; }
+  .ledger-export-actions .btn { padding-inline: 10px; gap: 6px; font-size: 11px; }
+  .ledger-export-actions .icon-button { width: 28px; height: 32px; }
+}
 .page-title-row h1 { margin: 5px 0 5px; color: #17283d; font-size: 27px; letter-spacing: -.045em; }
 .page-title-row p { margin: 0; color: #84909e; font-size: 12px; }
 .panel { min-width: 0; border: 1px solid #e7ebf0; border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); }
@@ -717,3 +792,36 @@ a { color: inherit; }
 
 /* Keep open report selectors above adjacent filter controls. */
 .financial-report-filters .searchable-field:focus-within { z-index: 6; }
+
+/* Per-bill settlement editor; existing receipt and commercial layouts are unchanged. */
+.ledger-settlement-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ledger-settlement-heading h3 { margin: 0; }
+.modal.bill-adjustments-modal { width: min(1500px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
+.bill-adjustments-modal .modal-foot { flex-wrap: wrap; gap: 10px; }
+.bill-adjustments-modal .modal-foot > span { margin-right: auto; }
+.bill-adjustments-modal .modal-head { padding: 16px 18px 12px; }
+.bill-adjustments-modal .modal-body { padding: 14px 18px; }
+.bill-adjustments-modal .modal-foot { padding: 12px 18px; }
+.bill-adjustment-fields { grid-template-columns: 180px 180px minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+.bill-adjustment-fields.has-cheque { grid-template-columns: 160px 160px minmax(0, 1fr) minmax(0, 1.5fr); }
+.bill-adjustment-table { min-width: 1000px; table-layout: fixed; white-space: normal; }
+.bill-adjustment-table th, .bill-adjustment-table td { white-space: normal; overflow-wrap: anywhere; }
+.bill-adjustment-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.bill-adjustment-identity span { color: #536379; }
+.bill-adjustment-row { cursor: pointer; }
+.bill-adjustment-row.is-disabled { cursor: default; }
+.bill-adjustment-row.is-selected td { background: #f0f6fb; }
+.bill-adjustment-row:focus-visible { outline: 2px solid #17486c; outline-offset: -2px; }
+.bill-adjustment-table caption { text-align: left; padding: 0 0 6px; color: #536379; font-size: 12px; }
+.bill-adjustment-table th, .bill-adjustment-table td { font-size: 12px; }
+.bill-adjustment-table td:nth-child(n+3), .bill-adjustment-table tfoot td { text-align: right; font-variant-numeric: tabular-nums; }
+.bill-adjustment-table small { display: block; max-width: none; margin-top: 5px; color: #536379; }
+.bill-adjustment-table .input { width: 100%; max-width: 86px; padding: 8px; }
+.bill-adjustment-table tfoot { font-weight: 700; color: #17486c; }
+
+@media (max-width: 900px) {
+  .bill-adjustment-fields.has-cheque { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .bill-adjustment-fields, .bill-adjustment-fields.has-cheque { grid-template-columns: minmax(0, 1fr); }
+}

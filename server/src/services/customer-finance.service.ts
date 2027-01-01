@@ -44,6 +44,15 @@ export async function customerFinanceForCustomers(db:Knex|Knex.Transaction,ids:s
  return new Map(ids.map(id=>{const opening=String(openings.find(o=>o.customer_id===id)?.amount||0),advance=String(advances.find(a=>a.customer_id===id)?.total||0),total=String(bills.find(b=>b.customer_id===id)?.total||0),payment=payments.get(id)!;return [id,{openingBalance:new Decimal(opening).toFixed(2),advances:new Decimal(advance).toFixed(2),...payment,...balances(opening,advance,total,payment)}];}));
 }
 export const dateText=(v:unknown)=>v instanceof Date?v.toISOString().slice(0,10):String(v).slice(0,10);
+// Global account summaries reuse CAB exactly; bill debt and source details are
+// deliberately not part of this projection. Call within one read transaction.
+export async function advanceCustomerBalances(db:Knex.Transaction,actor:Actor) {
+  await permitModule(db,actor,'advances');
+  await permitModule(db,actor,'customer-finance');
+  const customers=await db('uts_customers as c').join('uts_business_records as b','b.id','c.id').whereNull('b.deleted_at').select('c.id','c.name').orderBy('c.name').orderBy('c.id');
+  const finance=await customerFinanceForCustomers(db,customers.map(c=>c.id),actor);
+  return customers.map(c=>({id:c.id,customer:c.name,accountBalance:finance.get(c.id)!.accountBalance}));
+}
 export async function listAdvances(db:Knex,actor:Actor,customerId?:string) {
   await permitModule(db,actor,'advances');
   const query=db('uts_advances as a').join('uts_customers as c','c.id','a.customer_id').whereNull('a.deleted_at').select('a.*','c.name as customer').orderBy('a.entry_date','desc').orderBy('a.id');

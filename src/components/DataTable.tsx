@@ -1,3 +1,4 @@
+import {displayDateField} from '../../server/src/shared/date-display';
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Eye, Pencil, Printer, Trash2 } from "lucide-react";
 
@@ -70,7 +71,7 @@ export function DataTable<T extends { id: string }>({
                   {onDelete && (!allowed || allowed(row, "delete")) && <IconAction title={deleteTitle} onClick={() => onDelete(row)} danger>{deleteIcon || <Trash2 size={15}/>}</IconAction>}
                 </div>
               </td>
-              {columns.map((c) => <td key={c.key} className={c.className}>{c.render ? c.render(row) : String((row as unknown as Record<string, unknown>)[c.key] ?? "—")}</td>)}
+              {columns.map((c) => <td key={c.key} className={c.className}>{c.render ? c.render(row) : displayDateField(c.key,(row as unknown as Record<string, unknown>)[c.key] ?? "—")}</td>)}
             </tr>) : <tr><td colSpan={columns.length + 1}><div className="table-empty">{loading?'Loading records…':emptyMessage}</div></td></tr>}
           </tbody>
         </table>

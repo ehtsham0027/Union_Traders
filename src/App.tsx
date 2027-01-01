@@ -46,7 +46,7 @@ export default function App() {
   const [routeHash,setRouteHash]=useState(location.hash);
   const previousRoute=useRef(location.hash),navigationTrail=useRef<string[]>([]);
   const params=new URLSearchParams(routeHash.split('?')[1]);
-  const pageTitle=active==='transactions'&&params.has('editor')?`${params.has('id')?'Edit':'Create'} ${params.get('editor')==='quotation'?'Quotation':'Transaction'}`:active==='transactions'?(params.get('tab')==='quotations'?'Quotations':'Transactions'):active==='reports'?'Reports & analytics':pageTitles[active];
+  const pageTitle=active==='advances'&&params.get('view')==='ledger'?'Customer ledger':active==='transactions'&&params.has('editor')?`${params.has('id')?'Edit':'Create'} ${params.get('editor')==='quotation'?'Quotation':'Transaction'}`:active==='transactions'?(params.get('tab')==='quotations'?'Quotations':'Transactions'):active==='reports'?'Reports & analytics':pageTitles[active];
   const goBack=()=>{const target=active==='transactions'&&params.has('editor')?`#/transactions?tab=${params.get('editor')==='quotation'?'quotations':'transactions'}`:navigationTrail.current[navigationTrail.current.length-1]||'#/dashboard';if(target!==location.hash)location.hash=target;};
   const [firm, setFirm] = useState("");
   const [collapsed, setCollapsed] = useState(false);

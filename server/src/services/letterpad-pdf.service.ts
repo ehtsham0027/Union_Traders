@@ -1,3 +1,4 @@
+import {formatDate} from '../shared/date-display.js';
 import PDFDocument from 'pdfkit';
 import { Decimal } from 'decimal.js';
 import { validatePrintContext, type PrintContext } from '../shared/document-studio/index.js';
@@ -82,9 +83,9 @@ export async function renderLetterpad(input: PrintContext, margins: unknown): Pr
   try {
     newPage();
     paragraph(`${c.document.title}: ${c.document.number}`, 14, true);
-    paragraph(`Date: ${c.document.date}`);
+    paragraph(`Date: ${formatDate(c.document.date)}`);
     paragraph(`Customer: ${c.customer.name}`);
-    if (flags?.showPo !== false && c.purchaseOrder.number) paragraph(`PO: ${c.purchaseOrder.number}${c.purchaseOrder.date ? ' / ' + c.purchaseOrder.date : ''}`);
+    if (flags?.showPo !== false && c.purchaseOrder.number) paragraph(`PO: ${c.purchaseOrder.number}${c.purchaseOrder.date ? ' / ' + formatDate(c.purchaseOrder.date) : ''}`);
     if (y + 40 > bottom) newPage();
     tableHeader();
     for (const item of c.items) {

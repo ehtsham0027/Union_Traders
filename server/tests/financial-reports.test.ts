@@ -104,7 +104,7 @@ test('Phase 3 runtime financial reports, permissions and export integration', as
     });
     await t.test('PDF portrait A4, all report sections and authoritative amounts agree with UI/XLSX',async()=>{
       const {response,bytes}=await exportFile({type:'statement',customerId:c.id},'pdf');assert.equal(response.status,200,bytes.toString());const doc=await PDFDocument.load(bytes);for(const page of doc.getPages()){assert.ok(Math.abs(page.getWidth()-595.28)<1);assert.ok(Math.abs(page.getHeight()-841.89)<1);}
-      const text=pdfText(bytes);assert.ok(text.includes('31000.00'));assert.ok(text.includes('300.00'));assert.ok(text.includes('Current-state'));assert.ok(text.includes('1960-01-01'));
+      const text=pdfText(bytes);assert.ok(text.includes('31000.00'));assert.ok(text.includes('300.00'));assert.ok(text.includes('Current-state'));assert.ok(text.includes('01-01-1960'));assert.ok(!text.includes('1960-01-01'));
     });
     await t.test('corrections and deletes are reflected immediately; dishonour reverses full cash/deductions',async()=>{
       const buyer2=await buyer(),b=await bill(buyer2,'100');const p=await saved(await pay(buyer2,[b],'90',[deduct('10','Withholding')],{method:'Cheque'}));

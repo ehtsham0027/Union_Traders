@@ -3,6 +3,38 @@ import { test } from "node:test";
 import { totals, lineSchema, transactionSchema } from "../src/services/workflow-policy.service.js";
 import { renderPdf } from "../src/services/pdf.service.js";
 import { pdfText } from "./pdf-text.js";
+test('items GST and works PST subtotals reconcile with the combined grand total',()=>{
+ const result=totals([
+  lineSchema.parse({description:'Goods',quantity:'1',price:'100',taxRate:'18',lineSection:'items'}),
+  lineSchema.parse({description:'Labor',quantity:'2',price:'50',taxRate:'16',lineSection:'works'}),
+  lineSchema.parse({description:'Inclusive work',quantity:'1',price:'116',taxRate:'16',taxInclusive:true,lineSection:'works'}),
+ ]);
+ assert.deepEqual(result.sectionTotals,{items:{total:'100.00',tax:'18.00',subtotal:'118.00'},works:{total:'200.00',tax:'32.00',subtotal:'232.00'}});
+ assert.equal(result.subtotal,'300.00');assert.equal(result.taxTotal,'50.00');assert.equal(result.amount,'350.00');
+ assert.deepEqual(totals(result.items),result);
+ assert.equal(totals([{quantity:'1',price:'100',taxRate:'16'}]).sectionTotals.works.subtotal,'116.00');
+ assert.equal(lineSchema.safeParse({description:'Work',quantity:1,price:100,lineSection:'other'}).success,false);
+ assert.deepEqual(totals([]).sectionTotals,{items:{total:'0.00',tax:'0.00',subtotal:'0.00'},works:{total:'0.00',tax:'0.00',subtotal:'0.00'}});
+});
+test('GST-inclusive lines extract GST and preserve the entered gross amount', () => {
+  const line = {description:'Included GST',quantity:'1',price:'100',taxRate:'18',taxInclusive:true};
+  const parsed = lineSchema.parse(line);
+  assert.equal(parsed.taxInclusive,true);
+  const result = totals([parsed]);
+  assert.equal(result.subtotal,'84.75');assert.equal(result.taxTotal,'15.25');assert.equal(result.amount,'100.00');
+  assert.equal(result.items[0].price,'100.00');assert.equal(result.items[0].taxInclusive,true);
+  assert.deepEqual(totals(result.items),result,'recalculating saved lines preserves inclusive mode');
+  const mixed = totals([line,{...line,taxInclusive:false}]);
+  assert.equal(mixed.subtotal,'184.75');assert.equal(mixed.taxTotal,'33.25');assert.equal(mixed.amount,'218.00');
+  const multiple = totals([{...line,quantity:'3'}]);
+  assert.equal(multiple.subtotal,'254.24');assert.equal(multiple.taxTotal,'45.76');assert.equal(multiple.amount,'300.00');
+  assert.equal(totals([{...line,taxRate:'0'}]).taxTotal,'0.00');
+  const rounding = totals([{...line,price:'0.03',taxRate:'100'}]);
+  assert.equal(rounding.subtotal,'0.02');assert.equal(rounding.taxTotal,'0.01');assert.equal(rounding.amount,'0.03');
+  assert.throws(()=>totals([{...line,tax:'18'}]),/reason/);
+  assert.throws(()=>totals([{...line,tax:'101',taxOverrideReason:'Reviewed'}]),/cannot exceed/);
+  assert.equal(lineSchema.safeParse({...line,taxInclusive:'false'}).success,false);
+});
 test("decimal totals round each line, require tax override evidence", () => {
   assert.equal(totals([{ description: "fraction", quantity: "0.1", price: "0.20", tax: "0" }]).amount, "0.02");
   assert.equal(totals([{ quantity: "3", price: "0.335", taxRate: "10" }]).amount, "1.11");

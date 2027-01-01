@@ -1,3 +1,4 @@
+import {formatDateTime} from '../../server/src/shared/date-display';
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, Bell, ChevronDown, LogOut, Menu, Search, UserCircle2 } from "lucide-react";
 import { businessRequest, useWorkspace, useRecordList } from "../business";
@@ -101,7 +102,7 @@ export function Topbar({
     </div>
   </header>
     <Modal open={help} onClose={() => setHelp(false)} title="Business Suite help"><p>Start by adding your firms, customers and parts or services. Upload a purchase order PDF, review every extracted field, then create the linked bill, invoice and delivery challan.</p><p>For work without a PO, create a bill manually. Edit any linked document to update the shared transaction. Delete or restore any one document to process the whole set.</p><p>Print documents using the row print button, then choose Print or Save as PDF in your browser. Super Admins can configure numbering, templates and employee permissions in Settings.</p></Modal>
-    <Modal open={activity !== null} onClose={() => setActivity(null)} title="Recent activity">{activity?.length ? activity.map(row => <div className="detail-list" key={row.id}><div><span>{new Date(row.created_at).toLocaleString()}</span><strong>{row.summary}</strong></div></div>) : <p>No recent activity.</p>}</Modal>
+    <Modal open={activity !== null} onClose={() => setActivity(null)} title="Recent activity">{activity?.length ? activity.map(row => <div className="detail-list" key={row.id}><div><span>{formatDateTime(row.created_at)}</span><strong>{row.summary}</strong></div></div>) : <p>No recent activity.</p>}</Modal>
     <Modal open={editing} onClose={closeEditor} title="Update profile" subtitle="Manage your account details and password." footer={<button type="button" className="btn btn-outline" onClick={closeEditor} disabled={saving || changingPassword}>Close</button>}>
       <form id="profile-form" className="profile-form" onSubmit={saveProfile}>
         <div className="field"><label htmlFor="profile-name">Full name</label><input autoFocus id="profile-name" className="input" autoComplete="name" value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} required maxLength={120}/></div>

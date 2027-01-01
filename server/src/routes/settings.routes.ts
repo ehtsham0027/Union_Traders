@@ -6,10 +6,12 @@ import { getDatabase } from "../database/knex.js";
 import { admin, audit, permit, WorkflowError } from "../services/workflow-policy.service.js";
 import { documentPrefixes, previewNumber } from "../services/numbering.service.js";
 import { hashPassword } from "../services/password.service.js";
+import {commercialTableRowsSchema} from '../shared/commercial-grid.js';
 import { letterpadMarginsSchema } from '../shared/letterpad.js';
 const router = Router();
 const handle = (fn: (req: Request, res: Response) => Promise<void>) => (req: Request, res: Response, next: NextFunction) => { void fn(req, res).catch(error => error instanceof WorkflowError ? res.status(error.status).json({ error: error.message, fields: error.fields }) : next(error)); };
 const template = z.object({
+  documentLayout:z.enum(['assigned','bordered-v1','reference-v1','umer-v1','ak-sections-v1','four-star-v1']).optional(),
   printMedium: z.enum(['designed', 'preprinted']).default('designed'),
   letterpadMargins: letterpadMarginsSchema.optional(),
   layout: z.enum(["standard", "compact", "letterhead"]).default("standard"),
@@ -24,7 +26,7 @@ const template = z.object({
   authorizedByLabel: z.string().trim().min(1).max(120).default("Authorized by"),
   footer: z.string().max(4000).default("")
 });
-const schema = z.object({ defaultTaxRate:z.number().finite().min(0).max(100).refine(value=>Number(value.toFixed(6))===value,"Use at most six decimal places.").default(0), accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#c58b24"), fontFamily: z.enum(["Helvetica", "Times-Roman", "Courier"]).default("Helvetica"), currency: z.literal("PKR").default("PKR"), decimalPlaces: z.number().int().min(0).max(2).default(2), timezone: z.string().max(80).refine(value => { try { new Intl.DateTimeFormat("en", { timeZone: value }); return true; } catch { return false; } }).default("Asia/Karachi"), templates: z.partialRecord(z.enum(["bills", "invoices", "delivery-challans", "quotations"]), template).default({}), numbering: z.array(z.object({ kind: z.enum(["bills", "invoices", "delivery-challans", "quotations"]), prefix: z.string().max(60), suffix: z.string().max(60).default(""), padding: z.number().int().min(1).max(12), next_number: z.number().int().min(1).max(999999999999), annual_reset: z.boolean().default(false) })).length(4).refine(rows => new Set(rows.map(row => row.kind)).size === 4) });
+const schema = z.object({ tableRows:commercialTableRowsSchema.optional(), defaultTaxRate:z.number().finite().min(0).max(100).refine(value=>Number(value.toFixed(6))===value,"Use at most six decimal places.").default(0), accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#c58b24"), fontFamily: z.enum(["Helvetica", "Times-Roman", "Courier"]).default("Helvetica"), currency: z.literal("PKR").default("PKR"), decimalPlaces: z.number().int().min(0).max(2).default(2), timezone: z.string().max(80).refine(value => { try { new Intl.DateTimeFormat("en", { timeZone: value }); return true; } catch { return false; } }).default("Asia/Karachi"), templates: z.partialRecord(z.enum(["bills", "invoices", "delivery-challans", "quotations"]), template).default({}), numbering: z.array(z.object({ kind: z.enum(["bills", "invoices", "delivery-challans", "quotations"]), prefix: z.string().max(60), suffix: z.string().max(60).default(""), padding: z.number().int().min(1).max(12), next_number: z.number().int().min(1).max(999999999999), annual_reset: z.boolean().default(false) })).length(4).refine(rows => new Set(rows.map(row => row.kind)).size === 4) });
 router.get("/settings/:firmId", handle(async (req, res) => {
   const db = await getDatabase(), firmId = String(req.params.firmId);
   await permit(db, res.locals.actor, firmId);

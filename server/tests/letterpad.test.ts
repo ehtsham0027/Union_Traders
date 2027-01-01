@@ -55,3 +55,20 @@ test('letter-pad visibility follows saved DC policy, custom contexts work withou
   assert.equal(letterpadMarginsSchema.safeParse({ bottom: 60 }).success, false);
   assert.equal(letterpadMarginsSchema.safeParse({ left: NaN }).success, false);
 });
+
+test('top blank space above 65 mm is accepted while impossible A4 margins fail safely', async () => {
+  for (const top of [65.5, 80, 100]) assert.equal(letterpadMarginsSchema.parse({ top }).top, top);
+  for (const top of [272, 297, Infinity, NaN]) assert.equal(letterpadMarginsSchema.safeParse({ top, bottom: 25 }).success, false);
+  const context = syntheticPrintContext('bills', true), before = JSON.stringify(context);
+  const result = await letterpadPdf(context, { top: 80 });
+  assert.ok(pdfText(result.bytes).includes('Synthetic work'));
+  assert.equal(JSON.stringify(context), before);
+  const task = getDocument({ data: new Uint8Array(result.bytes), useSystemFonts: true });
+  try {
+    const pdf = await task.promise;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n), content = await page.getTextContent();
+      for (const item of content.items as any[]) if (item.str?.trim()) assert.ok(page.view[3] - item.transform[5] >= 80 * 72 / 25.4, item.str);
+    }
+  } finally { await task.destroy(); }
+});

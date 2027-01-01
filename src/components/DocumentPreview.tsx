@@ -12,20 +12,21 @@ export function DocumentPreview({document:doc,onClose,onToast}:{document:Related
   const [pdfUrl,setPdfUrl]=useState(''),[pdfError,setPdfError]=useState('');
   const {capabilities,can,active}=useWorkspace();
   const [showHistory,setShowHistory]=useState(false);const owner=active.find(r=>r.id===doc?.id)?.firmId;
+  useEffect(()=>{if(!doc)return;const refresh=()=>setRevision(value=>value+1),visible=()=>{if(document.visibilityState==='visible')refresh();};window.addEventListener('focus',refresh);window.addEventListener('business-records-changed',refresh);document.addEventListener('visibilitychange',visible);return()=>{window.removeEventListener('focus',refresh);window.removeEventListener('business-records-changed',refresh);document.removeEventListener('visibilitychange',visible);};},[doc?.id]);
   useEffect(()=>{setRemarks(doc?.documentRemarks??doc?.remarks??'');setNumber(doc?.number||'');setEdit(false);setShowHistory(false);},[doc?.id]);
   useEffect(()=>{
     setPdfUrl('');setPdfError('');if(!doc||doc.kind==='purchase-orders')return;
-    const controller=new AbortController();let live=true,objectUrl='';
+    const controller=new AbortController();let live=true;
     const load=async()=>{
       for(let attempt=0;attempt<5;attempt++){
         const response=await fetch(documentPdfUrl([doc.id]),{credentials:'same-origin',signal:controller.signal});
         if(response.status===202){await new Promise<void>(resolve=>setTimeout(resolve,1000));if(!live)return;continue;}
         if(!response.ok||!response.headers.get('Content-Type')?.includes('application/pdf')){const failure=await response.json().catch(()=>({}));throw new Error(failure.error?.message||'PDF preview is unavailable.');}
-        objectUrl=URL.createObjectURL(await response.blob());if(live)setPdfUrl(objectUrl);else URL.revokeObjectURL(objectUrl);return;
+        await response.body?.cancel();if(live)setPdfUrl(documentPdfUrl([doc.id])+'&previewRevision='+revision);return;
       }throw new Error('PDF generation is still in progress. Retry the preview shortly.');
     };
     void load().catch(error=>{if(live&&error.name!=='AbortError')setPdfError(error.message);});
-    return()=>{live=false;controller.abort();if(objectUrl)URL.revokeObjectURL(objectUrl);};
+    return()=>{live=false;controller.abort();};
   },[doc?.id,revision]);
   if(!doc)return null;
   const po=doc.kind==='purchase-orders',url=po?`/api/v1/business/purchase-orders/${doc.id}/file?inline=true`:documentPdfUrl([doc.id]);

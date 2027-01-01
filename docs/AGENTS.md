@@ -149,3 +149,8 @@ Permissions are enforced server-side. - Validation and error states are
 implemented. - Database changes are migrated. - Tests cover success and
 failure cases. - Activity/audit behavior is correct where applicable. -
 Documentation is updated.
+
+
+## User deployment preference (31-12-2026)
+
+The user requested: "always deploy". After verifying authorized application changes, deploy them to firms.mzpospro.com using the established managed Hostinger workflow and a verified rollback package. Preserve production private configuration, business data, active templates and migrations. Do not wait for a separate deploy request. Stop for genuine missing access, failed checks or unsafe production conditions. Explicit task-specific restrictions still take precedence.

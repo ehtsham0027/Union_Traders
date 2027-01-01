@@ -1,3 +1,5 @@
+import {normalizeCommissionRate} from '../shared/bill-adjustment.js';
+import {formatDate} from '../shared/date-display.js';
 import {moduleGrants,permitModule,recordModule,permitDirectory,permitDeleted} from '../services/module-permissions.service.js';
 import {saveOpening} from '../services/customer-finance.service.js';
 import financeRouter from './customer-finance.routes.js';
@@ -94,6 +96,7 @@ const recordSchema = z.object({
   firmIds: z.array(z.string().max(36)).max(100).optional(), prices: z.record(z.string().max(36), money).optional(),
   logoDataUrl: z.string().max(90000).regex(/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$|^$/).optional(),
   address: z.string().max(2000).optional(), taxNumber: z.string().max(120).optional(), gstNumber: z.string().max(120).optional(),
+  commissionRate: z.union([z.string().max(30),z.number().finite()]).transform(String).refine(value=>{try{normalizeCommissionRate(value);return true;}catch{return false;}},'Commission must be between 0 and 100%, with at most four decimal places.').transform(normalizeCommissionRate).optional(),
   price: money.optional(),
   po: z.string().max(255).optional(), date: z.string().max(40).optional(), amount: money.optional(),
   items: z.array(transactionLineSchema).max(1000).optional(), status: z.enum(["Draft", "Issued", "Pending review", "Converted", "Active", "Needs review"]).optional(),
@@ -134,7 +137,7 @@ router.get("/export", handle(async (req, res) => {
   for (const row of records) if (row.firmId) await permit(db, actor, row.firmId, "export");
   const fields = ["customers", "products", "firms"].includes(kind.data) ? ["id", "name", "contact", "phone", "email", "price", "status"] : ["number", "date", "firm", "customer", "po", "amount", "status"];
   const cell = (value: unknown) => { let text = String(value ?? ""); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
-  const csv = [fields.map(cell).join(","), ...records.map(row => fields.map(key => cell(row[key])).join(","))].join("\r\n");
+  const csv = [fields.map(cell).join(","), ...records.map(row => fields.map(key => cell(key==='date'?formatDate(row[key]):row[key])).join(","))].join("\r\n");
   await audit(db, actor, "records.exported", kind.data, { firmId: firmId || null, count: records.length });
   res.attachment(`${kind.data}.csv`).type("text/csv").send("\uFEFF" + csv);
 }));

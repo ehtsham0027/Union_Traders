@@ -72,6 +72,27 @@ test('Phase 1 finance integration', async(t) => {
       const visible=(await result.json()).bills;assert.equal(visible.length,1);assert.equal(visible[0].outstandingAmount,'60000.00');
       assert.equal((await finance(viewerCookie)).outstandingBills,'85000.00');
     });
+    await t.test('advance balance summary reuses CAB, excludes bill debt and protects finance access',async()=>{
+      const summary=await request('advances/balances',undefined,'GET');assert.equal(summary.status,200);
+      assert.equal(summary.body.scope,'all-firms');assert.equal(summary.body.currency,'PKR');
+      const entry=summary.body.records.find((r:any)=>r.id===customer.id);
+      assert.deepEqual(Object.keys(entry).sort(),['id','customer','accountBalance'].sort());
+      assert.equal(entry.accountBalance,(await finance()).accountBalance);
+      assert.notEqual(entry.accountBalance,(await finance()).outstandingBills);
+      const user=await db('uts_users').where({email:userBody.email}).first();
+      const grants=await db('uts_user_modules').where({user_id:user.id});
+      try{
+        await db('uts_user_modules').where({user_id:user.id,module:'advances'}).delete();
+        const invoke=()=>fetch(base+'business/advances/balances',{headers:{Cookie:viewerCookie}});
+        assert.equal((await invoke()).status,403,'Finance alone does not grant Advances access');
+        await db('uts_user_modules').insert({user_id:user.id,module:'advances',permissions:JSON.stringify(['view'])});
+        await db('uts_user_modules').where({user_id:user.id,module:'customer-finance'}).delete();
+        assert.equal((await invoke()).status,403,'Advances alone must not expose opening/receipt-derived balances');
+        await db('uts_user_modules').insert({user_id:user.id,module:'customer-finance',permissions:JSON.stringify(['view'])});
+        const allowed=await invoke();assert.equal(allowed.status,200);
+        assert.deepEqual((await allowed.json()).records,summary.body.records,'Authorized global summaries need no firm, transaction or payment detail grants');
+      }finally{await db('uts_user_modules').where({user_id:user.id}).delete();await db('uts_user_modules').insert(grants);}
+    });
     await t.test('directory edit grants retain firm boundaries',async()=>{
       const user=await db('uts_users').where({email:userBody.email}).first();
       await db('uts_user_modules').insert({user_id:user.id,module:'customers',permissions:JSON.stringify(['view','edit','delete'])});

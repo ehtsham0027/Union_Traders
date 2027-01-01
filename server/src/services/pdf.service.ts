@@ -1,3 +1,4 @@
+import {formatDate} from '../shared/date-display.js';
 import PDFDocument from 'pdfkit';
 import type { Data } from './workflow-policy.service.js';
 import {WorkflowError} from './workflow-policy.service.js';
@@ -26,8 +27,8 @@ export async function renderPdf(documents: {kind:string; data:Data; firm:Data; s
     pdf.moveDown().strokeColor(accent).lineWidth(2).moveTo(44,pdf.y).lineTo(551,pdf.y).stroke();pdf.moveDown();
     if(t.header)pdf.font(normal).fontSize(10).text(text(t.header)).moveDown();
     pdf.font(bold).fontSize(16).text(`${title} ${text(data.number)}`);
-    pdf.font(normal).fontSize(10).text(`Date: ${text(data.date)}   Status: ${text(data.status)}`).text(`Customer: ${text(data.customer)}`);
-    if(t.showPo!==false)pdf.text(`PO reference: ${text(data.po)}${data.poDate?' ('+text(data.poDate)+')':''}`);
+    pdf.font(normal).fontSize(10).text(`Date: ${formatDate(data.date)}   Status: ${text(data.status)}`).text(`Customer: ${text(data.customer)}`);
+    if(t.showPo!==false)pdf.text(`PO reference: ${text(data.po)}${data.poDate?' ('+formatDate(data.poDate)+')':''}`);
     pdf.moveDown();
     const quantity=t.showQuantity!==false;
     const columns=[{label:'Description',width:190}, ...(quantity?[{label:'Qty',width:45}]:[]),...(prices?[{label:'Unit price',width:75}]:[]),...(tax?[{label:'Tax',width:75}]:[]),...(total?[{label:'Amount',width:77}]:[])];

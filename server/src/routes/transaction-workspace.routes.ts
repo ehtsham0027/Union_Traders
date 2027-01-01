@@ -1,4 +1,5 @@
 import {auditVisibility} from '../services/audit-query.service.js';
+import {pdfFilename,pdfDisposition} from '../shared/pdf-filename.js';
 import {permitModule,recordModule,moduleGrants,permitDeleted} from '../services/module-permissions.service.js';
 import {billFinancials} from '../services/payment-settlement.service.js';
 import express,{ Router } from 'express';
@@ -48,18 +49,28 @@ router.delete('/editor/sources/:id',handle(async(req,res)=>{
  await discardTemporaryPurchaseOrder(await getDatabase(),String(req.params.id),res.locals.actor);res.json({discarded:true});
 }));
 router.post('/editor/calculate',handle(async(req,res)=>{
- const schema=z.object({items:z.array(lineSchema).max(1000)});
+ // Unsaved rows may not have a selected description yet. Validate every
+ // numeric/tax field as usual; saving and PDF preview still require lineSchema.
+ const calculationLine=lineSchema.extend({description:z.string().trim().max(2000).default('')});
+ const schema=z.object({items:z.array(calculationLine).max(1000)});
  const parsed=schema.safeParse(req.body);if(!parsed.success)throw new WorkflowError(parsed.error.issues[0].message,400,Object.fromEntries(parsed.error.issues.map(i=>[i.path.join('.'),i.message])));
  res.json(totals(parsed.data.items));
 }));
 router.post('/editor/preview',handle(async(req,res)=>{
- const parsed=transactionSchema.safeParse(req.body);if(!parsed.success)throw new WorkflowError(parsed.error.issues[0].message,400,Object.fromEntries(parsed.error.issues.map(i=>[i.path.join('.'),i.message])));
+ const parsed=transactionSchema.extend({previewNumber:z.string().trim().min(1).max(180).optional(),previewBillNumber:z.string().trim().min(1).max(180).optional()}).safeParse(req.body);if(!parsed.success)throw new WorkflowError(parsed.error.issues[0].message,400,Object.fromEntries(parsed.error.issues.map(i=>[i.path.join('.'),i.message])));
  const kind=z.enum(['bills','invoices','delivery-challans','quotations']).safeParse(req.query.kind);if(!kind.success)throw new WorkflowError('Select a document preview.');
  const db=await getDatabase(),firm=await resolveFirm(db,parsed.data);await permit(db,res.locals.actor,firm.id,'print');
  await validateEditorSource(db,{...parsed.data,firmId:firm.id},res.locals.actor);
- const settings=await db('uts_firm_settings').where({firm_id:firm.id}).first();
- const data={...parsed.data,...totals(parsed.data.items),number:parsed.data.numberOverride||'Assigned on saving',status:'Draft preview',documentRemarks:parsed.data.documentNotes?.[kind.data]};
- res.type('application/pdf').send((await previewDocumentPdf(db,res.locals.actor,firm.id,kind.data,data,typeof req.query.documentId==='string'?req.query.documentId:undefined)).bytes);
+ // Display numbers are never allocated/reserved by preview. A bill override
+ // must not become the related Invoice/DC number when switching preview tabs.
+ const primary=kind.data==='bills'||kind.data==='quotations';
+ const displayed=primary?(parsed.data.previewNumber||parsed.data.numberOverride):undefined;
+ const defaults=displayed?null:await editorDefaults(db,res.locals.actor,firm.id,kind.data);
+ const number=displayed||defaults?.numbering.find(row=>row.kind===kind.data)?.nextNumber;
+ if(!number)throw new WorkflowError('The next document number is unavailable. Refresh the editor.',409);
+ const data={...parsed.data,...totals(parsed.data.items),number,status:'Draft preview',documentRemarks:parsed.data.documentNotes?.[kind.data]};
+ const result=await previewDocumentPdf(db,res.locals.actor,firm.id,kind.data,data,typeof req.query.documentId==='string'?req.query.documentId:undefined,parsed.data.previewBillNumber);
+ res.set({'Cache-Control':'no-store','X-Print-Medium':result.printMedium,'X-Document-Layout':result.printLayout,'Content-Disposition':pdfDisposition(result.fileName,true)}).type('application/pdf').send(result.bytes);
 }));
 
 router.get('/documents/pdf',handle(async(req,res)=>{
@@ -68,7 +79,7 @@ router.get('/documents/pdf',handle(async(req,res)=>{
   if(req.query.snapshotId!=null&&ids.length!==1)throw new WorkflowError('Use one document for snapshotId, or matching snapshotIds for combined output.',422);
   const snapshotIds=typeof req.query.snapshotIds==='string'?req.query.snapshotIds.split(','):[];
   if(snapshotIds.length&&(snapshotIds.length!==ids.length||!z.array(idSchema).max(4).safeParse(snapshotIds).success))throw new WorkflowError('Provide one valid snapshot identity for each selected document.',422);
-  const db=await getDatabase(),documents:Buffer[]=[];let preservation='preserved',firstFirmId='';
+  const db=await getDatabase(),documents:Buffer[]=[],filenames:string[]=[];let preservation='preserved',firstFirmId='';
   for(const [index,id] of ids.entries()){
     const row=await db('uts_business_records').where({id}).whereNull('deleted_at').first();
     if(!row||!['bills','invoices','delivery-challans','quotations'].includes(row.kind))throw new WorkflowError('Document not found.',404);
@@ -79,12 +90,12 @@ router.get('/documents/pdf',handle(async(req,res)=>{
     const result=await savedDocumentPdf(db,res.locals.actor,id,req.query.inline==='true'?'print':'export',String(req.query.selection||'latest'),snapshotIds[index]??(ids.length===1&&typeof req.query.snapshotId==='string'?req.query.snapshotId:undefined));
     if(result.state==='failed')throw new WorkflowError('PDF generation previously failed. Retry materialization for this revision after correcting its dependencies.',422);
     if(result.state!=='ready'){res.setHeader('Retry-After','2');res.status(202).json({state:'pending',artifactId:result.artifactId,snapshotId:result.snapshotId,message:'PDF generation is in progress. Retry this output request; do not save the document again.'});return;}
-    if(result.preservation!=='preserved')preservation=result.preservation;documents.push(result.bytes);
+    if(result.preservation!=='preserved')preservation=result.preservation;documents.push(result.bytes);filenames.push(result.fileName);
   }
   const buffer=documents.length===1?documents[0]:(await runPdfWorker({type:'compose',members:documents})).bytes;
   await audit(db,res.locals.actor,'documents.pdf',ids.join(','),{firmId:firstFirmId,count:ids.length});
   res.setHeader('X-Print-Preservation',preservation);
-  res.setHeader('Content-Disposition',`${req.query.inline==='true'?'inline':'attachment'}; filename="${ids.length===1?ids[0]:'transaction-documents'}.pdf"`);
+  res.setHeader('Content-Disposition',pdfDisposition(pdfFilename(filenames.map(name=>name.slice(0,-4)).join('__')),req.query.inline==='true'));
   res.type('application/pdf').send(buffer);
 }));
 router.get('/transactions/:id',handle(async(req,res)=>{

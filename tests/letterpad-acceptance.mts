@@ -30,6 +30,22 @@ try{
  const second=await b('records/bills',payload(other),'POST');assert.equal(second.status,201);
  const db=await database.getDatabase();const head=await db('uts_document_print_heads').where({document_id:bill.id}).first();
  const original=await b('documents/pdf?ids='+bill.id+'&inline=true');assert.equal(original.status,200);assert.ok(pdfText(original.bytes).includes(firm.name));
+ const numbersBefore=await db('uts_document_numbers').orderBy('document_id');
+ const numberingBefore=await db('uts_numbering_settings').orderBy(['firm_id','kind']);
+ const defaults=(await b('editor/defaults/'+firm.id+'?kind=bills')).data.settings;
+ const next=(kind:string)=>defaults.numbering.find((n:any)=>n.kind===kind).nextNumber;
+ for(const kind of ['bills','invoices','delivery-challans']){
+  const preview=await b('editor/preview?kind='+kind,originalInput,'POST');assert.equal(preview.status,200,JSON.stringify(preview.data));
+  assert.ok(pdfText(preview.bytes).includes(next(kind)),kind+' uses its own tentative number');
+  assert.ok(!pdfText(preview.bytes).includes('Assigned on saving'));
+ }
+ const displayNumber='BILL-DISPLAY-001';
+ const numbered=await b('editor/preview?kind=bills',{...originalInput,previewNumber:displayNumber},'POST');assert.equal(numbered.status,200);assert.ok(pdfText(numbered.bytes).includes(displayNumber));
+ const overridden=await b('editor/preview?kind=bills',{...originalInput,numberOverride:'MANUAL-0007'},'POST');assert.ok(pdfText(overridden.bytes).includes('MANUAL-0007'));
+ const sibling=await b('editor/preview?kind=invoices',{...originalInput,previewNumber:displayNumber,numberOverride:'MANUAL-0007'},'POST');assert.equal(sibling.status,200);assert.ok(pdfText(sibling.bytes).includes(next('invoices')));assert.ok(!pdfText(sibling.bytes).includes('MANUAL-0007'));
+ assert.equal((await b('editor/preview?kind=bills',{...originalInput,previewNumber:'X'.repeat(181)},'POST')).status,400);
+ assert.deepEqual(await db('uts_document_numbers').orderBy('document_id'),numbersBefore,'Preview never reserves a number');
+ assert.deepEqual(await db('uts_numbering_settings').orderBy(['firm_id','kind']),numberingBefore,'Preview never advances a sequence');
  const historyBefore=await db('uts_document_print_snapshots').where({document_id:bill.id});
  let settings=(await b('settings/'+firm.id)).data.settings;
  settings.templates.bills={printMedium:'preprinted',letterpadMargins:{top:48,bottom:30,left:15,right:15}};settings.templates.invoices={printMedium:'preprinted'};
@@ -43,7 +59,7 @@ try{
  const exact=await b('documents/pdf?ids='+bill.id+'&inline=true&snapshotId='+head.original_snapshot_id);assert.equal(exact.status,200);assert.deepEqual(exact.bytes,original.bytes);
  const originalAgain=await b('documents/pdf?ids='+bill.id+'&inline=true&selection=original');assert.deepEqual(originalAgain.bytes,original.bytes);
  const otherPdf=await b('documents/pdf?ids='+second.data.record.id+'&inline=true');assert.ok(pdfText(otherPdf.bytes).includes(other.name));
- const draft=await b('editor/preview?kind=bills',originalInput,'POST');assert.equal(draft.status,200);assert.ok(!pdfText(draft.bytes).includes(firm.name));
+ const draft=await b('editor/preview?kind=bills',originalInput,'POST');assert.equal(draft.status,200);assert.equal(draft.headers.get('x-print-medium'),'preprinted');assert.ok(!pdfText(draft.bytes).includes(firm.name));
  const inherited=await b('editor/preview?kind=bills&documentId='+bill.id,originalInput,'POST');assert.equal(inherited.status,200);assert.ok(!pdfText(inherited.bytes).includes(firm.name));
  assert.deepEqual(await db('uts_document_print_snapshots').where({document_id:bill.id}),historyBefore,'Paper setting never rewrites or adds retained revisions');
  const user=await b('users',{name:'Synthetic paper employee',email:'paper-employee@example.test',password:'Synthetic-employee-123',role:'employee',active:true,firms:[{firmId:firm.id,permissions:['read','print','export']}],modules:{transactions:['view'],settings:['view']}},'POST');assert.equal(user.status,201);
@@ -68,6 +84,39 @@ try{
  assert.equal((await b('settings/'+firm.id)).data.settings.templates.bills.printMedium,'designed');
  const restored=await b('documents/pdf?ids='+bill.id+'&inline=true');assert.equal(restored.headers.get('x-print-preservation'),'preserved');assert.deepEqual(restored.bytes,original.bytes,'Returning to full design restores exact preserved output');
  console.log('PASS browser: per-document paper selector, margins save/reload, return to full design and unchanged original bytes');
+ const isPreview=(r:any)=>r.url().includes('/editor/preview?kind=bills')&&r.request().method()==='POST'&&r.status()===200;
+ const initialPreview=page.waitForResponse(isPreview);
+ await page.goto(vite.resolvedUrls.local[0]+'#/transactions?editor=transaction&id='+bill.id);
+ const designedPreview=await initialPreview;assert.equal(designedPreview.headers()['x-print-medium'],'designed');assert.ok(pdfText(Buffer.from(await designedPreview.body())).includes(firm.name));
+ const updated=(await b('settings/'+firm.id)).data.settings;updated.templates.bills.printMedium='preprinted';assert.equal((await b('settings/'+firm.id,updated,'PUT')).status,200);
+ const focused=page.waitForResponse(isPreview);await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+ const refreshed=await focused;assert.equal(refreshed.headers()['x-print-medium'],'preprinted');assert.ok(!pdfText(Buffer.from(await refreshed.body())).includes(firm.name));
+ await expect(page.getByRole('button',{name:'Preview',exact:true})).toBeEnabled();
+ const reopened=page.waitForResponse(isPreview);await page.getByRole('button',{name:'Preview',exact:true}).click();await reopened;
+ await expect(page.getByText(firm.name+': Letter-pad preview: details only. No document numbers are consumed.',{exact:true})).toBeVisible();
+ await expect(page.locator('.editor-preview-modal .modal-head').getByRole('button',{name:'Bill',exact:true})).toBeVisible();
+ assert.equal(await page.locator('.editor-preview-modal .modal-body .editor-preview-tabs').count(),0);
+ await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+ await page.goto(vite.resolvedUrls.local[0]+'#/transactions?editor=transaction');
+ await page.getByRole('button',{name:'Firm',exact:true}).click();await page.getByRole('option',{name:firm.name,exact:true}).click();
+ await page.getByRole('combobox',{name:'Customer',exact:true}).fill('Synthetic unsaved buyer');await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'Add line',exact:true}).click();await page.getByRole('combobox',{name:'Line 1 item',exact:true}).fill('Synthetic unsaved item');await page.keyboard.press('Escape');
+ const editable=page.getByLabel('Bill Number',{exact:true});await expect(editable).toBeEnabled();await editable.fill('SCREEN-0009');
+ const screenPreview=await page.waitForResponse((r:any)=>isPreview(r)&&r.request().postDataJSON().previewNumber==='SCREEN-0009');
+ assert.ok(pdfText(Buffer.from(await screenPreview.body())).includes('SCREEN-0009'));
+ await expect(editable).toHaveValue('SCREEN-0009');
+ const third=await create('Third synthetic paper firm');
+ for(const owner of [firm,other,third]){
+  const preferences=(await b('settings/'+owner.id)).data.settings;
+  const untouched=structuredClone(preferences.templates);delete untouched.bills;
+  preferences.templates.bills={...(preferences.templates.bills||{}),printMedium:'preprinted'};
+  assert.equal((await b('settings/'+owner.id,preferences,'PUT')).status,200);
+  const saved=(await b('settings/'+owner.id)).data.settings;
+  const nonBills=structuredClone(saved.templates);delete nonBills.bills;assert.deepEqual(nonBills,untouched,'Other document paper choices unchanged');
+  const preview=await b('editor/preview?kind=bills',payload(owner),'POST');assert.equal(preview.status,200);assert.equal(preview.headers.get('x-print-medium'),'preprinted');assert.ok(!pdfText(preview.bytes).includes(owner.name));assert.ok(pdfText(preview.bytes).includes('120.25'));
+ }
+ console.log('PASS three-firm paper setting: saved Bill mode, branding omitted, exact totals and other document settings preserved');
+ console.log('PASS preview regression: tentative/manual/sibling numbers, no reservations, saved paper mode, focus and reopen refresh, exact on-screen number');
 }finally{
  if(browser)await browser.close();if(vite)await new Promise<void>(r=>vite.httpServer.close(()=>r()));if(api)await new Promise<void>(r=>api.close(()=>r()));if(closeDatabase)await closeDatabase();
  await admin.query('DROP DATABASE IF EXISTS `'+databaseName+'`');await admin.end();await rm(directory,{recursive:true,force:true});

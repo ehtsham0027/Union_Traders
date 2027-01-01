@@ -2,6 +2,7 @@ import {customValuesSchema} from '../shared/document-studio/fixed-design.js';
 import { Decimal } from "decimal.js";
 import { z } from "zod";
 import type { Knex } from "knex";
+import {sectionTotals} from '../shared/line-sections.js';
 
 export class WorkflowError extends Error {
   constructor(message: string, public status = 400, public fields: Record<string, string> = {}) { super(message); }
@@ -16,8 +17,12 @@ export const lineSchema = z.object({
   quantity: decimal(6, "1000000000"), price: decimal(2), tax: decimal(2).optional(),
   itemId: z.string().max(36).nullable().optional(),
   taxRate: decimal(6, "100").nullable().optional(), taxOverrideReason: z.string().trim().max(500).optional(),
+  taxInclusive: z.boolean().optional(),
+  lineSection: z.enum(['items','works']).optional(),
 });
 export const transactionSchema = z.object({
+  pricesIncludeTax:z.boolean().optional(),
+  taxInclusiveSections:z.object({items:z.boolean(),works:z.boolean()}).optional(),
   customFields:customValuesSchema.optional(),
   internalNotes:z.string().max(4000).default(''),
   sourceExtractionId:z.string().max(36).nullable().optional(),
@@ -34,15 +39,17 @@ export function totals(items: Data[]) {
   let subtotal = new Decimal(0), taxTotal = new Decimal(0);
   const lines = items.map(item => {
     const amount = new Decimal(item.quantity).mul(item.price).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
-    const calculated = item.taxRate == null ? new Decimal(item.tax || 0) : amount.mul(item.taxRate).div(100).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+    const calculated = item.taxRate == null ? new Decimal(item.tax || 0) : (item.taxInclusive ? amount.minus(amount.div(new Decimal(1).plus(new Decimal(item.taxRate).div(100))).toDecimalPlaces(2, Decimal.ROUND_HALF_UP)) : amount.mul(item.taxRate).div(100)).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
     const tax = new Decimal(item.tax ?? calculated);
     if (item.taxRate != null && !tax.eq(calculated) && !item.taxOverrideReason?.trim()) throw new WorkflowError("Give a reason when overriding the calculated tax amount.");
-    subtotal = subtotal.add(amount); taxTotal = taxTotal.add(tax);
-    return { ...item, quantity: new Decimal(item.quantity).toFixed(), price: new Decimal(item.price).toFixed(2), tax: tax.toFixed(2), taxRate: item.taxRate ?? null, lineTotal: amount.add(tax).toFixed(2) };
+    const base = item.taxInclusive ? amount.minus(tax) : amount;
+    if (base.isNegative()) throw new WorkflowError("GST cannot exceed the GST-inclusive line amount.");
+    subtotal = subtotal.add(base); taxTotal = taxTotal.add(tax);
+    return { ...item, quantity: new Decimal(item.quantity).toFixed(), price: new Decimal(item.price).toFixed(2), tax: tax.toFixed(2), taxRate: item.taxRate ?? null, lineTotal: base.add(tax).toFixed(2) };
   });
   const grandTotal = subtotal.add(taxTotal);
   if (grandTotal.isNegative() || grandTotal.gt("1000000000000")) throw new WorkflowError("The grand total must be between zero and the supported limit.");
-  return { items: lines, subtotal: subtotal.toFixed(2), taxTotal: taxTotal.toFixed(2), amount: grandTotal.toFixed(2) };
+  return { items: lines, subtotal: subtotal.toFixed(2), taxTotal: taxTotal.toFixed(2), amount: grandTotal.toFixed(2), sectionTotals:sectionTotals(lines) };
 }
 export function admin(actor: Actor) { if (actor.role !== "super_admin") throw new WorkflowError("Super Admin access is required.", 403); }
 export async function permit(db: Knex | Knex.Transaction, actor: Actor, firmId: string, action = "read") {

@@ -1,8 +1,9 @@
+import {responsePdfFilename} from '../server/src/shared/pdf-filename';
 import { useCallback, useEffect, useState } from "react";
 import type { DocumentRow, MasterRow } from "./types";
 
 export type BillItem = { description: string; quantity: number; price: number; tax: number; itemId?: string | null; taxRate?: string | null; taxOverrideReason?: string };
-export type BusinessRecord = Partial<DocumentRow & MasterRow> & { id: string; kind: string; firmId?: string; customerId?: string | null; firmIds?: string[]; prices?: Record<string, number>; logoDataUrl?: string; address?: string; taxNumber?: string; gstNumber?: string; version?: number; transactionId?: string; sourceExtractionId?: string; poDate?: string | null; remarks?: string; deletedAt?: string; deleted?: boolean; firm?: string; items?: BillItem[]; subtotal?: number; taxTotal?: number; billId?: string; invoiceId?: string; deliveryChallanId?: string };
+export type BusinessRecord = Partial<DocumentRow & MasterRow> & { id: string; kind: string; firmId?: string; customerId?: string | null; firmIds?: string[]; prices?: Record<string, number>; logoDataUrl?: string; address?: string; taxNumber?: string; commissionRate?: string; gstNumber?: string; version?: number; transactionId?: string; sourceExtractionId?: string; poDate?: string | null; remarks?: string; deletedAt?: string; deleted?: boolean; firm?: string; items?: BillItem[]; subtotal?: number; taxTotal?: number; billId?: string; invoiceId?: string; deliveryChallanId?: string };
 
 export async function businessRequest(path: string, body?: unknown, method = "POST") {
   const response = await fetch(`/api/v1/business/${path}`, { method, credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}), ...(method === "POST" && /^purchase-orders\/[^/]+\/retry$/.test(path) ? { signal: AbortSignal.timeout(105000) } : {}) });
@@ -64,7 +65,7 @@ export async function uploadPurchaseOrder(file:File,firmId:string){
 export async function downloadDocuments(ids: string[]) {
   const response=await fetch(documentPdfUrl(ids,false),{credentials:'same-origin'});
     if(response.status===202||!response.ok||!response.headers.get('Content-Type')?.includes('application/pdf')){const failure=await response.json().catch(()=>({}));throw new Error(failure.error?.message||failure.message||'PDF is not ready. Retry after generation completes.');}
-  const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');a.href=url;a.download=ids.length===1?`${ids[0]}.pdf`:'transaction-documents.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');a.href=url;a.download=responsePdfFilename(response.headers.get('Content-Disposition'),ids.length===1?'document.pdf':'transaction-documents.pdf');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function useSavedState<T>(key:string, initial:T) {
   const [value,setValue]=useState<T>(()=>{try{return JSON.parse(sessionStorage.getItem(`uts:${key}`)||'null')??initial;}catch{return initial;}});

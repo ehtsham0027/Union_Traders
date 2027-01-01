@@ -1,3 +1,4 @@
+import {formatDateTime} from '../../server/src/shared/date-display';
 import {useEffect, useRef, useState} from 'react';
 import {businessRequest} from '../business';
 import {DataTable, StatusPill} from '../components/DataTable';
@@ -11,7 +12,7 @@ export function DatabaseBackups({onToast}: {onToast: (message: string) => void})
   const refresh = async () => { const request = ++requestNumber.current; try { const result = await businessRequest(`database-backups?page=${page}&pageSize=${pageSize}`, undefined, 'GET'); if (request === requestNumber.current) setStatus(result); } catch (e) { if (request === requestNumber.current) setError((e as Error).message); } };
   useEffect(() => { void refresh(); const timer = setInterval(() => void refresh(), 5000); return () => {clearInterval(timer); requestNumber.current++;}; }, [page, pageSize]);
   const run = async (action: () => Promise<void>) => { setBusy(true); setError(''); try { await action(); } catch (e) { setError((e as Error).message); } finally { await refresh(); setBusy(false); } };
-  const time = (value?: string) => value ? new Date(value).toLocaleString('en-PK', {timeZone: 'Asia/Karachi'}) + ' PKT' : 'None';
+  const time = (value?: string) => value ? formatDateTime(value) + ' PKT' : 'None';
   const download = async (job: Job) => {
     const response = await fetch(`/api/v1/business/database-backups/${job.id}/download`, {credentials: 'same-origin'});
     if (!response.ok) throw new Error('Download denied or encrypted archive verification failed.');

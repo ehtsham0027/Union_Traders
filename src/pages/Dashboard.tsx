@@ -1,3 +1,4 @@
+import {formatDateTime} from '../../server/src/shared/date-display';
 import {useEffect,useState} from "react";
 import { ArrowRight, ClipboardList, FileText, Receipt, Truck, UploadCloud, Users } from "lucide-react";
 import { DataTable, StatusPill, type TableColumn } from "../components/DataTable";
@@ -30,7 +31,7 @@ export function Dashboard({ firm, onNavigate, onToast }: { firm: string; onNavig
       <div className="panel quick-panel"><div className="panel-heading"><div><h2>Quick actions</h2><p>Start your daily work</p></div></div><div className="quick-grid">{cards.map(item => <button key={item.page} onClick={() => {window.location.hash=item.page==="purchase-orders"?"/transactions?editor=transaction":`/transactions?tab=${item.page==="bills"?"transactions":item.page}&action=new`;}}><span className={`quick-icon tone-${item.tone}`}><item.icon size={20}/></span><strong>{item.page==="bills"?"New Transaction":item.page==="quotations"?"New Quotation":"Upload Purchase Order"}</strong></button>)}<button onClick={() => onNavigate("customers")}><span className="quick-icon tone-rose"><Users size={20}/></span><strong>Add customer</strong></button></div></div>
     </section>
     <div className="panel"><div className="panel-heading"><h2>Firm summaries</h2></div><div className="report-kpis">{active.filter(row=>row.kind==='firms'&&(!firm||row.name===firm)).map(row=><div className="report-kpi" key={row.id}><span>{row.name}</span><strong>{visibleMetrics.filter(m=>m.kind==='bills'&&m.firmId===row.id).reduce((s,m)=>s+m.count,0)} transactions</strong><small>{formatTotals(metricRows('bills').filter(m=>m.id===row.id))}</small></div>)}</div></div>
-    <div className="panel"><div className="panel-heading"><h2>Recent activity</h2></div>{activity.length?activity.slice(0,8).map(event=><p key={event.id}>{event.summary} ? {new Date(event.created_at).toLocaleString()}</p>):<p className="workspace-empty">No recorded activity yet.</p>}</div>
+    <div className="panel"><div className="panel-heading"><h2>Recent activity</h2></div>{activity.length?activity.slice(0,8).map(event=><p key={event.id}>{event.summary} ? {formatDateTime(event.created_at)}</p>):<p className="workspace-empty">No recorded activity yet.</p>}</div>
     <div className="panel table-panel"><div className="panel-heading"><div><h2>Recent transactions</h2><p>Your latest saved records</p></div></div><DataTable rows={documents.slice(0, 10) as DocumentRow[]} columns={columns} onView={row => {window.location.hash=`/transactions?transaction=${(row as any).transactionId}`;}}/></div>
   </div>;
 }

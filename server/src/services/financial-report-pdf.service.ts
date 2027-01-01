@@ -1,3 +1,4 @@
+import {formatDate,formatDateTime,displayDateField} from '../shared/date-display.js';
 import PDFDocument from 'pdfkit';
 import type {FinancialReport} from '../shared/financial-reports.js';
 import {RENDER_LIMITS,supported} from './studio-flow-renderer.service.js';
@@ -12,7 +13,7 @@ export async function renderFinancialReport(report:FinancialReport):Promise<Buff
  const room=(height:number)=>{if(height>bottom-margin)throw new Error('Report text exceeds page budget. Narrow the text or use Excel.');if(pdf.y+height>bottom)newPage();};
  const measure=(v:unknown,size=9,bold=false)=>{pdf.font(bold?'Helvetica-Bold':'Helvetica').fontSize(size);return pdf.heightOfString(clean(v),{width,align:'left'});};
  const text=(v:unknown,size=9,bold=false)=>{const value=clean(v),height=measure(value,size,bold);room(height);pdf.font(bold?'Helvetica-Bold':'Helvetica').fontSize(size).fillColor('#10263f').text(value,margin,pdf.y,{width,align:'left'});};
- text(report.title,17,true);text(`${report.customer?.name||'All customers'} | PKR`,11);text(report.scope);text(`From: ${report.filters.from||'Not limited'}  To: ${report.filters.to||'Not limited'}`);text(`Generated: ${report.generatedAt}`);pdf.moveDown(.5);
+ text(report.title,17,true);text(`${report.customer?.name||'All customers'} | PKR`,11);text(report.scope);text(`From: ${formatDate(report.filters.from)||'Not limited'}  To: ${formatDate(report.filters.to)||'Not limited'}`);text(`Generated: ${formatDateTime(report.generatedAt)} PKT`);pdf.moveDown(.5);
  text(report.firm?`Firm: ${report.firm.name} (${report.firm.id})`:'Firm: All firms / authorized details');
  if(report.customer)for(const key of ['address','phone','email'] as const)if(report.customer[key])text(report.customer[key]);
  const labels:Record<string,string>={accountBalance:'Customer Account Balance (CAB)',outstandingBills:'Outstanding Bills Balance (OBB)',openingBalance:'Signed opening',advances:'Active advances',actualMoneyReceived:'Actual receipts',cashAllocated:'Allocated cash',unallocatedCash:'Unallocated cash',deductionsAllocated:'Allocated deductions',billAmount:'Bill amount',cash:'Cash allocated',deductions:'Deductions',outstanding:'Outstanding'};
@@ -24,7 +25,7 @@ export async function renderFinancialReport(report:FinancialReport):Promise<Buff
   room(measure(section.title,12,true)+measure(section.note,8)+measure(`Rows: ${section.total}`,8)+4+headerHeight+4);text(section.title,12,true);text(section.note,8);text(`Rows: ${section.total}`,8);pdf.moveDown(.4);
   const header=()=>{const y=pdf.y;pdf.rect(margin,y,width,headerHeight).fill('#eef2f6');section.columns.forEach((c,i)=>pdf.font('Helvetica-Bold').fontSize(7).fillColor('#10263f').text(clean(c.label),margin+2+i*cellWidth,y+4,{width:cellWidth-4,align:'left'}));pdf.y=y+headerHeight+4;};header();
   for(const row of section.rows){
-   pdf.font('Helvetica').fontSize(7);const values=section.columns.map(c=>clean(row[c.key]));const height=Math.max(14,...values.map(v=>pdf.heightOfString(v,{width:cellWidth-5})))+8;
+   pdf.font('Helvetica').fontSize(7);const values=section.columns.map(c=>clean(displayDateField(c.key,row[c.key])));const height=Math.max(14,...values.map(v=>pdf.heightOfString(v,{width:cellWidth-5})))+8;
    if(height+measure(section.title+' (continued)',10,true)+headerHeight+4>bottom-margin)throw new Error('Report row exceeds page budget. Narrow the text or use Excel.');
    if(pdf.y+height>bottom){newPage();text(section.title+' (continued)',10,true);header();}
    const y=pdf.y;section.columns.forEach((c,i)=>pdf.font('Helvetica').fontSize(7).fillColor('#10263f').text(values[i],40+i*cellWidth,y+3,{width:cellWidth-5,align:c.money?'right':'left'}));pdf.moveTo(38,y+height-2).lineTo(38+width,y+height-2).strokeColor('#dddddd').stroke();pdf.y=y+height;

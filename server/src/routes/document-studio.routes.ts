@@ -1,4 +1,5 @@
 import {customFieldDefinitions} from '../services/studio-custom-fields.service.js';
+import {pdfDisposition} from '../shared/pdf-filename.js';
 import express, { Router, type Request, type Response, type NextFunction } from 'express';
 import { z } from 'zod';
 import { getDatabase } from '../database/knex.js';
@@ -29,7 +30,7 @@ router.get(['/documents/:documentId/pdf','/documents/:documentId/print-revisions
   const result=await savedDocumentPdf(db,res.locals.actor,documentId,purpose,String(req.query.selection??'latest'),snapshotId);
   if(result.state==='failed')throw new WorkflowError('PDF generation failed. Explicitly retry materialization after restoring dependencies.',422);
   if(result.state==='pending'){res.setHeader('Retry-After','2');res.status(202).json({state:'pending',snapshotId:result.snapshotId,artifactId:result.artifactId});return;}
-  res.setHeader('X-Print-Preservation',result.preservation);res.setHeader('Content-Disposition',`${purpose==='print'?'inline':'attachment'}; filename="${documentId}.pdf"`);res.type('application/pdf').send(result.bytes);
+  res.setHeader('X-Print-Preservation',result.preservation);res.setHeader('Content-Disposition',pdfDisposition(result.fileName,purpose==='print'));res.type('application/pdf').send(result.bytes);
 }));
 router.post('/documents/:documentId/materialize',handle(async(req,res)=>{
   const input=parseLibraryInput(materializeRequestSchema,req.body);

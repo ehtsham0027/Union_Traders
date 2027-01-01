@@ -16,7 +16,9 @@ const allowedOrigins = env.FRONTEND_ORIGIN.split(",").map((origin) => origin.tri
 app.disable("x-powered-by");
 app.use(apiContract);
 app.use(helmet({
-  contentSecurityPolicy: env.NODE_ENV === "production" ? undefined : false,
+  // PDF previews use same-origin Blob URLs inside iframes. Keep Helmet's other
+  // defaults (including object-src 'none') while permitting this frame transport.
+  contentSecurityPolicy: env.NODE_ENV === "production" ? { directives: { frameSrc: ["'self'", "blob:"] } } : false,
   crossOriginEmbedderPolicy: false,
 }));
 app.use(cors({

@@ -9,7 +9,7 @@ export function RecycleBin({ onToast }: { onToast: (message: string) => void }) 
   const [sort, setSort] = useState("deleted_at"), [direction, setDirection] = useState<"asc" | "desc">("desc");
   const [page, setPage] = useState(1), [pageSize, setPageSize] = useState(25);
   const { records, total, error } = useRecordList({ deleted: "true", page, pageSize, sort, direction });
-  const rows = records.filter(row => row.deleted).map(row => ({ ...row, number: row.number || row.name || row.id, date: row.deletedAt ? new Date(row.deletedAt).toLocaleDateString("en-CA") : row.date || "", customer: row.customer || row.contact || "", po: row.po || "", amount: row.amount || 0, status: "Archived" })) as DocumentRow[];
+  const rows = records.filter(row => row.deleted).map(row => ({ ...row, number: row.number || row.name || row.id, date: row.deletedAt ? new Date(row.deletedAt).toISOString().slice(0,10) : row.date || "", customer: row.customer || row.contact || "", po: row.po || "", amount: row.amount || 0, status: "Archived" })) as DocumentRow[];
   const columns: TableColumn<DocumentRow>[] = [
     { key: "number", label: "Document no.", render: (r) => <strong className="table-primary">{r.number}</strong> },
     { key: "date", label: "Deleted date" },

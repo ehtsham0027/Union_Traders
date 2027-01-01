@@ -1,0 +1,5 @@
+.date-input-control{display:block;position:relative;width:100%;min-width:0}
+.date-input-control>input:first-child{width:100%;padding-right:2.6rem}
+.date-input-calendar{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:0;background:transparent;color:inherit;padding:.25rem;cursor:pointer}
+.date-input-calendar:disabled{cursor:default;opacity:.5}
+.date-input-picker{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}

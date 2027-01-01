@@ -1,3 +1,4 @@
+import {formatDate} from '../shared/date-display.js';
 import {rendererForSchema} from '../shared/document-studio/stationery.js';
 import {selectTypography,glyphInk,type Direction} from './studio-typography.service.js';
 import {pageDimensions,topLevelBlocks,conditionMatches,resolveCustomFields,type Rect} from '../shared/document-studio/fixed-design.js';
@@ -21,6 +22,7 @@ function value(context:PrintContext,binding:Binding,item?:PrintContext['items'][
 }
 function format(input:unknown,kind:string,c:PrintContext) {
   if(input==null)return '';
+  if(kind==='date')return formatDate(input);
   if(kind==='money'){const fixed=new Decimal(String(input)).toFixed(c.format.moneyPlaces);const [whole,fraction]=fixed.split('.');return `${c.format.currency} ${whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')}${fraction===undefined?'':'.'+fraction}`;}
   if(kind==='percent')return new Decimal(String(input)).toFixed()+'%';
   if(kind==='quantity')return new Decimal(String(input)).toFixed();return String(input);
@@ -99,7 +101,7 @@ export async function renderStudioFlow(layout:TemplateLayout,context:PrintContex
       const height=Math.max(...groups.map(g=>g.height))+10;
       return {height,ops:[...groups.flatMap((g,i)=>{const ops=offset(g.ops,x+4,5);x+=widths[i];return ops;}),{type:'rule',x:0,y:height-1,width:w,height:.5,color:layout.theme.accentColor,blockId:block.id}]};
     };
-    return {header:cells(columns.map(col=>col.label),true),rows:context.items.map((item,index)=>cells(columns.map(col=>col.format==='custom'?String(resolveCustomFields(design!,context.customFields,index)[col.binding]??''):format(value(context,col.binding as Binding,item),col.format,context))))};
+    return {header:cells(columns.map(col=>col.label),true),rows:context.items.map((item,index)=>cells(columns.map(col=>col.format==='custom'?(design!.fields.find(f=>f.id===col.binding)?.type==='date'?formatDate(resolveCustomFields(design!,context.customFields,index)[col.binding]):String(resolveCustomFields(design!,context.customFields,index)[col.binding]??'')):format(value(context,col.binding as Binding,item),col.format,context))))};
   }
   function group(block:Block,w:number,page=1,count=1):Group {
     switch(block.type){
@@ -151,7 +153,7 @@ export async function renderStudioFlow(layout:TemplateLayout,context:PrintContex
       for(const p of d.placements){if(p.blockId===table.id||p.on==='first'&&index!==0||p.on==='last'&&index!==pages.length-1||!conditionMatches(p.condition,values!))continue;
         select(p);const box=index===0?p.first:p.continuation!,b=blocks.find(b=>b.id===p.blockId)!;const drawable=b.type==='image'?{...b,width:box.width,height:box.height}:b.type==='rule'?{...b,width:box.width}:b;const g=group(drawable,box.width,index+1,pages.length);if(g.height>box.height+.01)fail(b.id,'Content exceeds its fixed box height. Resize the box or adjust typography.');pages[index].push(...offset(g.ops,box.x,box.y));
       }
-      for(const e of d.customElements){if(e.on==='first'&&index!==0||e.on==='last'&&index!==pages.length-1||!conditionMatches(e.condition,values!))continue;select(e);const box=index===0?e.first:e.continuation!,f=d.fields.find(f=>f.id===e.fieldId)!,g=textGroup(`${f.label}: ${values![f.id]??''}`,box.width,e.id);if(g.height>box.height+.01)fail(e.id,'Custom field exceeds its fixed box.');pages[index].push(...offset(g.ops,box.x,box.y));}
+      for(const e of d.customElements){if(e.on==='first'&&index!==0||e.on==='last'&&index!==pages.length-1||!conditionMatches(e.condition,values!))continue;select(e);const box=index===0?e.first:e.continuation!,f=d.fields.find(f=>f.id===e.fieldId)!,g=textGroup(`${f.label}: ${f.type==='date'?formatDate(values![f.id]):values![f.id]??''}`,box.width,e.id);if(g.height>box.height+.01)fail(e.id,'Custom field exceeds its fixed box.');pages[index].push(...offset(g.ops,box.x,box.y));}
     }
   }else{
   let y=top;

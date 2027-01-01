@@ -1,3 +1,4 @@
+import {commercialGridCopy} from './commercial-grid-print.service.js';
 import type { Knex } from 'knex';
 import {permitModule,recordModule,permitDeleted} from './module-permissions.service.js';
 import { WorkflowError,permit,type Actor,type Data } from './workflow-policy.service.js';
@@ -5,6 +6,7 @@ import { loadPrintContext,currentPrintContext,applyDocumentValues,lockPrintFirm 
 import { materializeArtifact } from './pdf-artifact.service.js';
 import { renderPrintContext } from './print-dispatcher.service.js';
 import { letterpadOptions, letterpadPdf } from './letterpad-print.service.js';
+import {businessPdfFilename} from '../shared/pdf-filename.js';
 import type { PrintKind,PrintContext,PrintHistoryResponse,PrintRevisionMetadata } from '../shared/document-studio/index.js';
 
 export async function authorizedDocument(db:Knex,actor:Actor,id:string,action='read'){
@@ -24,26 +26,33 @@ export async function selectPrintSnapshot(db:Knex,id:string,selection='latest',s
 export async function savedDocumentPdf(db:Knex,actor:Actor,id:string,action='print',selection='latest',snapshotId?:string){
   const {row,data}=await authorizedDocument(db,actor,id,action);if(row.deleted_at)throw new WorkflowError('Restore this document before printing.',409);
   const selected=await selectPrintSnapshot(db,id,selection,snapshotId);
+  const selectedContext=selected?await loadPrintContext(db,selected.id):null;
+  const fileName=businessPdfFilename(row.kind,selectedContext?.document.number??data.number,selectedContext?.firm.name??data.firm);
+  if(selection==='latest'&&!snapshotId&&selectedContext){const grid=await commercialGridCopy(db,actor,selectedContext,{transactionId:data.transactionId});if(grid)return {state:'ready' as const,bytes:grid.bytes,preservation:'layout-copy' as const,snapshotId:selected!.id,fileName};}
   // Original/exact-revision requests always retain their original designed PDF.
   const paper=selection==='latest'&&!snapshotId?await letterpadOptions(db,data.firmId,row.kind):null;
-  if(paper&&selected){const context=await loadPrintContext(db,selected.id);const result=await letterpadPdf(context,paper);return {state:'ready' as const,bytes:result.bytes,preservation:'letterpad-copy' as const,snapshotId:selected.id};}
-  if(selected){const artifact=await materializeArtifact(db,selected.id,actor,false,action);return {...artifact,preservation:'preserved' as const,snapshotId:selected.id};}
+  if(paper&&selectedContext&&selected){const result=await letterpadPdf(selectedContext,paper);return {state:'ready' as const,bytes:result.bytes,preservation:'letterpad-copy' as const,snapshotId:selected.id,fileName};}
+  if(selected){const artifact=await materializeArtifact(db,selected.id,actor,false,action);return {...artifact,preservation:'preserved' as const,snapshotId:selected.id,fileName};}
   const images:Record<string,Uint8Array>={};
   const context=await db.transaction(async trx=>{await lockPrintFirm(trx,actor,data.firmId);return currentPrintContext(trx,actor,data.firmId,row.kind,data,images,false);});
-  const result=paper?await letterpadPdf(context,paper):await renderPrintContext(db,context,images);return {state:'ready' as const,bytes:result.bytes,preservation:paper?'letterpad-copy' as const:'compatibility-appearance-unknown' as const,snapshotId:null};
+  const grid=await commercialGridCopy(db,actor,context,{transactionId:data.transactionId,rows:data.items});if(grid)return {state:'ready' as const,bytes:grid.bytes,preservation:'layout-copy' as const,snapshotId:null,fileName};
+  const result=paper?await letterpadPdf(context,paper):await renderPrintContext(db,context,images);return {state:'ready' as const,bytes:result.bytes,preservation:paper?'letterpad-copy' as const:'compatibility-appearance-unknown' as const,snapshotId:null,fileName};
 }
-export async function previewDocumentPdf(db:Knex,actor:Actor,firmId:string,kind:PrintKind,data:Data,documentId?:string){
+export async function previewDocumentPdf(db:Knex,actor:Actor,firmId:string,kind:PrintKind,data:Data,documentId?:string,previewBillNumber?:string){
   await permitModule(db,actor,kind==='quotations'?'quotations':'transactions');
-  const images:Record<string,Uint8Array>={};let inherited:PrintContext|undefined;
+  const images:Record<string,Uint8Array>={};let inherited:PrintContext|undefined,transactionId:string|undefined;
   if(documentId){
     const source=await authorizedDocument(db,actor,documentId,'print');if(source.data.firmId!==firmId)throw new WorkflowError('The saved document belongs to a different firm.',403);
-    let targetId=documentId;
+    transactionId=source.data.transactionId;let targetId=documentId;
     if(source.row.kind!==kind){const link=source.data.transactionId?await db('uts_transaction_documents').where({transaction_id:source.data.transactionId,kind}).first():null;if(!link)throw new WorkflowError('Related document not found.',404);targetId=link.document_id;}
     const selected=await selectPrintSnapshot(db,targetId);if(selected){const previous=await loadPrintContext(db,selected.id);inherited=applyDocumentValues(previous,kind,{...data,number:previous.document.number,status:previous.document.status});inherited.mode='draft';inherited.provenance={...previous.provenance,documentId:null,transactionId:null,recordSnapshotId:null,printSnapshotId:null,originalPrintSnapshotId:null,printRevision:null,capturedAt:new Date().toISOString(),historicalAppearanceUnknown:false,captureKind:'draft',parentPrintSnapshotId:null,reason:null};}
   }
   const context=inherited??await db.transaction(async trx=>{await lockPrintFirm(trx,actor,firmId);return currentPrintContext(trx,actor,firmId,kind,data,images,!documentId);});
+  const grid=await commercialGridCopy(db,actor,context,{transactionId,previewBillNumber,allowTentativeBill:!documentId,rows:data.items});
+  if(grid)return {...grid,fileName:businessPdfFilename(kind,context.document.number,context.firm.name)};
   const paper=await letterpadOptions(db,firmId,kind);
-  return paper?letterpadPdf(context,paper):renderPrintContext(db,context,images);
+  const result=paper?await letterpadPdf(context,paper):await renderPrintContext(db,context,images);
+  return {...result,printMedium:paper?'preprinted' as const:'designed' as const,fileName:businessPdfFilename(kind,context.document.number,context.firm.name),printLayout:'assigned' as const};
 }
 export async function printHistory(db:Knex,actor:Actor,id:string):Promise<PrintHistoryResponse>{
   await authorizedDocument(db,actor,id);

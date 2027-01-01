@@ -6,10 +6,10 @@ let openDialogs: HTMLElement[] = [];
 let unlockedOverflow = "";
 
 export function Modal({
-  open, onClose, title, subtitle, children, size = "md", footer, dismissible = true
+  open, onClose, title, subtitle, children, size = "md", footer, dismissible = true, className = "", headerActions
 }: {
   open: boolean; onClose: () => void; title: string; subtitle?: string;
-  children: ReactNode; size?: "sm" | "md" | "lg" | "xl"; footer?: ReactNode; dismissible?: boolean;
+  children: ReactNode; size?: "sm" | "md" | "lg" | "xl"; footer?: ReactNode; dismissible?: boolean; className?: string; headerActions?: ReactNode;
 }) {
   const dialog = useRef<HTMLElement>(null);
   const close = useRef(onClose); close.current = () => { if (dismissible) onClose(); };
@@ -48,7 +48,7 @@ export function Modal({
           <motion.section
             ref={dialog}
             tabIndex={-1}
-            className={`modal modal-${size}`}
+            className={`modal modal-${size} ${className}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
@@ -59,6 +59,7 @@ export function Modal({
           >
             <header className="modal-head">
               <div><h2 id={titleId}>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
+              {headerActions && <div className="modal-head-actions">{headerActions}</div>}
               {dismissible && <button className="icon-button" onClick={onClose} aria-label="Close dialog" title="Close"><X size={18}/></button>}
             </header>
             <div className="modal-body">{children}</div>

@@ -1,3 +1,4 @@
+import {DateInput} from '../components/DateInput';
 import {useEffect,useState} from 'react';
 import type {CustomField} from '../document-studio';
 import type {EditorData} from '../editor-model';
@@ -6,7 +7,7 @@ import {businessRequest} from '../business';
 type Value=string|number|boolean|null;
 export function CustomValueInput({field,value,onChange}:{field:CustomField;value:Value|undefined;onChange:(v:Value)=>void}){
   const v=value===undefined?field.default:value;
-  return <label>{field.label}{field.required?' *':''}{field.type==='boolean'?<select aria-label={field.label} value={v===null?'':String(v)} onChange={e=>onChange(e.target.value===''?null:e.target.value==='true')}><option value="">Choose…</option><option value="true">Yes</option><option value="false">No</option></select>:field.type==='choice'?<select aria-label={field.label} value={String(v??'')} onChange={e=>onChange(e.target.value||null)}><option value="">Choose…</option>{field.choices.map(c=><option key={c}>{c}</option>)}</select>:<input aria-label={field.label} dir="auto" type={field.type==='number'?'number':field.type==='date'?'date':'text'} maxLength={4000} required={field.required} value={String(v??'')} onChange={e=>onChange(e.target.value===''?null:field.type==='number'?Number(e.target.value):e.target.value)}/>}</label>;
+  return <label>{field.label}{field.required?' *':''}{field.type==='boolean'?<select aria-label={field.label} value={v===null?'':String(v)} onChange={e=>onChange(e.target.value===''?null:e.target.value==='true')}><option value="">Choose…</option><option value="true">Yes</option><option value="false">No</option></select>:field.type==='choice'?<select aria-label={field.label} value={String(v??'')} onChange={e=>onChange(e.target.value||null)}><option value="">Choose…</option>{field.choices.map(c=><option key={c}>{c}</option>)}</select>:<DateInput aria-label={field.label} dir="auto" type={field.type==='number'?'number':field.type==='date'?'date':'text'} maxLength={4000} required={field.required} value={String(v??'')} onChange={e=>onChange(e.target.value===''?null:field.type==='number'?Number(e.target.value):e.target.value)}/>}</label>;
 }
 export function useCustomDocumentFields({firmId,documentId,quotation}:{firmId:string;documentId?:string;quotation:boolean}){
   const [fields,setFields]=useState<CustomField[]>([]),[error,setError]=useState('');

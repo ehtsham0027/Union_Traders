@@ -1,3 +1,4 @@
+import {renderCommercialGrid} from './commercial-grid-pdf.service.js';
 import {inspectBackground,composeStationery} from './studio-stationery.service.js';
 import {byteHash} from './document-studio-storage.service.js';
 import {FONT_LIMITS,inspectFont} from './studio-font.service.js';
@@ -30,6 +31,7 @@ try {
     for(const document of workerData.documents)if(document.firm.logoDataUrl){const [prefix,data]=document.firm.logoDataUrl.split(',');decodeAsset(Buffer.from(data,'base64'),prefix.includes('png')?'image/png':'image/jpeg');}
     result={bytes:await renderPdf(workerData.documents,workerData.correctedGeometry===true)};
   }
+  else if(workerData.type==='commercial-grid')result={bytes:await renderCommercialGrid(workerData.context,workerData.options)};
   else if(workerData.type==='letterpad')result={bytes:await renderLetterpad(workerData.context,workerData.margins)};
   else if(workerData.type==='financial-report')result={bytes:await renderFinancialReport(workerData.report)};
   else if(workerData.type==='compose'){

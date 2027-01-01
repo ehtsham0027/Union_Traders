@@ -18,7 +18,7 @@ test('financial PDF resets text origins and measures wrapped sections across por
  const loading=getDocument({data:new Uint8Array(bytes),useSystemFonts:true});const positions:any[]=[];
  try{const pdf=await loading.promise;let dates=0;let headings=0;let totals=0;let continued=0;
   for(let n=1;n<=pdf.numPages;n++){const content=await(await pdf.getPage(n)).getTextContent();const items=(content.items as any[]).filter(i=>i.str?.trim());positions.push({page:n,items:items.map(i=>({text:i.str,x:i.transform[4],y:i.transform[5],width:i.width}))});
-   dates+=items.filter(i=>i.str==='1900-01-01').length;
+   dates+=items.filter(i=>i.str==='01-01-1900').length;
    for(const item of items){assert.ok(item.transform[4]>=37&&item.transform[4]+item.width<559,'Text stays within page margins: '+item.str);assert.ok(item.transform[5]>45&&item.transform[5]<810||item.str.startsWith('Union Traders | Page '),'Text stays above footer: '+item.str);
     if(item.str.startsWith('Authorize')){headings++;assert.ok(Math.abs(item.transform[4]-38)<.1,'Section heading must start at page margin; actual x='+item.transform[4]);}
     if(item.str.startsWith('Section total')){totals++;assert.ok(Math.abs(item.transform[4]-38)<.1,'Totals must start at page margin');}

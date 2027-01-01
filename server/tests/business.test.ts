@@ -402,7 +402,7 @@ test("empty installation, PDF extraction, reviewed bill persistence and duplicat
     assert.equal(calculated.amount,'20.00');assert.equal(calculated.taxTotal,'0.00');
     for(const kind of ['bills','invoices','delivery-challans','quotations']){
       const response=await fetch(businessBase+`editor/preview?kind=${kind}`,{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify(editorData)});
-      assert.equal(response.status,200);const pdf=Buffer.from(await response.arrayBuffer());assert.equal(pdf.subarray(0,5).toString(),'%PDF-');const text=pdfText(pdf);assert.ok(text.includes('Assigned on saving'));assert.ok(!text.includes('Private internal note'));if(kind==='bills')assert.ok(text.includes('Bill-only editor note'));
+      assert.equal(response.status,200);const pdf=Buffer.from(await response.arrayBuffer());assert.equal(pdf.subarray(0,5).toString(),'%PDF-');const text=pdfText(pdf);const defaults=(await business(`editor/defaults/${firm.body.record.id}?kind=${kind}`,undefined,'GET')).body.settings;const nextNumber=defaults.numbering.find((row:any)=>row.kind===kind)?.nextNumber;assert.ok(nextNumber&&text.includes(nextNumber),'Preview displays the next number without allocating it');assert.ok(!text.includes('Private internal note'));if(kind==='bills')assert.ok(text.includes('Bill-only editor note'));
     }
     assert.deepEqual(await db('uts_business_records').count({count:'*'}).first(),countAtPreview);assert.deepEqual(await db('uts_document_sequences').orderBy('kind'),sequencesAtPreview);assert.deepEqual(await db('uts_document_numbers').count({count:'*'}).first(),numbersAtPreview);
     assert.equal((await business('editor/calculate',{items:[{description:'Bad',quantity:1,price:'1.001'}]})).status,400);
