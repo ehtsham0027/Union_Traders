@@ -17,5 +17,5 @@ __pycache__/
 *.pyc
 BuildTrack_OCR_V2_4_FINAL/test_outputs/
 
-# Local project backup archives
-/artifacts/archives/
+# Generated previews, test output, deployment packages and local backups
+/artifacts/
