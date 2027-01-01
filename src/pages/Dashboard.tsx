@@ -1,37 +1,78 @@
-import {formatDateTime} from '../../server/src/shared/date-display';
-import {useEffect,useState} from "react";
-import { ArrowRight, ClipboardList, FileText, Receipt, Truck, UploadCloud, Users } from "lucide-react";
-import { DataTable, StatusPill, type TableColumn } from "../components/DataTable";
-import { businessRequest,useWorkspace } from "../business";
-import type { DocumentRow, PageKey } from "../types";
+import {useEffect,useState} from 'react';
+import {Decimal} from 'decimal.js';
+import {ArrowUpRight,ArrowRight,Receipt,Wallet,Clock3,FileText,Plus,RefreshCw,Package,Wrench,Building2,ClipboardCheck,ChevronRight} from 'lucide-react';
+import {businessRequest,useWorkspace} from '../business';
+import {DataTable,type TableColumn} from '../components/DataTable';
+import {formatDate} from '../../server/src/shared/date-display';
+import type {DashboardData,DashboardPeriod} from '../../server/src/shared/dashboard';
+import type {PageKey} from '../types';
 
-export function Dashboard({ firm, onNavigate, onToast }: { firm: string; onNavigate: (page: PageKey) => void; onToast: (message: string) => void }) {
-  const { active, error, loading, formatAmount, formatTotals, metrics,canModule } = useWorkspace("summary");
-  const [activity,setActivity]=useState<any[]>([]);useEffect(()=>{if(!canModule("audit"))return;void businessRequest("activity",undefined,"GET").then(r=>setActivity(r.events)).catch(()=>{});},[metrics.length,loading]);
-  const firmId = active.find(row => row.kind === "firms" && row.name === firm)?.id;
-  const visibleMetrics = metrics.filter(row => !firm || row.firmId === firmId);
-  const metricRows = (kind: string) => visibleMetrics.filter(row => row.kind === kind).map(row => ({ id: row.firmId, kind, amount: Number(row.amount), firm: active.find(firm => firm.id === row.firmId)?.name }));
-  const documents = active.filter(row => ["bills"].includes(row.kind) && (!firm || row.firm === firm));
-  const cards = [
-    { title: "Transactions", page: "bills", icon: Receipt, tone: "blue" },
-    { title: "Quotations", page: "quotations", icon: ClipboardList, tone: "purple" },
-    { title: "Attached Purchase Orders", page: "purchase-orders", icon: UploadCloud, tone: "orange" },
-  ];
-  const columns: TableColumn<DocumentRow>[] = [
-    { key: "number", label: "Document no." }, { key: "date", label: "Date" }, { key: "customer", label: "Customer" },
-    { key: "amount", label: "Amount", render: row => formatAmount(row.amount, (row as any).firm || firm) },
-    { key: "status", label: "Status", render: row => <StatusPill value={row.status}/> },
-  ];
-  return <div className="page-stack">
-    <div className="page-title-row"><div><p>{firm || "All firms"} - overview of your saved documents.</p></div></div>
-    {error && <div className="form-error" role="alert">{error}</div>}
-    <section className="kpi-grid">{cards.map(item => <button key={item.page} className="kpi-card" onClick={() => {window.location.hash=item.page==="purchase-orders"?"/transactions?tab=transactions&availability=po":`/transactions?tab=${item.page==="bills"?"transactions":item.page}`;}}><div className={`kpi-icon tone-${item.tone}`}><item.icon size={19}/></div><div className="kpi-content"><span>{item.title}</span><strong>{visibleMetrics.filter(row => row.kind === item.page).reduce((sum, row) => sum + row.count, 0)}</strong><small>Saved records</small></div><ArrowRight className="kpi-arrow" size={16}/></button>)}</section>
-    <section className="dashboard-main-grid">
-      <div className="panel sales-panel"><div className="panel-heading"><div><h2>Business overview</h2><p>One commercial value per transaction.</p></div></div><div className="chart-summary"><strong>{formatTotals(metricRows("bills"))}</strong><span>Total transaction value</span></div>{!documents.length && <p className="workspace-empty">{loading ? "Loading records..." : "No documents yet. Upload a purchase order or create your first document."}</p>}</div>
-      <div className="panel quick-panel"><div className="panel-heading"><div><h2>Quick actions</h2><p>Start your daily work</p></div></div><div className="quick-grid">{cards.map(item => <button key={item.page} onClick={() => {window.location.hash=item.page==="purchase-orders"?"/transactions?editor=transaction":`/transactions?tab=${item.page==="bills"?"transactions":item.page}&action=new`;}}><span className={`quick-icon tone-${item.tone}`}><item.icon size={20}/></span><strong>{item.page==="bills"?"New Transaction":item.page==="quotations"?"New Quotation":"Upload Purchase Order"}</strong></button>)}<button onClick={() => onNavigate("customers")}><span className="quick-icon tone-rose"><Users size={20}/></span><strong>Add customer</strong></button></div></div>
-    </section>
-    <div className="panel"><div className="panel-heading"><h2>Firm summaries</h2></div><div className="report-kpis">{active.filter(row=>row.kind==='firms'&&(!firm||row.name===firm)).map(row=><div className="report-kpi" key={row.id}><span>{row.name}</span><strong>{visibleMetrics.filter(m=>m.kind==='bills'&&m.firmId===row.id).reduce((s,m)=>s+m.count,0)} transactions</strong><small>{formatTotals(metricRows('bills').filter(m=>m.id===row.id))}</small></div>)}</div></div>
-    <div className="panel"><div className="panel-heading"><h2>Recent activity</h2></div>{activity.length?activity.slice(0,8).map(event=><p key={event.id}>{event.summary} ? {formatDateTime(event.created_at)}</p>):<p className="workspace-empty">No recorded activity yet.</p>}</div>
-    <div className="panel table-panel"><div className="panel-heading"><div><h2>Recent transactions</h2><p>Your latest saved records</p></div></div><DataTable rows={documents.slice(0, 10) as DocumentRow[]} columns={columns} onView={row => {window.location.hash=`/transactions?transaction=${(row as any).transactionId}`;}}/></div>
-  </div>;
+const amount=(value:string|number)=>new Decimal(value).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const compact=(value:number)=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(value);
+const percent=(value:string,total:number)=>total>0?Math.min(100,Number(value)/total*100):0;
+const periods:Record<DashboardPeriod,string>={month:'This month','6m':'Last 6 months','12m':'Last 12 months',year:'This year'};
+
+function BillingChart({data,finance}:{data:DashboardData['trend'];finance:boolean}){
+ const [hover,setHover]=useState<number|null>(null);
+ const maximum=Math.max(1,...data.flatMap(row=>[Number(row.billed),finance?Number(row.cash):0]));
+ const ticks=[1,.75,.5,.25,0],width=720,height=225,left=48,bottom=192,top=12,plot=width-left-12,step=plot/data.length;
+ return <div className="dash-chart-wrap"><div className="dash-chart-legend"><span><i className="dash-dot navy"/>Billed</span>{finance&&<span><i className="dash-dot gold"/>Cash received</span>}<small>PKR</small></div>
+  <div className="dash-chart-scroll"><svg className="dash-billing-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Monthly billing and cash received chart">
+   {ticks.map(tick=><g key={tick}><line x1={left} x2={width-8} y1={bottom-(bottom-top)*tick} y2={bottom-(bottom-top)*tick} stroke="#e9eef4" strokeDasharray="3 5"/><text x={left-9} y={bottom-(bottom-top)*tick+4} textAnchor="end" className="dash-axis">{compact(maximum*tick)}</text></g>)}
+   {data.map((row,index)=>{const x=left+step*index+step*.2,bw=Math.min(24,step*.27),y=(value:string)=>bottom-Number(value)/maximum*(bottom-top);return <g key={row.month} tabIndex={0} role="graphics-symbol" aria-label={`${row.month}: billed PKR ${amount(row.billed)}${finance?`, cash received PKR ${amount(row.cash)}`:''}`} onMouseEnter={()=>setHover(index)} onMouseLeave={()=>setHover(null)} onFocus={()=>setHover(index)} onBlur={()=>setHover(null)}>
+    <rect x={left+step*index+2} y={top} width={step-4} height={bottom-top} fill={hover===index?'#f1f5fa':'transparent'} rx="5"/>
+    <rect x={x} y={y(row.billed)} width={bw} height={Math.max(0,bottom-y(row.billed))} fill="#173d61" rx="3"/>
+    {finance&&<rect x={x+bw+4} y={y(row.cash)} width={bw} height={Math.max(0,bottom-y(row.cash))} fill="#d6a33b" rx="3"/>}
+    <text x={left+step*(index+.5)} y={bottom+22} textAnchor="middle" className="dash-axis">{new Date(row.month+'-01T00:00:00Z').toLocaleDateString('en',{month:'short',...(data.length>6?{}:{year:'2-digit'}),timeZone:'UTC'})}</text>
+    <title>{row.month}: billed {amount(row.billed)}{finance?`, cash received ${amount(row.cash)}`:''}</title>
+   </g>;})}
+  </svg></div><div className="dash-chart-readout" aria-live="polite">{hover!==null?<><strong>{data[hover].month}</strong><span>Billed: PKR {amount(data[hover].billed)}</span>{finance&&<span>Cash received: PKR {amount(data[hover].cash)}</span>}</>:<span>Hover or focus a month to view amounts</span>}</div>
+ </div>;
+}
+
+export function Dashboard({firm,onNavigate,onToast}: {firm:string;onNavigate:(page:PageKey)=>void;onToast:(message:string)=>void}){
+ const {active,canModule,loading:contextLoading,error:contextError}=useWorkspace(true);
+ const [period,setPeriod]=useState<DashboardPeriod>('6m'),[data,setData]=useState<DashboardData|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[revision,setRevision]=useState(0);
+ const firmId=active.find(row=>row.kind==='firms'&&row.name===firm)?.id||'';
+ useEffect(()=>{const update=()=>setRevision(n=>n+1);window.addEventListener('business-records-changed',update);return()=>window.removeEventListener('business-records-changed',update);},[]);
+ useEffect(()=>{let live=true;setData(null);setError('');if(contextLoading)return;if(firm&&!firmId){setLoading(false);setError('Selected firm is unavailable. Choose a firm from the top bar.');return;}setLoading(true);void businessRequest(`dashboard?${new URLSearchParams({firmId,period})}`,undefined,'GET').then(result=>{if(live)setData(result.dashboard);}).catch(e=>{if(live)setError(e.message);}).finally(()=>{if(live)setLoading(false);});return()=>{live=false;};},[firm,firmId,period,revision,contextLoading]);
+ const navigate=(path:string)=>{window.location.hash=path;};
+ const finance=data?.access.finance;
+ const settlement=data?.settlement;
+ const settlementTotal=settlement?Number(settlement.cash)+Number(settlement.deductions)+Number(settlement.outstanding):0;
+ const cashShare=settlement?percent(settlement.cash,settlementTotal):0,deductionShare=settlement?percent(settlement.deductions,settlementTotal):0;
+ const settledShare=settlementTotal?cashShare+deductionShare:0;
+ const maxFirm=Math.max(1,...(data?.firms.map(row=>Number(row.billed))||[]));
+ const mixAmount=data?.billing?new Decimal(data.billing.items).plus(data.billing.works).toFixed(2):'0.00';
+ const mixTotal=Number(mixAmount);
+ const recentColumns:TableColumn<DashboardData['recent'][number]>[]=[{key:'number',label:'Bill number',sortable:false},{key:'date',label:'Date',sortable:false,render:row=>formatDate(row.date)},{key:'customer',label:'Customer',sortable:false},{key:'firm',label:'Firm',sortable:false},{key:'amount',label:'Amount (PKR)',className:'dash-money',sortable:false,render:row=>amount(row.amount)},...(finance?[{key:'outstanding',label:'Pending (PKR)',className:'dash-money',sortable:false,render:(row:DashboardData['recent'][number])=><span className={Number(row.outstanding)>0?'dash-pending-amount':'dash-paid-amount'}>{amount(row.outstanding||'0')}</span>}]:[])];
+ const cards=data?[
+  ...(data.billing?[{label:'Total billed',value:data.billing.total,detail:`${data.billing.count} bills · includes GST & PST`,icon:Receipt,tone:'navy',money:true}]:[]),
+  ...(finance?[{label:'Cash received',value:data.cashInPeriod!,detail:'Active receipts · selected period',icon:Wallet,tone:'green',money:true},{label:'Outstanding bills',value:data.outstanding!.total,detail:`${data.outstanding!.count} pending bills · all dates`,icon:Clock3,tone:'gold',money:true}]:[]),
+  ...(data.advanceBalance!==null?[{label:'Advance balance',value:data.advanceBalance.total,detail:`${data.advanceBalance.count} customers to recover \u00b7 all firms \u00b7 current balance`,icon:Wallet,tone:'teal',money:true}]:[]),
+  ...(data.firmsWithoutBills!==null?[{label:'Firms without bills',value:String(data.firmsWithoutBills),detail:'No bills in selected period',icon:Building2,tone:'purple',money:false}]:[])
+ ]:[];
+ return <div className="dash-page page-stack">
+  <div className="dash-heading"><div><span className="dash-eyebrow">BUSINESS OVERVIEW</span><h1>Your business, at a glance</h1><p>{firm||'All authorized firms'} <span> / </span> PKR</p></div><div className="dash-toolbar"><label className="sr-only" htmlFor="dashboard-period">Dashboard period</label><select id="dashboard-period" className="input" value={period} onChange={e=>setPeriod(e.target.value as DashboardPeriod)}>{Object.entries(periods).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select><button className="icon-button" aria-label="Refresh dashboard" title="Refresh dashboard" disabled={loading} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={17}/></button>{canModule('transactions','create')&&<button className="btn btn-primary" onClick={()=>navigate('/transactions?editor=transaction')}><Plus size={17}/>New transaction</button>}</div></div>
+  {(error||contextError)&&<div className="form-error" role="alert">{error||contextError}<button className="btn btn-outline" onClick={()=>setRevision(n=>n+1)}>Retry</button></div>}
+  {loading&&<div className="dash-loading panel" role="status"><RefreshCw size={20}/><span>Loading your business overview...</span></div>}
+  {data&&<>
+   <div className="dash-date-caption">{formatDate(data.from)} &ndash; {formatDate(data.to)}<span>Current saved records</span></div>
+   {cards.length>0&&<section className="dash-kpis" aria-label="Business summary">{cards.map(card=><article className={`panel dash-kpi ${card.tone}`} key={card.label}><div className="dash-kpi-top"><span>{card.label}</span><span className="dash-kpi-icon"><card.icon size={19}/></span></div><strong>{card.money&&<small>PKR </small>}{card.money?amount(card.value):Number(card.value).toLocaleString('en-PK')}</strong><p>{card.detail}</p></article>)}</section>}
+   {data.billing&&<section className={`dash-primary-grid ${!settlement?'dash-single':''}`}>
+    <article className="panel dash-panel"><div className="dash-panel-head"><div><h2>{finance?'Billing & collections':'Billing trend'}</h2><p>Bill dates and receipt dates in the selected period</p></div><span className="dash-chip">{periods[period]}</span></div><BillingChart data={data.trend} finance={!!finance}/></article>
+    {settlement&&<article className="panel dash-panel"><div className="dash-panel-head"><div><h2>Bill settlement</h2><p>Bills issued in the selected period</p></div></div><div className="dash-donut-wrap"><div className="dash-donut" role="img" aria-label={`Bill settlement: cash PKR ${amount(settlement.cash)}, deductions PKR ${amount(settlement.deductions)}, pending PKR ${amount(settlement.outstanding)}`} style={{background:settlementTotal?`conic-gradient(#173d61 0% ${cashShare}%,#d6a33b ${cashShare}% ${cashShare+deductionShare}%,#e8edf3 ${cashShare+deductionShare}% 100%)`:'#e8edf3'}}><div><strong>{Math.round(settledShare)}<small>%</small></strong><span>value settled</span></div></div></div><div className="dash-settlement-legend">{[['Cash received',settlement.cash,'navy'],['Deductions',settlement.deductions,'gold'],['Pending balance',settlement.outstanding,'gray']].map(([label,value,tone])=><div key={label}><span><i className={`dash-dot ${tone}`}/>{label}</span><strong>{amount(value)}</strong></div>)}</div><div className="dash-status-strip"><span><b>{settlement.settled}</b> Settled</span><span><b>{settlement.partial}</b> Partial</span><span><b>{settlement.unsettled}</b> Unsettled</span></div></article>}
+   </section>}
+   {data.billing&&<section className="dash-secondary-grid">
+    <article className="panel dash-panel"><div className="dash-panel-head"><div><h2>Items & works</h2><p>Before tax · selected period</p></div><span className="dash-chip">Revenue mix</span></div><div className="dash-mix-cards"><div><span><Package size={17}/>Items / Goods</span><strong>{amount(data.billing.items)}</strong><small>GST <b>{amount(data.billing.gst)}</b></small></div><div><span><Wrench size={17}/>Works / Labor</span><strong>{amount(data.billing.works)}</strong><small>PST <b>{amount(data.billing.pst)}</b></small></div></div><div className="dash-mix-track" role="img" aria-label={`Items ${mixTotal?Math.round(percent(data.billing.items,mixTotal)):0} percent, works ${mixTotal?Math.round(percent(data.billing.works,mixTotal)):0} percent`}><i style={{width:`${mixTotal?percent(data.billing.items,mixTotal):0}%`}}/><i style={{width:`${mixTotal?percent(data.billing.works,mixTotal):0}%`}}/></div><div className="dash-mix-footer"><span>Before tax <b>{amount(mixAmount)}</b></span><span>GST + PST <b>{amount(new Decimal(data.billing.gst).plus(data.billing.pst).toFixed(2))}</b></span></div></article>
+    <article className="panel dash-panel"><div className="dash-panel-head"><div><h2>Firm performance</h2><p>Billed in period{finance?' · pending across all dates':''}</p></div><Building2 size={20}/></div><div className="dash-firm-list">{data.firms.map(row=><div className="dash-firm-row" key={row.id}><div><strong>{row.name}</strong><b>{amount(row.billed)}</b></div><div className="dash-firm-track"><i style={{width:`${Number(row.billed)/maxFirm*100}%`}}/></div><div><small>{row.bills} bills</small>{row.outstanding!==null&&<small>Pending <b>{amount(row.outstanding)}</b></small>}</div></div>)}{!data.firms.length&&<p className="dash-empty">No firms available.</p>}</div></article>
+   </section>}
+   <section className={`dash-bottom-grid ${!finance?'dash-single':''}`}>
+    {finance&&<article className="panel dash-panel"><div className="dash-panel-head"><div><h2>Top pending balances</h2><p>Outstanding bills by customer · all dates</p></div><Clock3 size={20}/></div><div className="dash-customer-list">{data.customers.map((row,index)=><div className="dash-customer" key={row.id}><span className="dash-rank">{String(index+1).padStart(2,'0')}</span><div><strong>{row.name}</strong><small>{row.bills} pending {row.bills===1?'bill':'bills'}</small></div><b>{amount(row.outstanding)}</b>{canModule('advances')&&canModule('reports')&&<button className="icon-button" title={`Open ledger for ${row.name}`} aria-label={`Open ledger for ${row.name}`} onClick={()=>navigate(`/advances?view=ledger&customerId=${encodeURIComponent(row.id)}`)}><ChevronRight size={17}/></button>}</div>)}{!data.customers.length&&<div className="dash-empty"><ClipboardCheck size={27}/><strong>No pending customer bills</strong><span>Settled bills do not appear here.</span></div>}</div></article>}
+    <article className="panel dash-panel dash-action-panel"><div className="dash-panel-head"><div><h2>Your workspace</h2><p>Keep the day moving</p></div><ArrowUpRight size={20}/></div><div className="dash-action-list">{canModule('quotations','create')&&<button onClick={()=>navigate('/transactions?tab=quotations&action=new')}><span className="dash-action-icon"><FileText size={19}/></span><span><strong>Create quotation</strong><small>Prepare an offer for your customer</small></span><ArrowRight size={17}/></button>}{canModule('transactions','create')&&canModule('purchase-orders','create')&&<button onClick={()=>navigate('/transactions?editor=transaction')}><span className="dash-action-icon gold"><ClipboardCheck size={19}/></span><span><strong>Upload purchase order</strong><small>Extract, review, then create a transaction</small></span><ArrowRight size={17}/></button>}{canModule('advances')&&<button onClick={()=>onNavigate('advances')}><span className="dash-action-icon green"><Wallet size={19}/></span><span><strong>Customer balances</strong><small>Advances, receipts and bill adjustments</small></span><ArrowRight size={17}/></button>}{canModule('reports')&&<button onClick={()=>onNavigate('reports')}><span className="dash-action-icon"><Receipt size={19}/></span><span><strong>View reports</strong><small>Review and export your records</small></span><ArrowRight size={17}/></button>}</div>{data.reviewOrders!==null&&<div className="dash-attention"><ClipboardCheck size={18}/><span><b>{data.reviewOrders}</b> purchase {data.reviewOrders===1?'order needs':'orders need'} review</span>{canModule('transactions')&&<button className="icon-button" aria-label="View purchase orders" title="View purchase orders" onClick={()=>navigate('/transactions?tab=transactions&availability=po')}><ArrowRight size={16}/></button>}</div>}</article>
+   </section>
+   {data.billing&&<section className="panel table-panel dash-recent"><div className="dash-panel-head"><div><h2>Recent bills</h2><p>Latest bills in the selected period</p></div><button className="btn btn-outline" onClick={()=>navigate('/transactions?tab=transactions')}>View transactions<ArrowUpRight size={15}/></button></div><DataTable rows={data.recent} columns={recentColumns} onView={row=>navigate(`/transactions?transaction=${encodeURIComponent(row.id)}`)} emptyMessage="No bills in this period. Choose another period or create a transaction."/></section>}
+   {!data.access.transactions&&!data.access.quotations&&!data.access.purchaseOrders&&data.advanceBalance===null&&<div className="panel dash-empty"><Receipt size={28}/><strong>No business modules available</strong><span>Your dashboard will show summaries for modules you can view.</span></div>}
+  </>}
+ </div>;
 }

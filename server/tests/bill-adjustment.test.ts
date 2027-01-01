@@ -5,13 +5,27 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import mysql from 'mysql2/promise';
-import {calculateBillAdjustment} from '../src/shared/bill-adjustment.js';
+import {calculateBillAdjustment,billAdjustmentSections,calculateSectionedBillAdjustment} from '../src/shared/bill-adjustment.js';
 
 test('Bill adjustment decimal formula and GST deducted once',()=>{
  assert.deepEqual(calculateBillAdjustment('1000','180','2'),{amountWithoutGst:'1000.00',gst:'180.00',gross:'1180.00',incomeTax:'64.90',withholdingTax:'36.00',gstAdjustment:'144.00',commissionRate:'2',commission:'23.60',net:'911.50'});
  const rounded=calculateBillAdjustment('1','0.03','0');assert.equal(rounded.withholdingTax,'0.01');assert.equal(rounded.gstAdjustment,'0.02');assert.equal(rounded.incomeTax,'0.06');assert.equal(rounded.net,'0.94');
  assert.equal(calculateBillAdjustment('999999999999.99','0','0').net,'944999999999.99');
  for(const rate of ['-1','101','NaN','1.12345','100'])assert.throws(()=>calculateBillAdjustment('1000','180',rate));
+});
+
+test('section calculations apply 5.5% to goods and 11% to works, preserving saved classification and cents',()=>{
+ const lines=[{lineSection:'items' as const,taxRate:'18',tax:'180.00',lineTotal:'1180.00'},{lineSection:'works' as const,taxRate:'16',tax:'320.00',lineTotal:'2320.00'}];
+ const sections=billAdjustmentSections(lines,'3000','500','3500'),result=calculateSectionedBillAdjustment(sections,'2');
+ assert.deepEqual(sections.map(s=>[s.section,s.incomeTaxRate]),[['items','5.5'],['works','11']]);
+ assert.deepEqual(result.rows.map(s=>[s.incomeTax,s.commission,s.net]),[['64.90','23.60','911.50'],['255.20','46.40','1698.40']]);
+ assert.deepEqual(result.totals,{amountWithoutGst:'3000.00',gst:'500.00',gross:'3500.00',incomeTax:'320.10',commission:'70.00',net:'2609.90'});
+ assert.equal(billAdjustmentSections([{taxRate:'16',tax:'16.00',lineTotal:'116.00'}],'100','16','116')[0].section,'works');
+ assert.equal(billAdjustmentSections([{lineSection:'works',taxRate:'18',tax:'18.00',lineTotal:'118.00'}],'100','18','118')[0].incomeTaxRate,'11');
+ assert.equal(calculateBillAdjustment('1','0.03','0','11').incomeTax,'0.11');
+ assert.throws(()=>billAdjustmentSections(lines,'2999','500','3500'),/disagree/);assert.throws(()=>billAdjustmentSections([],'0','0','0'),/missing/);
+ assert.throws(()=>billAdjustmentSections([{tax:'10.00',lineTotal:'1.00'}],'0','10','1'),/inconsistent/);
+ const zero=billAdjustmentSections([{tax:'0.00',lineTotal:'0.00',lineSection:'works'}],'0','0','0');assert.equal(zero.length,1);assert.equal(zero[0].incomeTaxRate,'11');
 });
 
 test('Per-bill adjustment real API integrity, authorization and concurrency',async t=>{
@@ -49,6 +63,22 @@ test('Per-bill adjustment real API integrity, authorization and concurrency',asy
    const conflict=structuredClone(input);conflict.bills[0].commissionRate='3';assert.equal((await request('payments/bill-adjustments',conflict)).status,409);
    assert.equal((await db('uts_receipt_allocations').where({transaction_id:unselected.transactionId})).length,0);
    const r=result.body.receipts[0];assert.equal((await request('payments/'+r.id,{version:1},'DELETE')).status,200);f=await finance(c);assert.equal(f.accountBalance,'4088.50');assert.equal(f.outstandingBills,'2360.00');assert.ok(await db('uts_audit_events').where({entity_id:r.id,event_type:'payment.created'}).first());
+  });
+  await t.test('mixed and works-only bills list section subrows and settle once at authoritative section rates',async()=>{
+   for(const mixed of [true,false]){
+    const c=await buyer();const inputLines=[...(mixed?[{description:'Sample goods',quantity:'1',price:'1000',taxRate:'18',lineSection:'items'}]:[]),{description:'Sample works',quantity:'1',price:'2000',taxRate:'16',lineSection:'works'}];
+    const made=await request('records/bills',{firm:firm.name,firmId:firm.id,customer:c.name,customerId:c.id,date:'2020-01-01',clientRequestId:randomUUID(),items:inputLines});assert.equal(made.status,201,JSON.stringify(made.body));
+    const listed=(await list(c)).body.bills;assert.equal(listed.length,1);const b=listed[0];assert.deepEqual(b.sections.map((r:any)=>r.incomeTaxRate),mixed?['5.5','11']:['11']);
+    const input={customerId:c.id,date:'2020-01-02',method:'Cash',remarks:'Synthetic mixed sections',clientRequestId:randomUUID(),bills:[{id:b.id,version:b.version,amountWithoutGst:b.amountWithoutGst,gst:b.gst,gross:b.gross,commissionRate:'2',sections:b.sections}]};
+    const stale=structuredClone(input);stale.bills[0].sections.at(-1).incomeTaxRate='5.5';assert.equal((await request('payments/bill-adjustments',stale)).status,409);
+    const old=structuredClone(input);delete old.bills[0].sections;assert.equal((await request('payments/bill-adjustments',old)).status,409);
+    const saved=await request('payments/bill-adjustments',input);assert.equal(saved.status,201,JSON.stringify(saved.body));assert.equal(saved.body.receipts.length,1);assert.equal(saved.body.receipts[0].net,mixed?'2609.90':'1698.40');
+    const receipt=(await request('payments/'+saved.body.receipts[0].id,undefined,'GET')).body.record;assert.equal(receipt.amount,mixed?'2609.90':'1698.40');
+    assert.ok(receipt.deductions.some((r:any)=>r.category==='PST adjustment'&&r.amount==='320.00'));assert.ok(receipt.deductions.some((r:any)=>r.category==='Income tax (Works / Labor 11%)'&&r.amount==='255.20'));
+    assert.equal(new Set(receipt.allocations.map((r:any)=>r.transaction_id)).size,1);assert.equal((await finance(c)).outstandingBills,'0.00');assert.equal((await finance(c)).unallocatedCash,'0.00');
+    assert.deepEqual((await request('payments/bill-adjustments',input)).body,saved.body);
+    assert.equal((await request('payments/'+receipt.id,{version:receipt.version},'DELETE')).status,200);assert.equal((await finance(c)).outstandingBills,b.gross);
+   }
   });
   await t.test('stale/partial/deleted/wrong-customer/invalid input fails atomically',async()=>{
    const c=await buyer(),a=await bill(c),b=await bill(c);const input=payload(c,[a,b]);

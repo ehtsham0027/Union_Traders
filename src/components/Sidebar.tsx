@@ -33,7 +33,6 @@ export function Sidebar({
         {(canModule('transactions')||canModule('quotations'))&&<button className={`nav-item ${active === "transactions" ? "active" : ""}`} onClick={() => go("transactions")} title="Transactions"><Receipt size={18}/>{!collapsed && <span>Transactions</span>}</button>}
         {canModule("advances")&&<button className={`nav-item ${active === "advances" ? "active" : ""}`} onClick={()=>go("advances")} title="Advances"><Receipt size={18}/>{!collapsed&&<span>Advances</span>}</button>}
         {superAdmin && <button className={`nav-item ${active === "document-studio" ? "active" : ""}`} onClick={() => go("document-studio")} title="Document Studio"><PanelsTopLeft size={18}/>{!collapsed && <span>Document Studio</span>}</button>}
-        {canModule('customer-finance')&&<button className={`nav-item ${active==='customer-finance'?'active':''}`} onClick={()=>go('customer-finance')} title="Customer Finance"><Receipt size={18}/>{!collapsed&&<span>Customer Finance</span>}</button>}
         <div className="nav-caption">{!collapsed && "DIRECTORY"}</div>
         {canModule('customers')&&<button className={`nav-item ${active === "customers" ? "active" : ""}`} onClick={() => go("customers")} title="Customers"><Users size={18}/>{!collapsed && <span>Customers</span>}</button>}
         {canModule('products')&&<button className={`nav-item ${active === "products" ? "active" : ""}`} onClick={() => go("products")} title="Products & Services"><Package size={18}/>{!collapsed && <span>Products & Services</span>}</button>}

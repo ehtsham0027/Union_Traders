@@ -10,7 +10,7 @@ import {getDocument} from 'pdfjs-dist/legacy/build/pdf.mjs';
 const rows=[{description:'AK-GOODS',quantity:'2',price:'5000',taxRate:'18',lineSection:'items'},{description:'AK-WORKS',quantity:'1',price:'2000',taxRate:'16',lineSection:'works'}];
 const sample=(kind:'bills'|'invoices',lines=rows)=>{const c=syntheticPrintContext(kind,true),t=totals(lines);c.firm={name:'M/S A.K. Associates',address:'Sample address',taxNumber:'SAMPLE-NTN',phone:null,email:null,logo:null};c.document={...c.document,number:kind==='bills'?'BIL-SAMPLE-001':'INV-SAMPLE-001',date:'2027-01-01',remarks:''};c.customer.name='Sample Buyer';c.items=t.items.map(r=>({description:r.description,quantity:r.quantity,unitPrice:r.price,taxRate:r.taxRate,taxAmount:r.tax,lineTotal:r.lineTotal}));c.totals={subtotal:t.subtotal,tax:t.taxTotal,grandTotal:t.amount};return c;};
 const options=(preprinted=false)=>({version:1,headerStyle:'reference',sectionedTaxes:true,lineMeta:rows.map(r=>({section:r.lineSection,taxInclusive:false})),preprinted,billNumber:'BIL-SAMPLE-001',margins:{top:preprinted?40:15,bottom:25,left:15,right:15},tableRows:{minimumRows:4,rowHeightMm:7}});
-test('Umer split Bill matches goods/works reference totals on both papers, no signatures',async()=>{
+test('Umer split Bill matches goods/works reference totals on both papers, signature and stamp',async()=>{
  await mkdir('artifacts/umer-split-tax',{recursive:true});
  const lines=[{description:'LIQUID SOAP DISPENSER',quantity:'50',price:'1440',taxRate:'18',lineSection:'items'},{description:'LIQUID SOAP FOR DISPENSER',quantity:'50',price:'1600',taxRate:'18',lineSection:'items'},{description:'INSTALLATION AND FITTING',quantity:'1',price:'5000',taxRate:'16',lineSection:'works'}];
  for(const paper of [false,true]){

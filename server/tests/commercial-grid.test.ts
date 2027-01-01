@@ -25,7 +25,8 @@ test('bordered Bill is itemized and Invoice is a linked-bill tax summary with ex
   for(const v of ['282,500.00','50,850.00','333,350.00','18%','SYNTHETIC DISTRICT CUSTOMER'])assert.ok(text.includes(v),kind+v);
   if(kind==='bills'){for(const v of ['Anti Scalant','Bio Cide','PPF Filter','112,500.00','90,000.00','80,000.00'])assert.ok(text.includes(v));}
   else{assert.ok(text.includes('SALES TAX INVOICE'));assert.ok(text.includes('Bill No: BIL-30450'));assert.ok(text.includes('INV-00998'));assert.ok(!text.includes('Anti Scalant'));}
-  for(const v of ['Withholding','Balance Sales Tax','FBR','HS Code','DISTRICT & SESSIONS JUDGE RYK'])assert.ok(!text.includes(v));
+  for(const v of ['FBR','HS Code','DISTRICT & SESSIONS JUDGE RYK'])assert.ok(!text.includes(v));
+  assert.equal(text.includes('Withholding Tax (1/5)'),kind==='invoices');assert.equal(text.includes('Balance Sales Tax (4/5)'),kind==='invoices');if(kind==='invoices')for(const v of ['10,170.00','40,680.00'])assert.ok(text.includes(v));
   assert.equal(JSON.stringify(c),before);const parsed=await PDFDocument.load(result.bytes);assert.equal(parsed.getPageCount(),1);
   assert.ok(Math.abs(parsed.getPage(0).getWidth()-595.28)<1);assert.ok(Math.abs(parsed.getPage(0).getHeight()-841.89)<1);
   await writeFile(`artifacts/commercial-grid/${kind}-plain.pdf`,result.bytes);
@@ -42,12 +43,12 @@ test('both formats omit firm branding and respect physical letter-pad margins on
  }
 });
 
-test('mixed, zero and unknown rates remain distinct; no withholding or tax rate is invented',async()=>{
+test('mixed, zero and unknown rates remain distinct; saved tax is allocated without changing tax rates',async()=>{
  const c=sample('invoices');c.items[1].taxRate='0';c.items[1].taxAmount='0.00';c.items[1].lineTotal='90000.00';c.items[2].taxRate=null as any;
  c.totals.tax='34650.00';c.totals.grandTotal='317150.00';
  assert.equal(commercialTaxGroups(c).length,3);const text=pdfText((await render(c)).bytes);
  for(const value of ['18%','0%','Unknown','Mixed','317,150.00'])assert.ok(text.includes(value),value);
- assert.ok(!text.includes('Withholding'));
+ for(const value of ['Withholding Tax (1/5)','Balance Sales Tax (4/5)','6,930.00','27,720.00'])assert.ok(text.includes(value),value);
 });
 
 test('long Bill rows and many items paginate completely within bounded resources',async()=>{

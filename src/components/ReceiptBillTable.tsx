@@ -1,0 +1,16 @@
+import {Fragment,useEffect} from 'react';
+import {Decimal} from 'decimal.js';
+import {Eye} from 'lucide-react';
+import {IconAction} from './DataTable';
+import {formatDate} from '../../server/src/shared/date-display';
+import type {ReportSection,ReportRow} from '../../server/src/shared/financial-reports';
+const amounts=[['itemsTotal','Items without GST'],['gst','GST'],['worksTotal','Works without PST'],['pst','PST'],['incomeTax','Income tax'],['commission','Commission'],['netSettled','Net amount settled']] as const;
+const money=(v:unknown)=>v==null?'-':new Decimal(String(v)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+export function ReceiptBillTable({section,onView,onPage}:{section:ReportSection;onView:(row:ReportRow)=>void;onPage:(page:number,size:number)=>void}){
+ const groups=new Map<string,ReportRow[]>();for(const row of section.rows){const key=String(row.groupId);groups.set(key,[...(groups.get(key)||[]),row]);}
+ const pages=Math.max(1,Math.ceil(section.total/section.pageSize));useEffect(()=>{if(section.page>pages)onPage(pages,section.pageSize);},[section.page,pages,section.pageSize]);
+ return <section className="panel table-panel receipt-bill-panel"><div className="table-scroll"><table className="data-table receipt-bill-table" aria-label="Bill settlements in PKR"><colgroup><col style={{width:56}}/><col style={{width:200}}/><col style={{width:90}}/>{amounts.map(([key])=><col key={key}/>)}</colgroup><thead><tr><th>Actions</th><th>Bill number</th><th>Section</th>{amounts.map(([key,label])=><th key={key}>{label}</th>)}</tr></thead><tbody>{groups.size?[...groups.entries()].map(([key,rows])=><Fragment key={key}>{rows.map((row,index)=><tr key={row.id} data-payment-group={key} data-section={String(row.section)}>
+ {index===0&&<><td rowSpan={rows.length}><IconAction title={row.transactionId?'Preview bill and invoice':'View receipt'} onClick={()=>onView(row)}><Eye size={17}/></IconAction></td><td rowSpan={rows.length}><strong>{row.billNo}</strong><small>{formatDate(String(row.date))} / {row.method} / {row.state}</small>{row.firm&&<small>{row.firm}</small>}{rows.some(r=>r.splitNote)&&<small className="receipt-split-note">{[...new Set(rows.map(r=>r.splitNote).filter(Boolean))].join(' ')}</small>}</td></>}
+ <td>{row.section==='items'?'Items':row.section==='works'?'Works / Labor':'-'}</td>{amounts.map(([field])=><td className="ledger-money" key={field} data-field={field}>{money(row[field])}</td>)}
+ </tr>)}</Fragment>):<tr><td colSpan={10}><div className="table-empty">No bill settlements found.</div></td></tr>}</tbody></table></div><div className="table-pagination"><div className="table-page-meta"><span>Bills per page</span><select aria-label="Bills per page" value={section.pageSize} onChange={e=>onPage(1,Number(e.target.value))}>{[5,10,25,50,100].map(n=><option key={n}>{n}</option>)}</select><span>Showing {section.total?(section.page-1)*section.pageSize+1:0} - {Math.min(section.page*section.pageSize,section.total)} of {section.total}</span></div><div className="table-page-controls"><button aria-label="Previous page" disabled={section.page<=1} onClick={()=>onPage(section.page-1,section.pageSize)}>{"<"}</button><span>{section.page} / {pages}</span><button aria-label="Next page" disabled={section.page>=pages} onClick={()=>onPage(section.page+1,section.pageSize)}>{">"}</button></div></div></section>;
+}

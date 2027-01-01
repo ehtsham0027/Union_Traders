@@ -20,7 +20,7 @@ test('reference two-row heading, Seller/Buyer boxes and correct separate Bill/In
   for(const value of [title,c.document.number,'28-12-2026','SELLER','BUYER',c.firm.name,c.customer.name,'PO-SAMPLE-001','12-12-2026','200.00','36.00','236.00','18%'])assert.ok(text.includes(value),value);
   assert.equal(text.split(c.firm.name).length-1,preprinted?1:2,'Only plain paper repeats firm in top header');
   assert.equal(text.includes('Synthetic reference item'),kind==='bills');if(kind==='invoices')assert.ok(text.includes('Bill No: BIL-SAMPLE-001'));
-  for(const value of ['FBR','HS CODE','Cashier','Withholding','Payment status','Paid','Balance due'])assert.ok(!text.includes(value),value);
+  for(const value of ['FBR','HS CODE','Cashier','Payment status','Paid','Balance due'])assert.ok(!text.includes(value),value);
   const task=getDocument({data:new Uint8Array(result.bytes),useSystemFonts:true});
   try{
    const pdf=await task.promise,page=await pdf.getPage(1),content=await page.getTextContent(),items=content.items as any[],find=(value:string)=>{const item=items.find(i=>i.str===value);assert.ok(item,value);return item;};

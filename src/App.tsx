@@ -1,4 +1,3 @@
-import {CustomerFinancePage} from './pages/CustomerFinancePage';
 import {AuditHistory} from './pages/AuditHistory';
 import {Advances} from './pages/Advances';
 import {ModuleAccess} from './components/ModuleAccess';
@@ -23,10 +22,11 @@ import type { UserProfile } from "./auth";
 
 const DocumentStudio=lazy(()=>import('./pages/DocumentStudio').then(m=>({default:m.DocumentStudio})));
 
-const pageTitles: Record<PageKey,string>={'database-backups':'Database Backup & Recovery','customer-finance':'Customer Finance',audit:'Audit History',advances:'Advances',dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin','document-studio':'Document Studio'};
+const pageTitles: Record<PageKey,string>={'database-backups':'Database Backup & Recovery',audit:'Audit History',advances:'Advances',dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',products:'Products & Services',firms:'Firms',reports:'Reports',settings:'Settings','recycle-bin':'Recycle Bin','document-studio':'Document Studio'};
 
 function pageFromUrl(): PageKey {
   const page = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+  if(page === "customer-finance")return "advances";
   return Object.prototype.hasOwnProperty.call(pageTitles, page) ? page as PageKey : "dashboard";
 }
 
@@ -78,6 +78,12 @@ export default function App() {
   useEffect(() => {
     const syncPage = (event?: HashChangeEvent) => {
       if (!allowNavigation()) { event?.stopImmediatePropagation(); return; }
+      if(location.hash.replace(/^#\/?/, '').split('?')[0]==='customer-finance'){
+        const legacyHash=location.hash,customerId=new URLSearchParams(location.hash.split('?')[1]).get('customerId');
+        const target='#/advances'+(customerId?'?view=ledger&customerId='+encodeURIComponent(customerId):'');
+        window.history.replaceState(null,'',window.location.pathname+window.location.search+target);
+        if(previousRoute.current===legacyHash)previousRoute.current=target;
+      }
       if(previousRoute.current!==location.hash){
         if(navigationTrail.current[navigationTrail.current.length-1]===location.hash)navigationTrail.current.pop();
         else navigationTrail.current.push(previousRoute.current);
@@ -116,7 +122,7 @@ export default function App() {
       <main className="main-content">
           <motion.div key={active} className="page-transition" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .16 }}>
             {active === "dashboard" && <ModuleAccess module="dashboard"><Dashboard firm={firm} onNavigate={setActive} onToast={notify}/></ModuleAccess>}
-            {active === "customer-finance"&&<CustomerFinancePage/>}{active==="audit"&&<AuditHistory/>}
+            {active==="audit"&&<AuditHistory/>}
               {active === "advances"&&<Advances onToast={notify}/>}
               {active === "transactions" && <Transactions firm={firm} onToast={notify}/>}
             {["customers","products","firms"].includes(active) && <ModuleAccess module={active}><MasterDataPage page={active} onToast={notify}/></ModuleAccess>}

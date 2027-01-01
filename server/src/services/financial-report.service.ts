@@ -1,3 +1,4 @@
+import {fillReceiptBillReport} from './receipt-bill-report.service.js';
 import type {Knex} from 'knex';
 import {Decimal} from 'decimal.js';
 import {z} from 'zod';
@@ -8,7 +9,7 @@ import {financialReportTypes,financialReportSectionKeys,type FinancialReportSect
 
 const date=z.string().refine(v=>!v||validDate(v),'Enter a valid date.').default('');
 const pagination=z.string().max(2000).transform((value,ctx)=>{try{return JSON.parse(value);}catch{ctx.addIssue({code:'custom',message:'Invalid section pagination.'});return z.NEVER;}}).pipe(z.partialRecord(z.enum(financialReportSectionKeys),z.object({page:z.number().int().min(1).max(1000000),pageSize:z.number().int().min(1).max(100)}).strict())).optional();
-export const reportFilters=z.object({type:z.enum(financialReportTypes).default('statement'),customerId:z.string().max(36).default(''),firmId:z.string().max(36).default(''),from:date,to:date,page:z.coerce.number().int().min(1).max(1000000).default(1),pageSize:z.coerce.number().int().min(1).max(100).default(25),pagination}).strict().refine(v=>!v.from||!v.to||v.from<=v.to,'From date must not follow To date.');
+export const reportFilters=z.object({receiptView:z.enum(['records','bills']).default('records'),type:z.enum(financialReportTypes).default('statement'),customerId:z.string().max(36).default(''),firmId:z.string().max(36).default(''),from:date,to:date,page:z.coerce.number().int().min(1).max(1000000).default(1),pageSize:z.coerce.number().int().min(1).max(100).default(25),pagination}).strict().refine(v=>!v.from||!v.to||v.from<=v.to,'From date must not follow To date.');
 type Filters=z.infer<typeof reportFilters>;
 type DB=Knex|Knex.Transaction;
 const fixed=(v:unknown)=>new Decimal(String(v??0)).toFixed(2);
@@ -99,7 +100,7 @@ export async function financialReport(db:DB,actor:Actor,input:unknown,exporting=
   const q=db('uts_receipts').select('id','entry_date as date','method','amount','state');if(f.customerId)q.where('customer_id',f.customerId);range(q,'entry_date',f);
   const rows=section('receipts','Current receipt records','Dates filter latest receipt date, not reversal time. Reversed/dishonoured amounts are shown as evidence and excluded from current actual receipts.',[column('id','Receipt'),column('date','Date'),column('method','Method'),column('amount','Recorded amount',true),column('state','Current state')],f);
   // Count the base query, not its selected columns.
-  await pageRows(db.from(q.as('r')),rows,f,exporting,['date','id']);rows.rows=rows.rows.map(r=>({...r,date:dateText(r.date),amount:fixed(r.amount)}));result.sections.push(rows);
+  if(f.receiptView==='bills')await fillReceiptBillReport(db,rows,f,firms,has('transactions'),exporting);else {await pageRows(db.from(q.as('r')),rows,f,exporting,['date','id']);rows.rows=rows.rows.map(r=>({...r,date:dateText(r.date),amount:fixed(r.amount)}));}result.sections.push(rows);
   const states=db('uts_receipts').groupBy('state').select('state as id','state').count({records:'id'}).sum({recordedAmount:'amount'});if(f.customerId)states.where('customer_id',f.customerId);range(states,'entry_date',f);
   const totals=section('receiptStates','Receipt reversal and dishonour summary','Current receipt states by latest receipt date. Amounts on Reversed/Dishonoured records are excluded from actual receipts; this is not a reversal-date cash flow.',[column('state','State'),column('records','Records'),column('recordedAmount','Recorded amount',true)],f);
   await pageRows(db.from(states.as('states')),totals,f,exporting,['state']);totals.rows=totals.rows.map(r=>({...r,records:Number(r.records),recordedAmount:fixed(r.recordedAmount)}));result.sections.push(totals);

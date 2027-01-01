@@ -1,4 +1,5 @@
 import {normalizeCommissionRate} from '../shared/bill-adjustment.js';
+import {dashboard} from '../services/dashboard.service.js';
 import {formatDate} from '../shared/date-display.js';
 import {moduleGrants,permitModule,recordModule,permitDirectory,permitDeleted} from '../services/module-permissions.service.js';
 import {saveOpening} from '../services/customer-finance.service.js';
@@ -104,6 +105,11 @@ const recordSchema = z.object({
 const decodeRecord = (row: { id: string; kind: string; data: string; deleted_at?: unknown }) => ({ ...JSON.parse(row.data), id: row.id, kind: row.kind, deleted: !!row.deleted_at });
 
 router.get("/records", handle(async (req, res) => { res.json(await queryRecords(await getDatabase(), res.locals.actor, req.query)); }));
+
+router.get('/dashboard',handle(async(req,res)=>{
+ const db=await getDatabase();
+ res.json({dashboard:await db.transaction(trx=>dashboard(trx,res.locals.actor,req.query),{isolationLevel:'repeatable read'})});
+}));
 
 router.get("/workspace", handle(async (req, res) => {
   const db = await getDatabase();

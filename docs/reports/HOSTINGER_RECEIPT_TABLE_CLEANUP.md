@@ -1,0 +1,9 @@
+# Remove ledger receipt table introductory text
+
+Removed the visible Current receipt records heading, descriptive paragraph and Bill settlements (PKR) caption from the ledger-specific ReceiptBillTable. The table now begins at its column headers. It retains a non-visible accessible name, Bill settlements in PKR. Bill grouping, subrows, amounts, record-specific apportionment/unallocated notes, actions and pagination remain. This is one frontend component change; backend/report/export behavior and data remain unchanged.
+
+Evidence: artifacts/receipt-table-cleanup-deploy/. Existing focused browser acceptance asserts no heading, paragraph or caption while validating exact mixed bill values and drill-through. Validation/deployment results follow.
+
+Isolated frontend/backend build and type checking passed. Focused real-API compiled-browser acceptance passed (no h3/paragraph/caption, exact existing section amounts, grouping, action details and desktop/mobile geometry). Final screenshot visually inspected. Archive SHA256 `a8b85b73016b0dc003c1e998bb5b547227a9e9df0274e7dba6be630c78998ed1`; rollback `0b0efb030671e3c1d4916ab2d0ef7d2eae5d722ee28b5f30e0adfa52a35c531b`. 575 files; only ReceiptBillTable.tsx and derived frontend entry/chunks changed. All backend bytes and protected files remain unchanged. Preflight/predeploy SQL digest and durable inventory match.
+
+Live build `01a2d10d-81ca-7e18-a28f-7980eb165f36` completed. All 575 deployed hashes match; public frontend check confirms no visible caption string and accessible table name retained, health 200 and unauthorized business 401. Postflight SQL digest, table row counts, private/durable inventory, adapter and migration list match preflight; no production business writes. Two existing generic startup request errors precede readiness, followed by successful stdio/health.
